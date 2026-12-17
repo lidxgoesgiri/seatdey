@@ -1,10 +1,87 @@
 {
   "asOf": "2026-12-17",
-  "dataVersion": "d26298f3",
+  "dataVersion": "fefa2309",
   "checks": {
-    "passed": 42,
-    "total": 42,
+    "passed": 54,
+    "total": 54,
     "results": [
+      {
+        "id": "uniben-computer-science-149-below-national",
+        "why": "149 is one point under the national minimum of 150 for degree courses",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-computer-science-150-meets-national",
+        "why": "150 meets the national minimum exactly; UNIBEN's own Post-UTME minimum is unknown, so At risk, never a pass on a guess",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-nursing-159-below-postutme",
+        "why": "159 clears the national minimum but is one point under UNN's Post-UTME minimum of 160",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-nursing-160-meets-postutme",
+        "why": "160 meets UNN's Post-UTME minimum exactly",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-nursing-194-below-postutme",
+        "why": "194 is one point under LASU's Post-UTME minimum of 195",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-nursing-195-meets-postutme",
+        "why": "195 meets LASU's Post-UTME minimum exactly",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-199-below-postutme",
+        "why": "199 is one point under UNILAG's Post-UTME minimum of 200",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-200-meets-postutme",
+        "why": "200 meets UNILAG's Post-UTME minimum exactly; the aggregate cut-off stays information and is never compared with the UTME score",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-physics-awaiting",
+        "why": "Physics result still pending: the course may fit, so At risk with the pending subject named, never Fits",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-political-science-government-and-two-sciences",
+        "why": "IBASS asks for Government or History plus two other Social Science / Arts subjects; Physics and Chemistry are neither",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-political-science-government-and-two-arts",
+        "why": "Government plus Economics and Literature in English fills the UTME; the live brochure and the 2025 PDF differ, so At risk",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
       {
         "id": "lasu-medicine-two-sittings",
         "why": "All five credits, but spread over WAEC and NECO; LASU Medicine asks for one sitting",
@@ -100,6 +177,13 @@
         "id": "unn-nursing-score-below-postutme",
         "why": "155 clears the National Minimum (150) but not UNN's Post-UTME minimum (160)",
         "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-law-literature-and-two-arts",
+        "why": "Literature in English plus two Arts or Social Science subjects fills the UTME (IBASS: 'any other two'); live and the 2025 PDF differ, so At risk",
+        "outcome": "AT_RISK",
         "pass": true,
         "problems": []
       },
@@ -303,8 +387,8 @@
   },
   "parse": {
     "parser": "rules",
-    "correctFields": 15,
-    "totalFields": 15,
+    "correctFields": 22,
+    "totalFields": 22,
     "results": [
       {
         "id": "pidgin-medicine-ui",
@@ -334,6 +418,18 @@
         "id": "law-alias-uniport-with-score",
         "fields": 3,
         "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "pidgin-messy-no-commas",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "pidgin-no-utme-subjects-not-guessed",
+        "fields": 4,
+        "correct": 4,
         "misses": []
       }
     ]
