@@ -1,0 +1,9 @@
+# Upload only what the build needs.
+/*
+!src
+!public
+!data
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
