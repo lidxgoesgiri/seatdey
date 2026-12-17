@@ -1,14 +1,13 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { loadDataset } from "@/data/load";
-import { checkProfile } from "@/engine";
 import { outcomeCopy } from "@/features/result/copy";
 import { OUTCOME_STATUS, VerdictGlyph } from "@/features/result/verdict-glyph";
 import { CountdownChip } from "@/features/landing/countdown-chip";
 import { Faq } from "@/features/landing/faq";
+import { PidginBox } from "@/features/landing/pidgin-box";
 import { SeatMap } from "@/features/landing/seat-map";
-import { findProgramme } from "@/lib/catalog";
+import { sourcesRead } from "@/lib/catalog";
 import { encodeShare } from "@/lib/share";
 
 const EMPTY_PLACES =
@@ -16,21 +15,21 @@ const EMPTY_PLACES =
 
 export default function Home() {
   const data = loadDataset();
-  // 3–4 chips, one per outcome first (PRD §5.5.1), so four taps show the whole range of results.
+  // One example per outcome first (PRD §5.5.1), then more "Fits" ones, so the examples are not mostly bad news.
   const firstPerOutcome = data.demos.filter((d, i, all) => all.findIndex((x) => x.expectedOutcome === d.expectedOutcome) === i);
-  const picked = [...firstPerOutcome, ...data.demos.filter((d) => !firstPerOutcome.includes(d))].slice(0, 4);
-  const demos = picked.map((d) => ({
+  const rest = data.demos.filter((d) => !firstPerOutcome.includes(d)).sort((a, b) => Number(b.expectedOutcome === "FITS") - Number(a.expectedOutcome === "FITS"));
+  const demos = [...firstPerOutcome, ...rest].slice(0, 4).map((d) => ({
     ...d,
+    outcome: outcomeCopy(d.expectedOutcome, []).label,
     href: `/r#${encodeShare({ v: 1, dataVersion: data.dataVersion, profile: d.profile, demoId: d.id })}`,
   }));
-  // The preview is computed at build time, so the first screen never waits on data or JavaScript.
-  const preview = demos[0] && { demo: demos[0], result: checkProfile(demos[0].profile, data, { asOf: "2026-12-16" }) };
-  const previewCourse = preview && findProgramme(data, preview.result.verdict.programmeId);
   const covered = data.institutions.flatMap((i) => i.programmes).filter((p) => p.requirement);
+  const readOn = sourcesRead(data);
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8">
-      <section className="grid gap-10 py-10 lg:grid-cols-12 lg:items-center lg:py-16">
+      {/* Phones get promise, CTA, the Pidgin box, then examples; desktop keeps the box in the right column. */}
+      <section className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
         <div className="lg:col-span-7">
           <CountdownChip />
           <h1 className="mt-5 text-display">Find the course where a seat is waiting for you.</h1>
@@ -43,18 +42,36 @@ export default function Home() {
           >
             Check my course <ArrowRight aria-hidden className="size-4" />
           </Link>
+          <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
+            <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-fits-glyph" />
+            <span>
+              {covered.length} courses · {data.institutions.length} universities · official sources{readOn && ` read ${readOn}`}.{" "}
+              <Link href="/sources" className="font-semibold text-primary underline-offset-4 hover:underline">
+                See them
+              </Link>
+            </span>
+          </p>
+        </div>
+
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+          <PidginBox />
+        </div>
+
+        <div className="lg:col-span-7">
           {demos.length > 0 && (
-            <div className="mt-6">
+            <div>
               <p className="text-sm font-semibold text-muted-foreground">Or see an example:</p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {demos.map((d) => (
                   <li key={d.id}>
                     <Link
                       href={d.href}
-                      aria-label={`Example: ${d.label}`}
-                      className="inline-flex min-h-11 items-center rounded-full border border-input bg-card px-4 text-[0.9375rem] font-semibold transition-colors duration-(--dur-fast) hover:bg-accent hover:text-accent-foreground"
+                      aria-label={`Example: ${d.label}. Result: ${d.outcome}`}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-input bg-card px-4 py-2 text-left text-[0.9375rem] transition-colors duration-(--dur-fast) hover:bg-accent hover:text-accent-foreground"
                     >
-                      {d.label}
+                      <VerdictGlyph status={OUTCOME_STATUS[d.expectedOutcome]} className="size-4 shrink-0" />
+                      <span className="shrink-0 whitespace-nowrap font-semibold">{d.outcome}</span>
+                      <span className="text-muted-foreground">{d.label}</span>
                     </Link>
                   </li>
                 ))}
@@ -62,28 +79,6 @@ export default function Home() {
             </div>
           )}
         </div>
-
-        {preview && previewCourse && (
-          <Link href={preview.demo.href} className="group block rounded-2xl border border-border bg-card p-5 shadow-sm lg:col-span-5">
-            <div className="flex items-center justify-between">
-              <Badge variant="outline">Demo</Badge>
-              <span className="text-sm text-muted-foreground">{preview.demo.label}</span>
-            </div>
-            <div className="mt-4 flex items-start gap-3">
-              <VerdictGlyph status={OUTCOME_STATUS[preview.result.verdict.outcome]} className="size-8" />
-              <div>
-                <p className="text-title">{outcomeCopy(preview.result.verdict.outcome, preview.result.verdict.reasons).label}</p>
-                <p className="font-mono text-sm text-muted-foreground">
-                  {previewCourse.programme.name}, {previewCourse.institution.shortName}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3">{preview.result.verdict.reasons.find((r) => r.status === "fail" || r.status === "risk")?.text}</p>
-            <p className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-              See why <ArrowRight aria-hidden className="size-4 transition-transform duration-(--dur-fast) group-hover:translate-x-0.5" />
-            </p>
-          </Link>
-        )}
       </section>
 
       <section aria-labelledby="seats-title" className="grid gap-8 border-t border-border py-12 lg:grid-cols-12 lg:items-center">
@@ -141,7 +136,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section aria-labelledby="faq-title" className="border-t border-border py-12">
+      <section id="faq" aria-labelledby="faq-title" className="scroll-mt-6 border-t border-border py-12">
         <h2 id="faq-title" className="text-heading">
           Questions
         </h2>

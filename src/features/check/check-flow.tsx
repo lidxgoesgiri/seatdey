@@ -2,7 +2,7 @@
 
 import { ArrowLeft, ListChecks, MessageSquareText } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProfileSchema } from "@/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Progress } from "@/components/ui/progress";
@@ -14,15 +14,22 @@ import { cn } from "@/lib/utils";
 import type { ProfileDraft } from "@/server/parse/draft";
 import { emptyDraft, firstOpenStep, fromProfile, STEPS, toProfile, validateStep, withDefaultRows, type Draft, type GradeOrAwaiting, type StepError } from "./draft";
 import { StepCourse, StepOlevel, StepScore, StepUtme } from "./steps";
+import { DRAFT_KEY, EXAMPLE_MESSAGE as EXAMPLE, readSession, TEXT_HANDOFF_KEY, writeSession } from "./text-handoff";
 
 type View = { mode: "start" | "text" | "steps"; step: number };
 type ParseInfo = { provider: string; unresolved: string[]; warnings: string[] };
 
 const QUESTIONS = ["", "What do you want to study?", "Which UTME subjects will you write?", "What are your O'level grades?", "Have you written UTME yet?", "Check your answers"];
 const MAX_TEXT = 1000;
-const EXAMPLE =
-  "I get B3 maths, C4 english, B2 biology, C5 chemistry, C6 physics. JAMB subjects na biology, chemistry, physics. I wan read Nursing for UNILAG.";
-const noop = () => () => {};
+
+function savedDraft(): Draft | undefined {
+  try {
+    const d = JSON.parse(readSession(DRAFT_KEY) ?? "null") as Draft | null;
+    return d && Array.isArray(d.combination) && Array.isArray(d.sittings) && d.sittings.length > 0 && typeof d.score === "string" ? d : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 function viewFromUrl(url: URL): View {
   if (url.searchParams.get("mode") === "text") return { mode: "text", step: 0 };
@@ -43,8 +50,14 @@ function draftFromParse(p: ProfileDraft): Draft {
 }
 
 export function CheckFlow({ data }: { data: Dataset }) {
-  // The URL (step, and a profile in the fragment when editing) is only known in the browser.
-  const href = useSyncExternalStore(noop, () => window.location.href, () => null);
+  // The URL (step, mode, and a profile in the fragment when editing) is only known in the browser. On a client-side
+  // navigation Next writes the new URL to history during commit, after this first render, so a render-time read
+  // (useSyncExternalStore) sees the previous page's address. Read it once, after commit, in a layout effect.
+  const [href, setHref] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one read of a value that only exists after commit
+    setHref(window.location.href);
+  }, []);
   if (href === null)
     return (
       <div className="mx-auto max-w-[680px] space-y-4 px-4 py-10" aria-busy="true">
@@ -61,7 +74,11 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
     const url = new URL(initialHref);
     return { view: viewFromUrl(url), fragment: decodeShare(url.hash) };
   });
-  const [draft, setDraft] = useState<Draft>(() => (initial.fragment ? fromProfile(initial.fragment.profile) : emptyDraft()));
+  const [draft, setDraft] = useState<Draft>(() => (initial.fragment ? fromProfile(initial.fragment.profile) : (savedDraft() ?? emptyDraft())));
+  // Answers survive Back and refresh. sessionStorage ends with the tab, so a shared phone doesn't keep them.
+  useEffect(() => {
+    writeSession(DRAFT_KEY, JSON.stringify(draft));
+  }, [draft]);
   const [view, setView] = useState<View>(initial.view);
   const [errors, setErrors] = useState<StepError[]>([]);
   const [reviewSeen, setReviewSeen] = useState(!!initial.fragment);
@@ -218,20 +235,20 @@ function Start({ headingRef, onSteps, onText }: { headingRef: React.RefObject<HT
         How do you want to start?
       </h1>
       <div className="mt-6 space-y-3">
+        <button type="button" onClick={onText} className={cn(card, "border-2 border-primary")}>
+          <MessageSquareText aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
+          <span>
+            <span className="flex flex-wrap items-center gap-2 font-semibold">
+              Type it in English or Pidgin <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-accent-foreground">Fastest</span>
+            </span>
+            <span className="block text-muted-foreground">One message with your grades and course. We fill the form, you check it. Needs internet.</span>
+          </span>
+        </button>
         <button type="button" onClick={onSteps} className={card}>
           <ListChecks aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
           <span>
-            <span className="flex items-center gap-2 font-semibold">
-              Answer step by step <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-accent-foreground">Recommended</span>
-            </span>
-            <span className="block text-muted-foreground">About 2 minutes. Keeps working if your data drops.</span>
-          </span>
-        </button>
-        <button type="button" onClick={onText} className={card}>
-          <MessageSquareText aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
-          <span>
-            <span className="block font-semibold">Paste or type your results</span>
-            <span className="block text-muted-foreground">English or Pidgin. We fill the form, you check it.</span>
+            <span className="block font-semibold">Answer step by step</span>
+            <span className="block text-muted-foreground">5 short steps, about 2 minutes. Keeps working if your data drops.</span>
           </span>
         </button>
       </div>
@@ -257,13 +274,14 @@ function TextMode({
   onTimeout: (text: string) => void;
   onSteps: () => void;
 }) {
-  const [text, setText] = useState("");
+  const [handoff] = useState(() => readSession(TEXT_HANDOFF_KEY));
+  const [text, setText] = useState(handoff ?? "");
   const [state, setState] = useState<"idle" | "reading" | "slow">("idle");
   const [error, setError] = useState("");
 
-  async function read() {
+  async function read(message = text) {
     setError("");
-    if (!text.trim()) return setError("Type or paste your results first.");
+    if (!message.trim()) return setError("Type or paste your results first.");
     if (!navigator.onLine) return setError("Reading a message needs internet. Step by step works offline.");
     setState("reading");
     const controller = new AbortController();
@@ -273,16 +291,16 @@ function TextMode({
       const res = await fetch("/api/parse", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text: message }),
         signal: controller.signal,
       });
       const body = await res.json().catch(() => null);
-      if (res.ok && body?.profile) return onParsed(body, text);
+      if (res.ok && body?.profile) return onParsed(body, message);
       if (res.status === 429) setError(`Too many messages from this network. Try again in ${res.headers.get("retry-after") ?? "a few"} seconds, or answer step by step.`);
       else if (res.status === 422) setError("We couldn't find any subjects or grades. Try 'B3 maths, C4 english', or answer step by step.");
       else setError(body?.error?.message ?? "Something went wrong reading your message. Answer step by step instead.");
     } catch {
-      if (controller.signal.aborted) return onTimeout(text);
+      if (controller.signal.aborted) return onTimeout(message);
       setError("We couldn't reach SeatDey. Check your connection, or answer step by step.");
     } finally {
       clearTimeout(slow);
@@ -290,6 +308,16 @@ function TextMode({
       setState("idle");
     }
   }
+
+  // A message typed on the landing page is read straight away: the visitor already pressed the button there.
+  const started = useRef(false);
+  useEffect(() => {
+    if (!handoff || started.current) return;
+    started.current = true;
+    writeSession(TEXT_HANDOFF_KEY, null);
+    void read(handoff);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once, for the handed-off message only
+  }, [handoff]);
 
   return (
     <div className="mx-auto max-w-[680px] px-4 py-10 sm:px-6">
@@ -340,7 +368,7 @@ function TextMode({
       </p>
       <button
         type="button"
-        onClick={read}
+        onClick={() => read()}
         disabled={state !== "idle"}
         aria-busy={state !== "idle"}
         className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary-hover disabled:opacity-70 sm:w-auto"

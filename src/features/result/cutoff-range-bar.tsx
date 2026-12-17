@@ -28,6 +28,11 @@ export function CutoffRangeBar({ score, utmeScore, institution }: { score: NonNu
         </div>
         <p className="mt-2 text-sm">
           Minimum: <span className="font-mono font-semibold">{score.minUtme}</span> ({score.cycle})
+          {utmeScore === undefined && (
+            <>
+              {" · "}Yours: <span className="font-semibold">not written yet</span>
+            </>
+          )}
           {utmeScore !== undefined && (
             <>
               {" · "}Yours: <span className="font-mono font-semibold">{utmeScore}</span>, {meets ? "at or above" : "below"} {whose}

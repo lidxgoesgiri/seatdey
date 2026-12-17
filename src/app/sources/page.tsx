@@ -8,6 +8,20 @@ export const metadata: Metadata = { title: "Sources and coverage" };
 
 const verified = (s: Source) => s.kind === "official" && s.secondCheck?.agrees === true;
 
+const LEGEND = [
+  ["Verified", "Two official sources say the same thing."],
+  ["Verify", "Only one official source confirmed it. Check JAMB IBASS before you register."],
+  ["Sources disagree", "Official sources say different things, so a check gives “Can't tell”."],
+  ["Can't tell", "We couldn't confirm this course yet. Check JAMB IBASS."],
+] as const;
+
+/** "English Language, Literature in English; 2 of Government, History", without stray separators or repeated subjects. */
+function utmeLine(utme: { required: string[]; oneOf: { pick: number; from: string[] }[] }) {
+  const required = utme.required.filter((s) => s !== "english");
+  const groups = utme.oneOf.map((g) => `${g.pick} of ${g.from.filter((s) => !required.includes(s)).map(subjectName).join(", ")}`);
+  return [["English Language", ...required.map(subjectName)].join(", "), ...groups].join("; ");
+}
+
 function SourceItem({ source }: { source: Source }) {
   return (
     <li className="py-3">
@@ -60,6 +74,17 @@ export default function SourcesPage() {
             <li>We never guess a cut-off or turn an aggregate cut-off into a UTME score.</li>
             <li>Each source shows the date we read it. Data version <span className="font-mono">{data.dataVersion}</span>.</li>
           </ul>
+          <h3 className="mt-6 text-subheading">What the labels mean</h3>
+          <dl className="mt-3 grid max-w-[65ch] gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr]">
+            {LEGEND.map(([label, meaning]) => (
+              <div key={label} className="contents">
+                <dt>
+                  <Badge variant={label === "Verified" ? "outline" : "secondary"}>{label}</Badge>
+                </dt>
+                <dd className="text-muted-foreground">{meaning}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {national && (
@@ -82,19 +107,25 @@ export default function SourcesPage() {
             <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
               {inst.programmes.map((p) => {
                 const r = p.requirement;
-                const status = !r ? "Can't tell" : verified(r.utme.source) && verified(r.olevel.source) ? "Verified" : "Verify";
+                const status: (typeof LEGEND)[number][0] = !r
+                  ? "Can't tell"
+                  : r.conflicts.length > 0
+                    ? "Sources disagree"
+                    : verified(r.utme.source) && verified(r.olevel.source)
+                      ? "Verified"
+                      : "Verify";
                 return (
                   <li key={p.id} className="p-4">
                     <details>
                       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3">
-                        <span className="font-semibold">{p.name}</span>
+                        <h3 className="font-semibold">{p.name}</h3>
                         <Badge variant={status === "Verified" ? "outline" : "secondary"}>{status}</Badge>
                       </summary>
                       {r ? (
                         <div className="mt-3 space-y-2 text-[0.9375rem]">
                           <p>
-                            <span className="text-muted-foreground">UTME: </span>English Language, {r.utme.required.filter((s) => s !== "english").map(subjectName).join(", ")}
-                            {r.utme.oneOf.map((g) => `; ${g.pick} of ${g.from.map(subjectName).join(", ")}`).join("")}
+                            <span className="text-muted-foreground">UTME: </span>
+                            {utmeLine(r.utme)}
                           </p>
                           <p>
                             <span className="text-muted-foreground">O&apos;level: </span>

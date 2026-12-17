@@ -1,14 +1,16 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-// Copy from PRD §5.7. The AI provider line must name the providers actually configured at submission.
+// Copy from PRD §5.7. The privacy answer names the AI provider only when one is configured for this build.
+const LLM = process.env.GEMINI_API_KEY ? "Google Gemini" : process.env.GROQ_API_KEY ? "Groq" : null;
+const PRIVACY = LLM
+  ? `Step by step: your answers stay in your browser. If you type a message, it is sent once to ${LLM} to fill the form, with names and phone numbers removed first. SeatDey does not store it. The AI provider's free tier may use submitted text to improve its products, so leave out personal details.`
+  : "Step by step: your answers stay in your browser. If you type a message, SeatDey's server reads it once with its own rules to fill the form and does not store it. Leave out personal details anyway.";
+
 const FAQ = [
   ["Is SeatDey official?", "No. We read JAMB and university publications and link to each one. Always confirm on JAMB IBASS before you register."],
   ["Does “Fits” mean I'm admitted?", "No. It means you meet the published minimums. Post-UTME screening, catchment and quotas still apply."],
   ["Where does the data come from?", "Official publications first, each checked against a second source, with the date we read it. See Sources."],
-  [
-    "Do you keep my details?",
-    "Step by step: your answers stay on your phone. If you type a message, it is sent once to an AI service to fill the form, with names and phone numbers removed first. SeatDey does not store it. The AI provider's free tier may use submitted text to improve its products, so leave out personal details.",
-  ],
+  ["Do you keep my details?", PRIVACY],
   ["My course isn't listed. What now?", "We only cover courses we could check against official sources. For others we say “Can't tell” and link to JAMB IBASS."],
 ] as const;
 
