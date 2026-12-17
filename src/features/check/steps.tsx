@@ -1,0 +1,335 @@
+"use client";
+
+import { Plus, X } from "lucide-react";
+import Link from "next/link";
+import { GRADES, SUBJECTS, UTME_SUBJECT_IDS, type Requirement } from "@/contracts";
+import { Badge } from "@/components/ui/badge";
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import type { Dataset } from "@/engine";
+import { REGISTRATION_CLOSES } from "@/features/result/copy";
+import { VerdictGlyph } from "@/features/result/verdict-glyph";
+import { findProgramme, subjectName } from "@/lib/catalog";
+import { cn } from "@/lib/utils";
+import type { Draft, Exam, StepError } from "./draft";
+import { GradePicker } from "./grade-picker";
+
+type StepProps = { data: Dataset; draft: Draft; setDraft: (d: Draft) => void; errors: StepError[] };
+
+const fieldError = (errors: StepError[], field: string) => errors.find((e) => e.field === field)?.message;
+
+function Requires({ requirement }: { requirement: Requirement }) {
+  const u = requirement.utme;
+  const o = requirement.olevel;
+  return (
+    <dl className="grid gap-2 text-[0.9375rem]">
+      <div>
+        <dt className="text-sm text-muted-foreground">UTME subjects</dt>
+        <dd>
+          English Language, {u.required.filter((s) => s !== "english").map(subjectName).join(", ")}
+          {u.oneOf.map((g) => `, plus ${g.pick} of ${g.from.map(subjectName).join(", ")}`).join("")}
+        </dd>
+      </div>
+      <div>
+        <dt className="text-sm text-muted-foreground">O&apos;level</dt>
+        <dd>
+          {o.sittingOptions.map((s) => `${s.minCredits} credits in ${s.maxSittings === 1 ? "one sitting" : "up to two sittings"}`).join(" or ")}
+          {o.required.length > 0 && `, including ${o.required.map((r) => subjectName(r.subject)).join(", ")}`}
+        </dd>
+      </div>
+      {requirement.postUtme && (
+        <div>
+          <dt className="text-sm text-muted-foreground">UTME score to be screened</dt>
+          <dd>
+            At least <span className="font-mono font-semibold">{requirement.postUtme.minUtme}</span> ({requirement.postUtme.cycle})
+            {requirement.postUtme.firstChoiceOnly && ", and it must be your first choice"}
+          </dd>
+        </div>
+      )}
+    </dl>
+  );
+}
+
+export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
+  const selected = draft.programmeId ? findProgramme(data, draft.programmeId) : undefined;
+  const error = fieldError(errors, "course");
+  return (
+    <div className="space-y-4">
+      <Command id="course" aria-invalid={!!error} className={cn("rounded-xl border bg-card", error ? "border-2 border-fail-glyph" : "border-input")}>
+        {/* 16px keeps iOS Safari from zooming on focus (PRD §6.3). */}
+        <CommandInput placeholder="Search course or institution" aria-label="Search course or institution" className="text-base" />
+        <CommandList className="max-h-72">
+          <CommandEmpty>
+            We don&apos;t cover that course yet.{" "}
+            <Link href="/sources" className="font-semibold text-primary underline underline-offset-4">
+              See what we cover
+            </Link>
+          </CommandEmpty>
+          {data.institutions.map((inst) => (
+            <CommandGroup key={inst.id} heading={inst.name}>
+              {inst.programmes.map((p) => (
+                <CommandItem
+                  key={p.id}
+                  value={[p.name, inst.shortName, inst.name, ...p.aliases, ...inst.aliases, p.id].join(" ")}
+                  onSelect={() => setDraft({ ...draft, programmeId: p.id })}
+                  className="min-h-11"
+                >
+                  <span className="flex-1">{p.name}</span>
+                  {!p.requirement && <Badge variant="secondary">Can&apos;t tell yet</Badge>}
+                  {draft.programmeId === p.id && <VerdictGlyph status="pass" label="Selected" className="size-4" />}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ))}
+        </CommandList>
+      </Command>
+      {error && <p className="font-semibold text-fail">{error}</p>}
+      {selected && (
+        <section aria-label="What this course asks for" className="rounded-xl border border-border bg-card p-4">
+          <p className="font-semibold">
+            {selected.programme.name}, {selected.institution.shortName}
+          </p>
+          <h2 className="mt-3 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">What this course asks for</h2>
+          <div className="mt-2">
+            {selected.programme.requirement ? <Requires requirement={selected.programme.requirement} /> : <p>We don&apos;t have verified requirements for this course yet.</p>}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
+  const req = draft.programmeId ? findProgramme(data, draft.programmeId)?.programme.requirement : undefined;
+  const needed = new Set([...(req?.utme.required ?? []), ...(req?.utme.oneOf.flatMap((g) => g.from) ?? [])]);
+  const options = SUBJECTS.filter((s) => UTME_SUBJECT_IDS.has(s.id) && s.id !== "english").sort(
+    (a, b) => Number(needed.has(b.id)) - Number(needed.has(a.id)),
+  );
+  const chosen = draft.combination;
+  const full = chosen.length === 3;
+  const toggle = (id: string) =>
+    setDraft({ ...draft, combination: chosen.includes(id) ? chosen.filter((s) => s !== id) : full ? chosen : [...chosen, id] });
+  const missing = req?.utme.required.filter((s) => s !== "english" && !chosen.includes(s)) ?? [];
+  const error = fieldError(errors, "subjects");
+
+  return (
+    <div className="space-y-5">
+      <p className="text-sm text-muted-foreground">
+        {chosen.length} of 3 chosen{full && ". Remove one to pick another."}
+      </p>
+      <ul id="subjects" className="flex flex-wrap gap-2" aria-label="UTME subjects">
+        <li>
+          <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input bg-muted px-4 font-semibold" aria-disabled="true">
+            English Language <span className="text-xs font-normal text-muted-foreground">Everyone writes English</span>
+          </span>
+        </li>
+        {options.map((s) => {
+          const on = chosen.includes(s.id);
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                aria-pressed={on}
+                aria-disabled={!on && full}
+                onClick={() => toggle(s.id)}
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold transition-colors duration-(--dur-fast)",
+                  on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-accent",
+                  !on && full && "opacity-50",
+                )}
+              >
+                {"utmeName" in s && s.utmeName ? s.utmeName : s.name}
+                {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>Needed</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {error && <p className="font-semibold text-fail">{error}</p>}
+      {req && (
+        <section aria-live="polite" aria-label="This course needs" className="rounded-xl border border-border bg-card p-4">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">This course needs</h2>
+          <ul className="mt-2 space-y-2">
+            {req.utme.required
+              .filter((s) => s !== "english")
+              .map((s) => (
+                <li key={s} className="flex items-center gap-2">
+                  <VerdictGlyph status={chosen.includes(s) ? "pass" : full ? "fail" : "unknown"} className="size-4" />
+                  {subjectName(s)}
+                </li>
+              ))}
+            {req.utme.oneOf.map((g, i) => {
+              const have = g.from.filter((s) => chosen.includes(s)).length;
+              return (
+                <li key={i} className="flex items-center gap-2">
+                  <VerdictGlyph status={have >= g.pick ? "pass" : full ? "fail" : "unknown"} className="size-4" />
+                  {g.pick} of {g.from.map(subjectName).join(", ")}
+                </li>
+              );
+            })}
+          </ul>
+          {full && missing.length > 0 && (
+            <p className="mt-3 text-sm">
+              This course needs {missing.map(subjectName).join(" and ")}. You can still change your UTME subjects until {REGISTRATION_CLOSES}.
+            </p>
+          )}
+        </section>
+      )}
+    </div>
+  );
+}
+
+const EXAMS: Exam[] = ["WAEC", "NECO", "NABTEB"];
+const CREDIT_LAST = GRADES.indexOf("C6");
+
+export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
+  const req = draft.programmeId ? findProgramme(data, draft.programmeId)?.programme.requirement : undefined;
+  const needed = new Map(req?.olevel.required.map((r) => [r.subject, r.minGrade]) ?? []);
+  const update = (i: number, grades: Draft["sittings"][number]["grades"], exam = draft.sittings[i].exam) =>
+    setDraft({ ...draft, sittings: draft.sittings.map((s, j) => (j === i ? { exam, grades } : s)) });
+
+  const best = new Map<string, number>();
+  for (const s of draft.sittings)
+    for (const [subject, g] of Object.entries(s.grades))
+      if (g && g !== "awaiting") best.set(subject, Math.min(best.get(subject) ?? 99, GRADES.indexOf(g)));
+  const credits = [...best.values()].filter((i) => i <= CREDIT_LAST).length;
+  const need = req && Math.min(...req.olevel.sittingOptions.map((o) => o.minCredits));
+
+  return (
+    <div className="space-y-6">
+      {req && need !== undefined && (
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          <span className="font-mono font-semibold text-foreground">{credits}</span> of {need} credits needed
+          {req.olevel.sittingOptions.every((o) => o.maxSittings === 1) && ", all in one sitting"}
+        </p>
+      )}
+      {draft.sittings.map((sitting, i) => {
+        const present = Object.keys(sitting.grades);
+        const addable = SUBJECTS.filter((s) => !present.includes(s.id));
+        return (
+          <section key={i} aria-label={`Sitting ${i + 1}`} className="rounded-xl border border-border bg-card p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-center gap-2 font-semibold">
+                {i === 0 ? "First sitting" : "Second sitting"}
+                <select
+                  value={sitting.exam}
+                  onChange={(e) => update(i, sitting.grades, e.target.value as Exam)}
+                  className="min-h-11 rounded-lg border border-input bg-card px-3"
+                >
+                  {EXAMS.map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              </label>
+              {i === 1 && (
+                <button type="button" onClick={() => setDraft({ ...draft, sittings: draft.sittings.slice(0, 1) })} className="min-h-11 px-2 text-sm font-semibold text-primary">
+                  Remove this sitting
+                </button>
+              )}
+            </div>
+            <ul className="mt-3 divide-y divide-border">
+              {present.map((subject) => {
+                const field = `grade-${i}-${subject}`;
+                const error = fieldError(errors, field);
+                const g = sitting.grades[subject];
+                const min = needed.get(subject);
+                return (
+                  <li key={subject} className="flex flex-wrap items-center gap-3 py-2">
+                    <span className="min-w-0 flex-1">
+                      {subjectName(subject)}
+                      {min && <span className="block text-xs text-muted-foreground">Needs {min} or better</span>}
+                      {error && <span className="block text-sm font-semibold text-fail">{error}</span>}
+                    </span>
+                    {min && g && g !== "awaiting" && (
+                      <VerdictGlyph status={GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail"} className="size-4" />
+                    )}
+                    <GradePicker id={field} subject={subject} value={g} invalid={!!error} onChange={(grade) => update(i, { ...sitting.grades, [subject]: grade })} />
+                    <button
+                      type="button"
+                      aria-label={`Remove ${subjectName(subject)}`}
+                      onClick={() => update(i, Object.fromEntries(Object.entries(sitting.grades).filter(([s]) => s !== subject)))}
+                      className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
+                    >
+                      <X aria-hidden className="size-4" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+              <Plus aria-hidden className="size-4" /> Add subject
+              <select
+                value=""
+                onChange={(e) => e.target.value && update(i, { ...sitting.grades, [e.target.value]: undefined })}
+                className="min-h-11 flex-1 rounded-lg border border-input bg-card px-3 font-normal"
+              >
+                <option value="">Choose a subject</option>
+                {addable.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </section>
+        );
+      })}
+      {fieldError(errors, "olevel") && <p className="font-semibold text-fail">{fieldError(errors, "olevel")}</p>}
+      {draft.sittings.length === 1 && (
+        <button
+          type="button"
+          onClick={() => setDraft({ ...draft, sittings: [...draft.sittings, { exam: "NECO", grades: {} }] })}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-input px-4 font-semibold text-primary"
+        >
+          <Plus aria-hidden className="size-4" /> Add a second sitting
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function StepScore({ draft, setDraft, errors }: StepProps) {
+  const error = fieldError(errors, "score");
+  const option = (value: Draft["scoreStatus"], title: string, hint: string) => (
+    <label
+      className={cn(
+        "flex min-h-16 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-(--dur-fast)",
+        draft.scoreStatus === value ? "border-primary bg-accent" : "border-input bg-card",
+      )}
+    >
+      <input type="radio" name="score-status" value={value} checked={draft.scoreStatus === value} onChange={() => setDraft({ ...draft, scoreStatus: value })} className="mt-1 size-5 accent-[var(--primary)]" />
+      <span>
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm text-muted-foreground">{hint}</span>
+      </span>
+    </label>
+  );
+  return (
+    <fieldset className="space-y-3">
+      <legend className="sr-only">Have you written UTME yet?</legend>
+      {option("planned", "Not yet (UTME 2027)", "We'll show the minimum UTME score this course needs.")}
+      {option("written", "Yes, I have a score", "Out of 400.")}
+      {draft.scoreStatus === "written" && (
+        <div>
+          <label htmlFor="score" className="font-semibold">
+            Your UTME score
+          </label>
+          <input
+            id="score"
+            inputMode="numeric"
+            autoComplete="off"
+            value={draft.score}
+            aria-invalid={!!error}
+            aria-describedby={error ? "score-error" : undefined}
+            onChange={(e) => setDraft({ ...draft, score: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })}
+            className={cn("mt-1 block min-h-11 w-32 rounded-lg border bg-card px-3 font-mono", error ? "border-2 border-fail-glyph" : "border-input")}
+          />
+          {error && (
+            <p id="score-error" className="mt-1 font-semibold text-fail">
+              {error}
+            </p>
+          )}
+        </div>
+      )}
+    </fieldset>
+  );
+}

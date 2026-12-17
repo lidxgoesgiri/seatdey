@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark tokens exist (PRD §6.3) but stay opt-in via .dark until verified on screen (PRD §6.9 Should). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-atkinson);
+  --font-mono: var(--font-atkinson-mono);
+  --font-heading: var(--font-atkinson);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-fits: var(--fits);
+  --color-fits-bg: var(--fits-bg);
+  --color-fits-glyph: var(--fits-glyph);
+  --color-risk: var(--risk);
+  --color-risk-bg: var(--risk-bg);
+  --color-risk-glyph: var(--risk-glyph);
+  --color-fail: var(--fail);
+  --color-fail-bg: var(--fail-bg);
+  --color-fail-glyph: var(--fail-glyph);
+  --color-unknown: var(--unknown);
+  --color-unknown-bg: var(--unknown-bg);
+  --color-unknown-glyph: var(--unknown-glyph);
+  --color-seat-filled: var(--seat-filled);
+  --color-seat-empty: var(--seat-empty);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Type scale, PRD §6.3 */
+  --text-display: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 750;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-title--font-weight: 700;
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 700;
+  --text-subheading: 1.125rem;
+  --text-subheading--line-height: 1.35;
+  --text-subheading--font-weight: 650;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.55;
+
+  /* Motion, PRD §6.6 */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light theme. Every text/UI pair here was checked with contrast_check.py (PRD §6.3). */
+:root {
+  --background: #f8f6f1;
+  --foreground: #18202f;
+  --card: #ffffff;
+  --card-foreground: #18202f;
+  --popover: #ffffff;
+  --popover-foreground: #18202f;
+  --primary: #1f3f96;
+  --primary-hover: #183275;
+  --primary-foreground: #ffffff;
+  --secondary: #efece5;
+  --secondary-foreground: #18202f;
+  --muted: #efece5;
+  --muted-foreground: #4e5768;
+  --accent: #e7ecf9;
+  --accent-foreground: #1f3f96;
+  --destructive: #c4322f;
+  --border: #e3ded4;
+  --input: #857f73;
+  --ring: #1f3f96;
+  --radius: 0.625rem;
+
+  --fits: #14653a;
+  --fits-bg: #e5f3e9;
+  --fits-glyph: #1a7f45;
+  --risk: #8a4b08;
+  --risk-bg: #fbf0da;
+  --risk-glyph: #b4630a;
+  --fail: #a1262b;
+  --fail-bg: #fbe8e7;
+  --fail-glyph: #c4322f;
+  --unknown: #4e5768;
+  --unknown-bg: #eceef2;
+  --unknown-glyph: #687083;
+  --seat-filled: #1f3f96;
+  --seat-empty: #8f887b;
+
+  --dur-instant: 100ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+}
+
+.dark {
+  --background: #0e131c;
+  --foreground: #e8ecf2;
+  --card: #151b26;
+  --card-foreground: #e8ecf2;
+  --popover: #151b26;
+  --popover-foreground: #e8ecf2;
+  --primary: #8ea7f2;
+  --primary-hover: #a9bdf6;
+  --primary-foreground: #0c1222;
+  --secondary: #1c2331;
+  --secondary-foreground: #e8ecf2;
+  --muted: #1c2331;
+  --muted-foreground: #a6afbf;
+  --accent: #1e2a4a;
+  --accent-foreground: #8ea7f2;
+  --destructive: #f2897f;
+  --border: #273043;
+  --input: #5e687c;
+  --ring: #8ea7f2;
+
+  --fits: #6fd39a;
+  --fits-bg: #0f2a1c;
+  --fits-glyph: #6fd39a;
+  --risk: #f0b45a;
+  --risk-bg: #2c2210;
+  --risk-glyph: #f0b45a;
+  --fail: #f2897f;
+  --fail-bg: #301718;
+  --fail-glyph: #f2897f;
+  --unknown: #a6afbf;
+  --unknown-bg: #1d2431;
+  --unknown-glyph: #a6afbf;
+  --seat-filled: #8ea7f2;
+  --seat-empty: #687287;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.6;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Inputs at 16px or more stop iOS from zooming on focus (PRD §6.3). */
+  input,
+  textarea,
+  select {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* Functional motion, PRD §6.6: transform and opacity only, played once. */
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes glyph-draw {
+  from {
+    stroke-dashoffset: 20;
+  }
+}
+@keyframes seat-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes seat-pulse {
+  50% {
+    transform: scale(1.15);
+  }
+}
+.glyph-draw {
+  stroke-dasharray: 20;
+  animation: glyph-draw var(--dur-base) var(--ease-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    /* Delays too: staggered items use fill-mode "both" and would stay hidden while waiting. */
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
