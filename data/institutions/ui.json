@@ -1975,6 +1975,27 @@
                 "government",
                 "history"
               ]
+            },
+            {
+              "pick": 2,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "economics",
+                "commerce",
+                "accounting",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "fine-art",
+                "music"
+              ]
             }
           ],
           "source": {

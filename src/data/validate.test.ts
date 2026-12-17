@@ -82,6 +82,28 @@ describe("validateDataset", () => {
     expect(errors).toContain('unilag-nursing: unknown fieldId "law"');
   });
 
+  it("rejects a UTME rule that needs more than three subjects besides English", () => {
+    const d = dataset();
+    const prog = (d.institutions.unilag as { programmes: { requirement: { utme: { required: string[]; oneOf: object[] } } }[] }).programmes[0];
+    prog.requirement.utme.required = ["literature-in-english"];
+    prog.requirement.utme.oneOf = [{ pick: 3, from: ["literature-in-english", "government", "history", "crs"] }];
+    expect(validateDataset(d, "2026-12-16").errors).toContain("unilag-nursing: UTME rule needs 4 subjects besides English, but UTME has room for 3");
+  });
+
+  it("rejects groups that repeat a required subject or can never be filled", () => {
+    const d = dataset();
+    const req = (d.institutions.unilag as { programmes: { requirement: { utme: { required: string[]; oneOf: object[] }; olevel: { oneOf: object[] } } }[] })
+      .programmes[0].requirement;
+    req.utme.required = ["literature-in-english"];
+    req.utme.oneOf = [{ pick: 2, from: ["literature-in-english", "english", "government"] }];
+    req.olevel.oneOf = [{ pick: 1, from: ["english", "mathematics"], minGrade: "C6" }];
+    expect(validateDataset(d, "2026-12-16").errors).toEqual([
+      "unilag-nursing: UTME group 1 repeats required literature-in-english, english",
+      "unilag-nursing: UTME group 1 picks 2 from only 1 subjects",
+      "unilag-nursing: O'level group 1 repeats required english",
+    ]);
+  });
+
   it("warns about sources read more than 90 days ago", () => {
     expect(validateDataset(dataset(), "2027-04-01").warnings).toHaveLength(2);
   });

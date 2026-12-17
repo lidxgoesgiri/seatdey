@@ -1,0 +1,275 @@
+[
+  {
+    "id": "uniben-computer-science-149-below-national",
+    "why": "149 is one point under the national minimum of 150 for degree courses",
+    "profile": {
+      "utme": { "combination": ["mathematics", "physics", "chemistry"], "score": 149, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "uniben-computer-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_NATIONAL"] }
+  },
+  {
+    "id": "uniben-computer-science-150-meets-national",
+    "why": "150 meets the national minimum exactly; UNIBEN's own Post-UTME minimum is unknown, so At risk, never a pass on a guess",
+    "profile": {
+      "utme": { "combination": ["mathematics", "physics", "chemistry"], "score": 150, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "uniben-computer-science" }
+    },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["SCORE_POSTUTME_UNKNOWN"], "excludeCodes": ["SCORE_BELOW_NATIONAL", "SCORE_OK"] }
+  },
+  {
+    "id": "unn-nursing-159-below-postutme",
+    "why": "159 clears the national minimum but is one point under UNN's Post-UTME minimum of 160",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 159, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unn-nursing-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"], "excludeCodes": ["SCORE_BELOW_NATIONAL"] }
+  },
+  {
+    "id": "unn-nursing-160-meets-postutme",
+    "why": "160 meets UNN's Post-UTME minimum exactly",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 160, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unn-nursing-science" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "lasu-nursing-194-below-postutme",
+    "why": "194 is one point under LASU's Post-UTME minimum of 195",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 194, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "lasu-nursing-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "lasu-nursing-195-meets-postutme",
+    "why": "195 meets LASU's Post-UTME minimum exactly",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 195, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "biology", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "lasu-nursing-science" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "unilag-nursing-199-below-postutme",
+    "why": "199 is one point under UNILAG's Post-UTME minimum of 200",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "physics"], "score": 199, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "biology", "grade": "B3" },
+              { "subject": "chemistry", "grade": "C4" },
+              { "subject": "physics", "grade": "C5" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unilag-nursing-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "unilag-nursing-200-meets-postutme",
+    "why": "200 meets UNILAG's Post-UTME minimum exactly; the aggregate cut-off stays information and is never compared with the UTME score",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "physics"], "score": 200, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "biology", "grade": "B3" },
+              { "subject": "chemistry", "grade": "C4" },
+              { "subject": "physics", "grade": "C5" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unilag-nursing-science" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK", "FIRST_CHOICE", "CUTOFF_AGGREGATE"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "unilag-nursing-physics-awaiting",
+    "why": "Physics result still pending: the course may fit, so At risk with the pending subject named, never Fits",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "physics"], "status": "planned" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "biology", "grade": "B3" },
+              { "subject": "chemistry", "grade": "C4" }
+            ]
+          }
+        ],
+        "awaiting": ["physics"]
+      },
+      "target": { "programmeId": "unilag-nursing-science" }
+    },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["OLEVEL_AWAITING"], "excludeCodes": ["OLEVEL_OK"] }
+  },
+  {
+    "id": "ui-political-science-government-and-two-sciences",
+    "why": "IBASS asks for Government or History plus two other Social Science / Arts subjects; Physics and Chemistry are neither",
+    "profile": {
+      "utme": { "combination": ["government", "physics", "chemistry"], "status": "planned" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "C5" },
+              { "subject": "government", "grade": "B3" },
+              { "subject": "physics", "grade": "C6" },
+              { "subject": "chemistry", "grade": "C4" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "ui-political-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_ONEOF_UNMET"] }
+  },
+  {
+    "id": "ui-political-science-government-and-two-arts",
+    "why": "Government plus Economics and Literature in English fills the UTME; the live brochure and the 2025 PDF differ, so At risk",
+    "profile": {
+      "utme": { "combination": ["government", "economics", "literature-in-english"], "status": "planned" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "C5" },
+              { "subject": "government", "grade": "B3" },
+              { "subject": "economics", "grade": "C6" },
+              { "subject": "literature-in-english", "grade": "C4" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "ui-political-science" }
+    },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["UTME_OK", "VERIFY_SOURCE"], "excludeCodes": ["UTME_ONEOF_UNMET"] }
+  }
+]

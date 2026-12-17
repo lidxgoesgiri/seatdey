@@ -61,6 +61,22 @@ export function validateDataset(raw: RawDataset, today: string): Report {
       if (programmes.has(p.id)) errors.push(`duplicate programme id "${p.id}"`);
       programmes.set(p.id, { ...p, institutionId: inst.id });
       if (fields && !fieldIds.has(p.fieldId)) errors.push(`${p.id}: unknown fieldId "${p.fieldId}"`);
+      // UTME is English plus three subjects; a rule needing more can never be met, so every check would say "Does not fit".
+      const utme = p.requirement?.utme;
+      const needed = utme ? utme.required.filter((s) => s !== "english").length + utme.oneOf.reduce((n, g) => n + g.pick, 0) : 0;
+      if (needed > 3) errors.push(`${p.id}: UTME rule needs ${needed} subjects besides English, but UTME has room for 3`);
+      // The engine never counts a required subject towards an "N of" group, so listing one there only shows up as a repeat on screen.
+      const groups = (label: string, required: string[], oneOf: { pick: number; from: string[] }[]) =>
+        oneOf.forEach((g, i) => {
+          const repeats = g.from.filter((s) => required.includes(s));
+          if (repeats.length) errors.push(`${p.id}: ${label} group ${i + 1} repeats required ${repeats.join(", ")}`);
+          const left = new Set(g.from.filter((s) => !required.includes(s))).size;
+          if (left < g.pick) errors.push(`${p.id}: ${label} group ${i + 1} picks ${g.pick} from only ${left} subjects`);
+        });
+      if (p.requirement) {
+        groups("UTME", ["english", ...p.requirement.utme.required], p.requirement.utme.oneOf);
+        groups("O'level", p.requirement.olevel.required.map((r) => r.subject), p.requirement.olevel.oneOf);
+      }
     }
   }
 

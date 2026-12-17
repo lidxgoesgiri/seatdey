@@ -126,5 +126,70 @@
       "score": 214,
       "programmeId": "uniport-civil-law"
     }
+  },
+  {
+    "id": "pidgin-messy-no-commas",
+    "text": "abeg o i wan do nursing for unilag. waec: eng b3 maths c4 bio b2 chem c5 phy c6. jamb na bio, chem n phy, i neva write am",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "C4"
+        },
+        {
+          "subject": "biology",
+          "grade": "B2"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "C5"
+        },
+        {
+          "subject": "physics",
+          "grade": "C6"
+        }
+      ],
+      "combination": [
+        "biology",
+        "chemistry",
+        "physics"
+      ],
+      "programmeId": "unilag-nursing-science"
+    }
+  },
+  {
+    "id": "pidgin-no-utme-subjects-not-guessed",
+    "text": "Na pharmacy for UI i dey find. I score 231 for jamb. Waec: english C5, maths B3, chemistry B2, biology C4, physics C6",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "C5"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "B3"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "B2"
+        },
+        {
+          "subject": "biology",
+          "grade": "C4"
+        },
+        {
+          "subject": "physics",
+          "grade": "C6"
+        }
+      ],
+      "combination": [],
+      "score": 231,
+      "programmeId": "ui-pharmacy"
+    }
   }
 ]

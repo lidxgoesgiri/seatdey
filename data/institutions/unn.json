@@ -221,9 +221,8 @@
           ],
           "oneOf": [
             {
-              "pick": 3,
+              "pick": 2,
               "from": [
-                "literature-in-english",
                 "government",
                 "history",
                 "crs",

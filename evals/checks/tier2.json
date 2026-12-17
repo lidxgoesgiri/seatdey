@@ -764,5 +764,59 @@
         "SCORE_BELOW_POSTUTME"
       ]
     }
+  },
+  {
+    "id": "unn-law-literature-and-two-arts",
+    "why": "Literature in English plus two Arts or Social Science subjects fills the UTME (IBASS: 'any other two'); live and the 2025 PDF differ, so At risk",
+    "profile": {
+      "utme": {
+        "combination": [
+          "literature-in-english",
+          "government",
+          "crs"
+        ],
+        "score": 250,
+        "status": "written"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "literature-in-english",
+                "grade": "B3"
+              },
+              {
+                "subject": "government",
+                "grade": "C4"
+              },
+              {
+                "subject": "crs",
+                "grade": "C5"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "C6"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unn-law"
+      }
+    },
+    "expected": {
+      "outcome": "AT_RISK",
+      "includeCodes": [
+        "VERIFY_SOURCE"
+      ]
+    }
   }
 ]
