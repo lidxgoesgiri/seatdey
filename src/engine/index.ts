@@ -176,7 +176,7 @@ function checkScore(
   else if (!post)
     reasons.push({ area: "score", status: "risk", code: "SCORE_POSTUTME_UNKNOWN", text: `We couldn't find ${institution.shortName}'s Post-UTME minimum. Check its admissions page before you register.` });
   else
-    reasons.push({ area: "score", status: "pass", code: "SCORE_OK", text: `Your UTME score of ${s} meets ${where} of ${binding.value}.`, source: binding.source });
+    reasons.push({ area: "score", status: "pass", code: "SCORE_OK", text: `Your UTME score of ${s} meets ${where} of ${binding.value} (${binding.cycle}).`, source: binding.source });
 
   if (post?.firstChoiceOnly)
     reasons.push({ area: "score", status: "info", code: "FIRST_CHOICE", text: `${institution.shortName} only screens candidates who chose it as their first choice.`, source: post.source });
@@ -293,7 +293,9 @@ function alternativesFor(profile: Profile, dataset: Dataset): CheckResult["alter
       const concern = v.reasons.find((r) => r.status === "risk" || r.status === "unknown")?.text;
       const merit = lastMerit(p.requirement);
       const cutoff = lowerHere(p) ? `Lower cut-off last cycle at ${p.institution.shortName} (${merit} vs ${targetMerit}). ` : "";
-      return { programmeId: p.id, outcome: v.outcome, why: cutoff + (concern ?? "Meets the published minimums.") };
+      // Without a UTME score only subjects and grades were checked, so the line must not claim more.
+      const met = v.reasons.some((r) => r.code === "SCORE_TARGET") ? "Subjects and grades meet the published minimums." : "Meets the published minimums.";
+      return { programmeId: p.id, outcome: v.outcome, why: cutoff + (concern ?? met) };
     });
 }
 

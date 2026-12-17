@@ -3,6 +3,7 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import type { Reason } from "@/contracts";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { verifiedSource } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { VerdictGlyph } from "./verdict-glyph";
 
@@ -33,12 +34,12 @@ export function ReasonRow({ reason, index = 0 }: { reason: Reason; index?: numbe
             <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
               <span
                 className={
-                  source.kind === "official" && source.secondCheck?.agrees
+                  verifiedSource(source)
                     ? "rounded-full border border-input px-2 py-0.5 text-xs font-semibold text-foreground"
                     : "rounded-full bg-risk-bg px-2 py-0.5 text-xs font-semibold text-risk"
                 }
               >
-                {source.kind === "official" && source.secondCheck?.agrees ? "Official" : "Verify"}
+                {verifiedSource(source) ? "Verified" : "One source"}
               </span>
               <span>{source.edition}</span>
               <span>Read on {READ.format(new Date(source.accessed))}</span>

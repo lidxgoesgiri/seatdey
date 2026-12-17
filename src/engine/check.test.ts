@@ -156,6 +156,13 @@ describe("UTME score", () => {
   });
 });
 
+describe("alternatives for a candidate without a UTME score", () => {
+  it("say only subjects and grades were checked", () => {
+    const r = check({ combo: ["biology", "chemistry", "physics"], target: "otheru-nursing" });
+    expect(r.alternatives[0]).toMatchObject({ programmeId: "testu-nursing", outcome: "FITS", why: "Subjects and grades meet the published minimums." });
+  });
+});
+
 describe("a profile that meets every published minimum", () => {
   it("fits, and tells a candidate who has not written UTME the score, first-choice rule and last cut-off", () => {
     const r = check({ combo: ["biology", "chemistry", "physics"], target: "testu-nursing" });

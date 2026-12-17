@@ -8,12 +8,13 @@ const noop = () => () => {};
 
 export function CountdownChip() {
   const now = useSyncExternalStore(noop, () => Math.floor(Date.now() / 3_600_000) * 3_600_000, () => null);
-  if (now === null || now > CLOSES) return null;
-  const days = Math.ceil((CLOSES - now) / 86_400_000);
+  if (now !== null && now > CLOSES) return null;
+  // The static HTML carries the date, so the deadline shows before (or without) JavaScript; the browser adds the day count.
+  const days = now === null ? null : Math.ceil((CLOSES - now) / 86_400_000);
   return (
     <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold">
       <span className="size-2 rounded-full bg-risk-glyph" aria-hidden />
-      UTME 2027 registration closes 17 Jan 2027 · {days === 1 ? "last day" : `${days} days left`}
+      UTME 2027 registration closes 17 Jan 2027{days !== null && ` · ${days === 1 ? "last day" : `${days} days left`}`}
     </p>
   );
 }

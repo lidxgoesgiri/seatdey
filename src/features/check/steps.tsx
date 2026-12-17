@@ -8,7 +8,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import type { Dataset } from "@/engine";
 import { REGISTRATION_CLOSES } from "@/features/result/copy";
 import { VerdictGlyph } from "@/features/result/verdict-glyph";
-import { findProgramme, subjectName } from "@/lib/catalog";
+import { anyOther, findProgramme, freeChoices, olevelText, subjectName, utmeParts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import type { Draft, Exam, StepError } from "./draft";
 import { GradePicker } from "./grade-picker";
@@ -18,23 +18,15 @@ type StepProps = { data: Dataset; draft: Draft; setDraft: (d: Draft) => void; er
 const fieldError = (errors: StepError[], field: string) => errors.find((e) => e.field === field)?.message;
 
 function Requires({ requirement }: { requirement: Requirement }) {
-  const u = requirement.utme;
-  const o = requirement.olevel;
   return (
     <dl className="grid gap-2 text-[0.9375rem]">
       <div>
         <dt className="text-sm text-muted-foreground">UTME subjects</dt>
-        <dd>
-          English Language, {u.required.filter((s) => s !== "english").map(subjectName).join(", ")}
-          {u.oneOf.map((g) => `, plus ${g.pick} of ${g.from.map(subjectName).join(", ")}`).join("")}
-        </dd>
+        <dd>{utmeParts(requirement.utme).join(" + ")}</dd>
       </div>
       <div>
         <dt className="text-sm text-muted-foreground">O&apos;level</dt>
-        <dd>
-          {o.sittingOptions.map((s) => `${s.minCredits} credits in ${s.maxSittings === 1 ? "one sitting" : "up to two sittings"}`).join(" or ")}
-          {o.required.length > 0 && `, including ${o.required.map((r) => subjectName(r.subject)).join(", ")}`}
-        </dd>
+        <dd>{olevelText(requirement.olevel)}</dd>
       </div>
       {requirement.postUtme && (
         <div>
@@ -158,14 +150,22 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
                 </li>
               ))}
             {req.utme.oneOf.map((g, i) => {
-              const have = g.from.filter((s) => chosen.includes(s)).length;
+              // A required subject never counts towards a group, as in the engine.
+              const from = g.from.filter((s) => s !== "english" && !req.utme.required.includes(s));
+              const have = from.filter((s) => chosen.includes(s)).length;
               return (
                 <li key={i} className="flex items-center gap-2">
                   <VerdictGlyph status={have >= g.pick ? "pass" : full ? "fail" : "unknown"} className="size-4" />
-                  {g.pick} of {g.from.map(subjectName).join(", ")}
+                  {g.pick} of {from.map(subjectName).join(", ")}
                 </li>
               );
             })}
+            {freeChoices(req.utme) > 0 && (
+              <li className="flex items-center gap-2">
+                <VerdictGlyph status="info" label="Your choice" className="size-4" />
+                Plus {anyOther(freeChoices(req.utme))}
+              </li>
+            )}
           </ul>
           {full && missing.length > 0 && (
             <p className="mt-3 text-sm">

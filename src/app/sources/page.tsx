@@ -2,25 +2,10 @@ import type { Metadata } from "next";
 import type { Source } from "@/contracts";
 import { Badge } from "@/components/ui/badge";
 import { loadDataset } from "@/data/load";
-import { subjectName } from "@/lib/catalog";
+import { StatusLegend } from "@/features/result/status-legend";
+import { olevelText, requirementStatus, utmeParts } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Sources and coverage" };
-
-const verified = (s: Source) => s.kind === "official" && s.secondCheck?.agrees === true;
-
-const LEGEND = [
-  ["Verified", "Two official sources say the same thing."],
-  ["Verify", "Only one official source confirmed it. Check JAMB IBASS before you register."],
-  ["Sources disagree", "Official sources say different things, so a check gives “Can't tell”."],
-  ["Can't tell", "We couldn't confirm this course yet. Check JAMB IBASS."],
-] as const;
-
-/** "English Language, Literature in English; 2 of Government, History", without stray separators or repeated subjects. */
-function utmeLine(utme: { required: string[]; oneOf: { pick: number; from: string[] }[] }) {
-  const required = utme.required.filter((s) => s !== "english");
-  const groups = utme.oneOf.map((g) => `${g.pick} of ${g.from.filter((s) => !required.includes(s)).map(subjectName).join(", ")}`);
-  return [["English Language", ...required.map(subjectName)].join(", "), ...groups].join("; ");
-}
 
 function SourceItem({ source }: { source: Source }) {
   return (
@@ -75,16 +60,7 @@ export default function SourcesPage() {
             <li>Each source shows the date we read it. Data version <span className="font-mono">{data.dataVersion}</span>.</li>
           </ul>
           <h3 className="mt-6 text-subheading">What the labels mean</h3>
-          <dl className="mt-3 grid max-w-[65ch] gap-x-4 gap-y-2 sm:grid-cols-[auto_1fr]">
-            {LEGEND.map(([label, meaning]) => (
-              <div key={label} className="contents">
-                <dt>
-                  <Badge variant={label === "Verified" ? "outline" : "secondary"}>{label}</Badge>
-                </dt>
-                <dd className="text-muted-foreground">{meaning}</dd>
-              </div>
-            ))}
-          </dl>
+          <StatusLegend className="mt-3" />
         </section>
 
         {national && (
@@ -107,13 +83,7 @@ export default function SourcesPage() {
             <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card">
               {inst.programmes.map((p) => {
                 const r = p.requirement;
-                const status: (typeof LEGEND)[number][0] = !r
-                  ? "Can't tell"
-                  : r.conflicts.length > 0
-                    ? "Sources disagree"
-                    : verified(r.utme.source) && verified(r.olevel.source)
-                      ? "Verified"
-                      : "Verify";
+                const status = requirementStatus(r);
                 return (
                   <li key={p.id} className="p-4">
                     <details>
@@ -124,13 +94,12 @@ export default function SourcesPage() {
                       {r ? (
                         <div className="mt-3 space-y-2 text-[0.9375rem]">
                           <p>
-                            <span className="text-muted-foreground">UTME: </span>
-                            {utmeLine(r.utme)}
+                            <span className="text-muted-foreground">UTME ({r.cycle}): </span>
+                            {utmeParts(r.utme).join(" + ")}
                           </p>
                           <p>
                             <span className="text-muted-foreground">O&apos;level: </span>
-                            {r.olevel.sittingOptions.map((o) => `${o.minCredits} credits in ${o.maxSittings === 1 ? "one sitting" : "up to two sittings"}`).join(" or ")}
-                            {r.olevel.required.length > 0 && `, including ${r.olevel.required.map((x) => subjectName(x.subject)).join(", ")}`}
+                            {olevelText(r.olevel)}
                           </p>
                           {r.postUtme && (
                             <p>

@@ -9,14 +9,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { checkProfile, type Dataset } from "@/engine";
-import { demandPerPlace, findProgramme } from "@/lib/catalog";
+import { demandPerPlace, findProgramme, requirementStatus, STATUS_MEANING } from "@/lib/catalog";
 import { decodeShare, encodeShare } from "@/lib/share";
 import { cn } from "@/lib/utils";
-import { AREA_TITLE, nextStep, outcomeCopy, reasonCounts } from "./copy";
+import { AREA_TITLE, fitsNote, nextStep, outcomeCopy, reasonCounts } from "./copy";
 import { CutoffRangeBar } from "./cutoff-range-bar";
 import { ProfileSummary } from "./profile-summary";
 import { ReasonRow } from "./reason-row";
 import { ShareActions } from "./share-actions";
+import { StatusLegend } from "./status-legend";
 import { OUTCOME_STATUS, VerdictGlyph } from "./verdict-glyph";
 
 const subscribe = (onChange: () => void) => {
@@ -36,6 +37,13 @@ const TONE: Record<Outcome, string> = {
 };
 
 const AREA_ORDER: Reason["area"][] = ["utme", "olevel", "score", "consideration", "conflict"];
+
+// Alternatives never include "Does not fit"; the other outcomes stay apart, so an unchecked course never reads as a fit.
+const ALT_GROUPS: { outcome: Outcome; title: string }[] = [
+  { outcome: "FITS", title: "You meet the published minimums" },
+  { outcome: "AT_RISK", title: "You might fit: check these first" },
+  { outcome: "CANT_TELL", title: "Can't tell yet: no verified requirements" },
+];
 const STATUS_ORDER: Reason["status"][] = ["fail", "risk", "unknown", "pass", "info"];
 
 export function ResultView({ data }: { data: Dataset }) {
@@ -85,6 +93,7 @@ function Result({
   const courseName = found ? `${found.programme.name}, ${found.institution.shortName}` : verdict.programmeId;
   const actions = verdict.reasons.filter((r) => r.status === "fail" || r.status === "risk" || r.status === "unknown");
   const read = found?.programme.requirement?.utme.source.accessed;
+  const status = requirementStatus(found?.programme.requirement ?? null);
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-10">
@@ -137,10 +146,22 @@ function Result({
             {found?.programme.requirement && ` · UTME ${found.programme.requirement.cycle}`}
             {read && ` · read ${read}`}
           </p>
-          {verdict.outcome === "FITS" && <p className="mt-2 text-sm font-semibold text-foreground">Meets published minimums — not an admission offer.</p>}
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-foreground">
+            <Badge variant="outline" className="bg-card">
+              {status}
+            </Badge>
+            {STATUS_MEANING[status]}
+          </p>
+          {verdict.outcome === "FITS" && <p className="mt-2 text-sm font-semibold text-foreground">{fitsNote(verdict.reasons)}</p>}
         </section>
 
-        <p className="text-sm text-muted-foreground">{reasonCounts(verdict.reasons)}</p>
+        <div>
+          <p className="text-sm text-muted-foreground">{reasonCounts(verdict.reasons)}</p>
+          <details className="mt-1 text-sm">
+            <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary">What “{status}” and the other labels mean</summary>
+            <StatusLegend className="mt-2" />
+          </details>
+        </div>
 
         {actions.length > 0 && (
           <section aria-labelledby="next-title" className="rounded-xl border border-border bg-card p-5">
@@ -182,46 +203,65 @@ function Result({
           })}
         </section>
 
-        {verdict.score && found && (
+        {verdict.score && found?.programme.requirement && (
           <section aria-labelledby="score-title">
             <h2 id="score-title" className="text-heading">
               Score and cut-off
             </h2>
             <div className="mt-4">
-              <CutoffRangeBar score={verdict.score} utmeScore={fragment.profile.utme.score} institution={found.institution.shortName} />
+              <CutoffRangeBar
+                score={verdict.score}
+                utmeScore={fragment.profile.utme.score}
+                institution={found.institution.shortName}
+                cycle={found.programme.requirement.cycle}
+              />
             </div>
           </section>
         )}
 
         <section aria-labelledby="alt-title">
           <h2 id="alt-title" className="text-heading">
-            Other courses you could fit
+            Other courses for your results
           </h2>
           {alternatives.length ? (
             <>
-            <ul id="alt-list" className="mt-4 grid gap-3 sm:grid-cols-2">
-              {(showAll ? alternatives : alternatives.slice(0, 6)).map((a) => {
-                const alt = findProgramme(data, a.programmeId);
-                const demand = alt && demandPerPlace(data, alt.programme.fieldId);
-                const altHash = `#${encodeShare({ ...fragment, profile: { ...fragment.profile, target: { programmeId: a.programmeId } } })}`;
+            {/* Sorted best first, so the first six favour "Fits"; each outcome keeps its own heading so nothing unchecked reads as a fit. */}
+            <div id="alt-list">
+              {ALT_GROUPS.map(({ outcome, title }) => {
+                const group = (showAll ? alternatives : alternatives.slice(0, 6)).filter((a) => a.outcome === outcome);
+                if (!group.length) return null;
                 return (
-                  <li key={a.programmeId}>
-                    <Link href={`/r${altHash}`} className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors duration-(--dur-fast) hover:border-input">
-                      <VerdictGlyph status={OUTCOME_STATUS[a.outcome]} className="mt-0.5" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-semibold">{alt?.programme.name ?? a.programmeId}</span>
-                        <span className="block text-sm text-muted-foreground">{alt?.institution.name}</span>
-                        <span className="mt-1 block text-sm">{a.why}</span>
-                        <span className="mt-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">
-                          {demand ? `${demand.ratio.toFixed(1)} applicants per place (${demand.cycle})` : "Demand unknown"}
-                        </span>
-                      </span>
-                      <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                    </Link>
-                  </li>
+                  <div key={outcome} className="mt-4">
+                    <h3 className="text-subheading">
+                      {outcome === "FITS" && fragment.profile.utme.score === undefined ? "Your subjects and grades meet the published minimums" : title}
+                    </h3>
+                    <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+                      {group.map((a) => {
+                        const alt = findProgramme(data, a.programmeId);
+                        const demand = alt && demandPerPlace(data, alt.programme.fieldId);
+                        const altHash = `#${encodeShare({ ...fragment, profile: { ...fragment.profile, target: { programmeId: a.programmeId } } })}`;
+                        return (
+                          <li key={a.programmeId}>
+                            <Link href={`/r${altHash}`} className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors duration-(--dur-fast) hover:border-input">
+                              <VerdictGlyph status={OUTCOME_STATUS[a.outcome]} className="mt-0.5" />
+                              <span className="min-w-0 flex-1">
+                                <span className="block font-semibold">{alt?.programme.name ?? a.programmeId}</span>
+                                <span className="block text-sm text-muted-foreground">{alt?.institution.name}</span>
+                                <span className="mt-1 block text-sm">{a.why}</span>
+                                <span className="mt-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">
+                                  {demand ? `${demand.ratio.toFixed(1)} applicants per place (${demand.cycle})` : "Demand unknown"}
+                                </span>
+                              </span>
+                              <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 );
               })}
-            </ul>
+            </div>
             {alternatives.length > 6 && (
               <Button
                 variant="outline"

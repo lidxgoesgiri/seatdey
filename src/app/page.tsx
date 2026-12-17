@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Info, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { loadDataset } from "@/data/load";
 import { outcomeCopy } from "@/features/result/copy";
@@ -11,7 +11,7 @@ import { sourcesRead } from "@/lib/catalog";
 import { encodeShare } from "@/lib/share";
 
 const EMPTY_PLACES =
-  "As of November 2026, 701,805 of 1,352,297 admission places (52%) were still unfilled.";
+  "2026 admission session, nationwide: as of November 2026, 701,805 of 1,352,297 admission places (52%) were still unfilled.";
 
 export default function Home() {
   const data = loadDataset();
@@ -50,6 +50,10 @@ export default function Home() {
                 See them
               </Link>
             </span>
+          </p>
+          <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
+            <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
+            <span>Not affiliated with JAMB or any university. Meeting the minimums is not an admission offer.</span>
           </p>
         </div>
 

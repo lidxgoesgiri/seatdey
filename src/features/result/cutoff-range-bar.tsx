@@ -6,7 +6,17 @@ const pct = (value: number, max: number) => `${Math.min(100, Math.max(0, (value 
  * Two separate scales that are never merged (PRD §6.5): the UTME score (0–400) is judged against the minimum,
  * while last cycle's cut-offs are aggregates (0–100) of UTME, O'level and Post-UTME and are shown for reference only.
  */
-export function CutoffRangeBar({ score, utmeScore, institution }: { score: NonNullable<Verdict["score"]>; utmeScore?: number; institution: string }) {
+export function CutoffRangeBar({
+  score,
+  utmeScore,
+  institution,
+  cycle,
+}: {
+  score: NonNullable<Verdict["score"]>;
+  utmeScore?: number;
+  institution: string;
+  cycle: number; // the admission cycle the course requirement is for
+}) {
   const meets = utmeScore === undefined ? undefined : utmeScore >= score.minUtme;
   const whose = score.minIsNational ? "the national minimum" : `${institution}'s minimum`;
   return (
@@ -39,6 +49,11 @@ export function CutoffRangeBar({ score, utmeScore, institution }: { score: NonNu
             </>
           )}
         </p>
+        {score.cycle < cycle && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            The {cycle} minimums are not published yet, so this is the {score.cycle} figure. It can change.
+          </p>
+        )}
       </figure>
 
       {score.lastCutoffs.length > 0 ? (
