@@ -1,0 +1,768 @@
+[
+  {
+    "id": "lasu-medicine-two-sittings",
+    "why": "All five credits, but spread over WAEC and NECO; LASU Medicine asks for one sitting",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "lasu-medicine-and-surgery"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "OLEVEL_SITTINGS"
+      ]
+    }
+  },
+  {
+    "id": "lasu-nursing-two-sittings-allowed",
+    "why": "Same results for LASU Nursing, which allows two sittings",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "lasu-nursing-science"
+      }
+    },
+    "expected": {
+      "outcome": "FITS",
+      "includeCodes": [
+        "UTME_OK",
+        "OLEVEL_OK"
+      ]
+    }
+  },
+  {
+    "id": "lasu-computer-science-sources-differ",
+    "why": "Meets IBASS live, but the 2025 brochure asks LASU candidates for Chemistry",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "economics"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "lasu-computer-science"
+      }
+    },
+    "expected": {
+      "outcome": "AT_RISK",
+      "includeCodes": [
+        "VERIFY_SOURCE"
+      ]
+    }
+  },
+  {
+    "id": "uniben-medicine-two-sittings",
+    "why": "UNIBEN's own admission policy asks Medicine candidates for one sitting",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniben-medicine-and-surgery"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "OLEVEL_SITTINGS"
+      ]
+    }
+  },
+  {
+    "id": "uniben-computer-science-one-other-science",
+    "why": "Only one other Science credit besides Physics (Economics is not a Science subject)",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "chemistry"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "economics",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniben-computer-science"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "OLEVEL_ONEOF_UNMET"
+      ]
+    }
+  },
+  {
+    "id": "uniben-computer-science-fits",
+    "why": "Two other Science credits (Chemistry, Biology); both sources agree",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "chemistry"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniben-computer-science"
+      }
+    },
+    "expected": {
+      "outcome": "FITS",
+      "includeCodes": [
+        "UTME_OK",
+        "OLEVEL_OK"
+      ]
+    }
+  },
+  {
+    "id": "uniben-accounting-no-second-source",
+    "why": "UNIBEN Accounting is not in the 2025 brochure, so there is no second check",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "economics",
+          "government"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "economics",
+                "grade": "C4"
+              },
+              {
+                "subject": "government",
+                "grade": "C5"
+              },
+              {
+                "subject": "commerce",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniben-accounting"
+      }
+    },
+    "expected": {
+      "outcome": "CANT_TELL",
+      "includeCodes": [
+        "NO_DATA"
+      ]
+    }
+  },
+  {
+    "id": "uniport-doctor-of-pharmacy-empty",
+    "why": "IBASS lists UNIPORT Doctor of Pharmacy with empty requirement cells",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniport-doctor-of-pharmacy"
+      }
+    },
+    "expected": {
+      "outcome": "CANT_TELL",
+      "includeCodes": [
+        "NO_DATA"
+      ]
+    }
+  },
+  {
+    "id": "uniport-civil-law-needs-arts",
+    "why": "Two Science subjects in the UTME combination; Civil Law needs three Arts or Social Science subjects",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "government"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "literature-in-english",
+                "grade": "C4"
+              },
+              {
+                "subject": "government",
+                "grade": "C5"
+              },
+              {
+                "subject": "crs",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "uniport-civil-law"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "UTME_ONEOF_UNMET"
+      ]
+    }
+  },
+  {
+    "id": "oau-computer-science-with-economics-two-entries",
+    "why": "Meets what both IBASS entries share, but IBASS lists the course twice with different rules",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "chemistry"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "oau-computer-science-with-economics"
+      }
+    },
+    "expected": {
+      "outcome": "CANT_TELL",
+      "includeCodes": [
+        "SOURCES_DISAGREE"
+      ]
+    }
+  },
+  {
+    "id": "oau-computer-science-with-economics-no-physics",
+    "why": "No Physics in the UTME combination fails both IBASS entries",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "oau-computer-science-with-economics"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "UTME_REQUIRED_MISSING"
+      ]
+    }
+  },
+  {
+    "id": "oau-computer-science-with-mathematics-fits",
+    "why": "English, Mathematics and three of the listed Science credits; both sources agree",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "chemistry"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "oau-computer-science-with-mathematics"
+      }
+    },
+    "expected": {
+      "outcome": "FITS",
+      "includeCodes": [
+        "UTME_OK",
+        "OLEVEL_OK"
+      ]
+    }
+  },
+  {
+    "id": "unn-medicine-two-sittings",
+    "why": "The 2025 brochure asks UNN Medicine candidates for one sitting",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unn-medicine-and-surgery"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "OLEVEL_SITTINGS"
+      ]
+    }
+  },
+  {
+    "id": "unn-nursing-score-below-postutme",
+    "why": "155 clears the National Minimum (150) but not UNN's Post-UTME minimum (160)",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "score": 155,
+        "status": "written"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unn-nursing-science"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "SCORE_BELOW_POSTUTME"
+      ]
+    }
+  }
+]

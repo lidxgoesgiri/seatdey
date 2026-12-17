@@ -1,0 +1,50 @@
+[
+  {
+    "id": "unilag-nursing-no-physics-utme",
+    "why": "Strong O'level results, but Physics is missing from the UTME combination",
+    "profile": { "utme": { "combination": ["biology", "chemistry", "economics"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "B2" }, { "subject": "biology", "grade": "B3" }, { "subject": "chemistry", "grade": "C4" }, { "subject": "physics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-nursing-science" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_REQUIRED_MISSING", "FIRST_CHOICE"] }
+  },
+  {
+    "id": "unilag-nursing-fits",
+    "why": "Same candidate with Physics in the UTME combination",
+    "profile": { "utme": { "combination": ["biology", "chemistry", "physics"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "B2" }, { "subject": "biology", "grade": "B3" }, { "subject": "chemistry", "grade": "C4" }, { "subject": "physics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-nursing-science" } },
+    "expected": { "outcome": "FITS", "includeCodes": ["UTME_OK", "OLEVEL_OK"] }
+  },
+  {
+    "id": "unilag-computer-science-needs-further-maths",
+    "why": "UNILAG Computer Science names Further Mathematics as an O'level credit",
+    "profile": { "utme": { "combination": ["mathematics", "physics", "chemistry"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "B2" }, { "subject": "biology", "grade": "B3" }, { "subject": "chemistry", "grade": "C4" }, { "subject": "physics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-computer-science" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_REQUIRED_MISSING"] }
+  },
+  {
+    "id": "unilag-computer-science-fits",
+    "why": "Further Mathematics present, one sitting",
+    "profile": { "utme": { "combination": ["mathematics", "physics", "chemistry"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "further-mathematics", "grade": "B3" }, { "subject": "physics", "grade": "B2" }, { "subject": "chemistry", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-computer-science" } },
+    "expected": { "outcome": "FITS", "includeCodes": ["OLEVEL_OK"] }
+  },
+  {
+    "id": "unilag-medicine-score-below-postutme",
+    "why": "195 clears the national minimum but not UNILAG's 200 for Post-UTME screening",
+    "profile": { "utme": { "combination": ["biology", "chemistry", "physics"], "score": 195, "status": "written" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "B2" }, { "subject": "biology", "grade": "B3" }, { "subject": "chemistry", "grade": "C4" }, { "subject": "physics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME", "FIRST_CHOICE"] }
+  },
+  {
+    "id": "unilag-law-two-of-economics-commerce-accounting",
+    "why": "UNILAG Law accepts only one of Economics, Commerce or Accounting in the UTME combination",
+    "profile": { "utme": { "combination": ["literature-in-english", "economics", "commerce"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "C6" }, { "subject": "literature-in-english", "grade": "B3" }, { "subject": "government", "grade": "C5" }, { "subject": "crs", "grade": "C4" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-law" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_ONEOF_UNMET"] }
+  },
+  {
+    "id": "unilag-law-valid-but-sources-differ",
+    "why": "Live IBASS and the 2025 brochure disagree on Principles of Accounting, so a fit is capped at At risk",
+    "profile": { "utme": { "combination": ["literature-in-english", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "C6" }, { "subject": "literature-in-english", "grade": "B3" }, { "subject": "government", "grade": "C5" }, { "subject": "crs", "grade": "C4" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-law" } },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["VERIFY_SOURCE"] }
+  },
+  {
+    "id": "unilag-history-no-verified-data",
+    "why": "No second official source found, so Can't tell instead of a guess",
+    "profile": { "utme": { "combination": ["history", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "B2" }] }], "awaiting": [] }, "target": { "programmeId": "unilag-history-and-strategic-studies" } },
+    "expected": { "outcome": "CANT_TELL", "includeCodes": ["NO_DATA"] }
+  }
+]

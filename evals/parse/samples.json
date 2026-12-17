@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pidgin-medicine-ui",
+    "text": "I get A1 for maths, B3 english, C4 physics, B2 chem and B3 bio for WAEC. My JAMB subjects na English, Physics, Chemistry and Biology. I wan read Medicine for UI.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "mathematics",
+          "grade": "A1"
+        },
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "physics",
+          "grade": "C4"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "B2"
+        },
+        {
+          "subject": "biology",
+          "grade": "B3"
+        }
+      ],
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "programmeId": "ui-medicine-and-surgery"
+    }
+  },
+  {
+    "id": "english-law-with-score",
+    "text": "WAEC: English C4, Literature B3, Government C5, CRS C6, Economics C5. UTME subjects: English, Literature in English, Government, CRS. I scored 236 in UTME. I want Law at University of Ibadan.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "C4"
+        },
+        {
+          "subject": "literature-in-english",
+          "grade": "B3"
+        },
+        {
+          "subject": "government",
+          "grade": "C5"
+        },
+        {
+          "subject": "crs",
+          "grade": "C6"
+        },
+        {
+          "subject": "economics",
+          "grade": "C5"
+        }
+      ],
+      "combination": [
+        "literature-in-english",
+        "government",
+        "crs"
+      ],
+      "score": 236,
+      "programmeId": "ui-law"
+    }
+  },
+  {
+    "id": "pidgin-shorthand-cs",
+    "text": "eng c5, maths b2, phy c6, chem b3, f maths a1. jamb subjects: eng, maths, chem, phy. abeg i fit read computer science for ibadan?",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "C5"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "B2"
+        },
+        {
+          "subject": "physics",
+          "grade": "C6"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "B3"
+        },
+        {
+          "subject": "further-mathematics",
+          "grade": "A1"
+        }
+      ],
+      "combination": [
+        "mathematics",
+        "chemistry",
+        "physics"
+      ],
+      "programmeId": "ui-computer-science"
+    }
+  },
+  {
+    "id": "pharmacy-alias-lasu",
+    "text": "My JAMB subjects are English, Physics, Chemistry and Biology. I want to study Pharmacy at LASU.",
+    "expected": {
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "programmeId": "lasu-doctor-of-pharmacy"
+    }
+  },
+  {
+    "id": "law-alias-uniport-with-score",
+    "text": "I scored 214 in UTME. My subjects were English, Literature in English, Government and CRS. I want to read Law at Uniport.",
+    "expected": {
+      "combination": [
+        "literature-in-english",
+        "government",
+        "crs"
+      ],
+      "score": 214,
+      "programmeId": "uniport-civil-law"
+    }
+  }
+]

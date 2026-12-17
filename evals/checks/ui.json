@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ui-medicine-fits",
+    "why": "Science candidate with every required subject and credit in one sitting",
+    "profile": { "utme": { "combination": ["physics", "chemistry", "biology"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }, { "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "FITS", "includeCodes": ["UTME_OK", "OLEVEL_OK", "SCORE_TARGET", "CUTOFF_AGGREGATE"] }
+  },
+  {
+    "id": "ui-medicine-utme-missing-physics",
+    "why": "The JAMB registrar's case: good results, wrong UTME combination",
+    "profile": { "utme": { "combination": ["mathematics", "chemistry", "biology"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }, { "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_REQUIRED_MISSING"] }
+  },
+  {
+    "id": "ui-medicine-two-sittings",
+    "why": "College of Medicine takes credits from one sitting only (UI 2026/27 notice)",
+    "profile": { "utme": { "combination": ["physics", "chemistry", "biology"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }] }, { "exam": "NECO", "grades": [{ "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_SITTINGS"] }
+  },
+  {
+    "id": "ui-medicine-english-d7",
+    "why": "A pass (D7) is not a credit",
+    "profile": { "utme": { "combination": ["physics", "chemistry", "biology"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "D7" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }, { "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }, { "subject": "economics", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_GRADE_LOW"] }
+  },
+  {
+    "id": "ui-medicine-score-below-postutme",
+    "why": "190 passes the national minimum (150) but not UI's Post-UTME minimum (200)",
+    "profile": { "utme": { "combination": ["physics", "chemistry", "biology"], "score": 190, "status": "written" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }, { "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"], "excludeCodes": ["SCORE_BELOW_NATIONAL"] }
+  },
+  {
+    "id": "ui-medicine-score-below-national",
+    "why": "140 is below JAMB's 2026 national minimum of 150 for degree courses",
+    "profile": { "utme": { "combination": ["physics", "chemistry", "biology"], "score": 140, "status": "written" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "B3" }, { "subject": "mathematics", "grade": "A1" }, { "subject": "physics", "grade": "C4" }, { "subject": "chemistry", "grade": "B2" }, { "subject": "biology", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-medicine-and-surgery" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_NATIONAL"] }
+  },
+  {
+    "id": "ui-law-six-credits-two-sittings",
+    "why": "UI Law accepts 6 credits across 2 sittings",
+    "profile": { "utme": { "combination": ["literature-in-english", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "literature-in-english", "grade": "B3" }, { "subject": "government", "grade": "C5" }] }, { "exam": "NECO", "grades": [{ "subject": "crs", "grade": "C6" }, { "subject": "economics", "grade": "C5" }, { "subject": "history", "grade": "C6" }] }], "awaiting": [] }, "target": { "programmeId": "ui-law" } },
+    "expected": { "outcome": "FITS", "includeCodes": ["OLEVEL_OK"] }
+  },
+  {
+    "id": "ui-law-five-credits-two-sittings",
+    "why": "Two sittings need 6 credits, not 5",
+    "profile": { "utme": { "combination": ["literature-in-english", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "literature-in-english", "grade": "B3" }, { "subject": "government", "grade": "C5" }] }, { "exam": "NECO", "grades": [{ "subject": "crs", "grade": "C6" }, { "subject": "economics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "ui-law" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_CREDITS_SHORT"] }
+  },
+  {
+    "id": "ui-law-missing-literature",
+    "why": "Literature in English is a named O'level credit for UI Law",
+    "profile": { "utme": { "combination": ["government", "crs", "history"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "government", "grade": "B3" }, { "subject": "crs", "grade": "C5" }, { "subject": "history", "grade": "C6" }, { "subject": "economics", "grade": "C5" }] }], "awaiting": [] }, "target": { "programmeId": "ui-law" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_REQUIRED_MISSING"] }
+  },
+  {
+    "id": "ui-computer-science-agric-not-science",
+    "why": "The fifth credit must be a science subject other than Agricultural Science",
+    "profile": { "utme": { "combination": ["mathematics", "chemistry", "physics"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "B3" }, { "subject": "chemistry", "grade": "C5" }, { "subject": "physics", "grade": "C6" }, { "subject": "agricultural-science", "grade": "A1" }] }], "awaiting": [] }, "target": { "programmeId": "ui-computer-science" } },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_ONEOF_UNMET"] }
+  },
+  {
+    "id": "ui-computer-science-fits-with-score",
+    "why": "Written UTME score of 250 clears both the national and Post-UTME minimums",
+    "profile": { "utme": { "combination": ["mathematics", "chemistry", "physics"], "score": 250, "status": "written" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "B3" }, { "subject": "chemistry", "grade": "C5" }, { "subject": "physics", "grade": "C6" }, { "subject": "further-mathematics", "grade": "B2" }] }], "awaiting": [] }, "target": { "programmeId": "ui-computer-science" } },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"] }
+  },
+  {
+    "id": "ui-economics-sources-disagree",
+    "why": "Live IBASS and the 2025 brochure differ, so a fit is capped at At risk with a verify note",
+    "profile": { "utme": { "combination": ["economics", "mathematics", "government"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "mathematics", "grade": "B3" }, { "subject": "economics", "grade": "C5" }, { "subject": "government", "grade": "C6" }, { "subject": "crs", "grade": "B2" }] }], "awaiting": [] }, "target": { "programmeId": "ui-economics" } },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["VERIFY_SOURCE"] }
+  },
+  {
+    "id": "ui-philosophy-no-verified-data",
+    "why": "No second official source was found, so SeatDey answers Can't tell instead of guessing",
+    "profile": { "utme": { "combination": ["literature-in-english", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "literature-in-english", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-philosophy" } },
+    "expected": { "outcome": "CANT_TELL", "includeCodes": ["NO_DATA"] }
+  }
+]
