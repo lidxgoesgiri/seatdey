@@ -19,7 +19,8 @@ let cached: SiteData | undefined;
 
 function fromFiles(): SiteData {
   const dir = join(process.cwd(), "data");
-  const raw = (path: string) => readFileSync(path, "utf8");
+  // Git can check the data out with CRLF on Windows; the version (and old share links) must not depend on line endings.
+  const raw = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
   const instDir = join(dir, "institutions");
   const instFiles = existsSync(instDir) ? readdirSync(instDir).filter((f) => f.endsWith(".json")).sort() : [];
   const demoPath = join(dir, "demo-profiles.json");
