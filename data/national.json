@@ -1,0 +1,15 @@
+[
+  {
+    "cycle": 2026,
+    "minUtme": { "degree": 150, "nursingCollege": 150, "nd": 100 },
+    "minAge": "16 years by 30 September 2026",
+    "source": {
+      "url": "https://jamb.gov.ng/uploads/documents/c4631649-c56c-45d9-bb4d-880b282a62db.pdf",
+      "page": 76,
+      "accessed": "2026-12-16",
+      "quote": "UTME/DE SCORE/GRADE FOR THE 2026 ADMISSION EXERCISE Minimum Thresholds i. Degree: 150 ii. ND: 100 iii. Colleges of Nursing: 150",
+      "kind": "official",
+      "edition": "JAMB 2026 Bi-Annual Report, section 2.16 (2026 Policy Meeting), item 15"
+    }
+  }
+]

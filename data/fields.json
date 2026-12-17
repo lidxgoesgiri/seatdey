@@ -1,0 +1,47 @@
+[
+  {
+    "id": "administration",
+    "name": "Administration",
+    "demand": { "cycle": 2025, "quota": 70478, "applications": 127556, "admitted": 55338, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "ADMINISTRATION DEGREE 127,556 55,338 70,478", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "agriculture",
+    "name": "Agriculture",
+    "demand": { "cycle": 2025, "quota": 44553, "applications": 42809, "admitted": 32805, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "AGRICULTURE 44,553 42,809 32,805", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "arts-humanities",
+    "name": "Arts and Humanities",
+    "demand": { "cycle": 2025, "quota": 75369, "applications": 106128, "admitted": 56491, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "ARTS AND HUMANITIES 75,369 106,128 56,491", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "demand": { "cycle": 2025, "quota": 198661, "applications": 146418, "admitted": 122064, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "EDUCATION 198,661 146,418", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "engineering-tech-environmental",
+    "name": "Engineering, Technology and Environmental Sciences",
+    "demand": { "cycle": 2025, "quota": 111422, "applications": 161501, "admitted": 86287, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "ENGINEERING/TECH/ENV 111,422 161,501", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "law",
+    "name": "Law and Legal Studies",
+    "demand": { "cycle": 2025, "quota": 10874, "applications": 58033, "admitted": 9724, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "LAW/LEGAL STUDIES 10,874 58,033", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "med-pharm-health",
+    "name": "Medicine, Pharmacy and Health Sciences",
+    "demand": { "cycle": 2025, "quota": 148486, "applications": 433298, "admitted": 120241, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "MED/PHARM/HEALTH SCIENCES 148,486 433,298", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "sciences",
+    "name": "Sciences",
+    "demand": { "cycle": 2025, "quota": 239082, "applications": 323828, "admitted": 181799, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "SCIENCES 239,082 323,828", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  },
+  {
+    "id": "social-sciences",
+    "name": "Social Sciences",
+    "demand": { "cycle": 2025, "quota": 161337, "applications": 256364, "admitted": 120414, "source": { "url": "https://jamb.gov.ng/uploads/documents/13c7e768-8db4-46b2-8929-decdcbf3c5df.pdf", "page": 84, "accessed": "2026-12-16", "quote": "SOCIAL SCIENCES 161,337 256,364", "kind": "official", "edition": "JAMB 2025 Annual Report, section 2.18 (2025 UTME admissions summary by faculty)" } }
+  }
+]

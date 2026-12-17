@@ -1,0 +1,638 @@
+{
+  "id": "unn",
+  "name": "University of Nigeria, Nsukka",
+  "shortName": "UNN",
+  "aliases": [
+    "Nsukka",
+    "University of Nigeria"
+  ],
+  "ibassId": 805,
+  "programmes": [
+    {
+      "id": "unn-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+            "page": 42,
+            "accessed": "2026-12-16",
+            "quote": "UNN requirements should be at one (1) sitting.",
+            "kind": "official",
+            "edition": "IBASS faculty brochure PDF (January 2025)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "unn-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "chemistry",
+            "biology",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Chemistry, Biology and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes including English Language, Physics, Mathematics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+            "page": 27,
+            "accessed": "2026-12-16",
+            "quote": "UNN requires `0' level credit passes or its equivalent at not more than two (2) sittings.",
+            "kind": "official",
+            "edition": "IBASS faculty brochure PDF (January 2025)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "unn-law",
+      "name": "Law",
+      "aliases": [],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "literature-in-english"
+          ],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "economics",
+                "commerce",
+                "accounting",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "fine-art",
+                "music"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Literature in English and any other two arts or social science subjects",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "mathematics",
+                "physics",
+                "chemistry",
+                "biology",
+                "agricultural-science",
+                "further-mathematics",
+                "computer-studies"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5)'O' Level credit passes to include English Language, Literature in English and Mathematics or any science subject approved by the University, obtained at a maximum of two sittings",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "approved by the University, obtained at a maximum of two sittings"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "unn-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "chemistry",
+                "agricultural-science",
+                "economics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Mathematics, Physics and one (1) of Biology, Chemistry, Agric Science, Economics and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "chemistry",
+                "biology",
+                "agricultural-science",
+                "economics",
+                "further-mathematics",
+                "computer-studies"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes to include English Language, Mathematics, Physics and any two (2) subjects from Chemistry, Biology, Agricultural Science, Economics, Further Mathematics, Computer Science, Data Processing and Information",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "at the SSCE, GCE, NECO O'Level or equivalent examinations in at most two sittings"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "unn-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "geography",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Mathematics, Economics plus any Social Science subject.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects. For NBC holders, the other two (2) relevant subjects could be from any",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://socialscs.unn.edu.ng/faculty/admission-requirement/",
+            "accessed": "2026-12-16",
+            "quote": "any of its courses to possess five credit level passes which must include a credit pass in English language and a science subject in not more than two sittings .",
+            "kind": "official",
+            "edition": "Faculty of the Social Sciences, UNN: Admission Requirement ('MINIMUM ENTRY REQUIREMENTS FOR ADMISSION INTO THE VARIOUS DEPARTMENTS IN THE FACULTY OF THE SOCIAL SCIENCES'; official unn.edu.ng subdomain; no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "unn-pharmacy",
+      "name": "Pharmacy",
+      "aliases": [
+        "B.Pharm"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings in SSCE or WASSCE or its equivalent.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "Five (5) credit passes in English Language, Mathematics, Physics, Chemistry and Biology at not more than two sittings in SSCE or WASSCE or its equivalent."
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.unn.edu.ng/2026-2027-screening-exercise-for-admission/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Nigeria hereby invites candidates who made UNN their first-choice institution in the 2026 Unified Tertiary Matriculation Examination (UTME) and scored 160 and above for screening exercise.",
+            "kind": "official",
+            "edition": "2026/2027 SCREENING EXERCISE FOR ADMISSION, Office of the Registrar (no date shown on page; page metadata article:published_time 2026-07-13)"
+          }
+        },
+        "cutoffs": []
+      }
+    }
+  ]
+}

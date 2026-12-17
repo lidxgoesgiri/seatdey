@@ -1,0 +1,567 @@
+{
+  "id": "uniben",
+  "name": "University of Benin",
+  "shortName": "UNIBEN",
+  "aliases": [
+    "Uniben",
+    "University of Benin, Benin City"
+  ],
+  "ibassId": 101,
+  "programmes": [
+    {
+      "id": "uniben-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "For candidates seeking admission into Medicine and Surgery they must obtain five ‘O’ level credit passes in one sitting.",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniben-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "chemistry",
+            "biology",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Chemistry, Biology and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes including English Language, Physics, Mathematics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "degree programme should possess the University Matriculation requirements of five ‘O’ level credit passes including English Language at not more than two sittings in WASC/SSCE/NECO/GCE, NABTEB or their University of",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniben-law",
+      "name": "Law",
+      "aliases": [],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "economics",
+                "commerce",
+                "accounting",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "fine-art",
+                "music"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Any three (3) Arts or Social Science subjects.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5)'O' Level credit passes to include English Language, Literature in English and Mathematics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "degree programme should possess the University Matriculation requirements of five ‘O’ level credit passes including English Language at not more than two sittings in WASC/SSCE/NECO/GCE, NABTEB or their University of",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniben-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "chemistry",
+                "agricultural-science",
+                "economics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Mathematics, Physics and one (1) of Biology, Chemistry, Agric Science, Economics and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "chemistry",
+                "biology",
+                "agricultural-science",
+                "further-mathematics",
+                "geography",
+                "computer-studies"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes to include English Language, Mathematics, Physics plus two (2) other Science subjects.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "degree programme should possess the University Matriculation requirements of five ‘O’ level credit passes including English Language at not more than two sittings in WASC/SSCE/NECO/GCE, NABTEB or their University of",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniben-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": null
+    },
+    {
+      "id": "uniben-pharmacy",
+      "name": "Pharmacy",
+      "aliases": [
+        "B.Pharm"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "degree programme should possess the University Matriculation requirements of five ‘O’ level credit passes including English Language at not more than two sittings in WASC/SSCE/NECO/GCE, NABTEB or their University of",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniben-doctor-of-pharmacy",
+      "name": "Doctor of Pharmacy",
+      "aliases": [
+        "Pharm.D",
+        "PharmD"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=101&school=UNIVERSITY%20OF%20BENIN,%20BENIN%20CITY,%20EDO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniben.edu/admission_policy.html",
+            "accessed": "2026-12-16",
+            "quote": "degree programme should possess the University Matriculation requirements of five ‘O’ level credit passes including English Language at not more than two sittings in WASC/SSCE/NECO/GCE, NABTEB or their University of",
+            "kind": "official",
+            "edition": "UNIVERSITY OF BENIN ADMISSION POLICY, section A. UNDERGRADUATE ADMISSIONS, Full-Time Degree Programmes (UTME) (no date shown)"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": null,
+        "cutoffs": []
+      }
+    }
+  ]
+}

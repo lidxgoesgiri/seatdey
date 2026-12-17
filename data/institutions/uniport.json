@@ -1,0 +1,673 @@
+{
+  "id": "uniport",
+  "name": "University of Port Harcourt",
+  "shortName": "UNIPORT",
+  "aliases": [
+    "Uniport",
+    "Port Harcourt",
+    "University of Port-Harcourt"
+  ],
+  "ibassId": 668,
+  "programmes": [
+    {
+      "id": "uniport-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "chemistry",
+            "biology",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Chemistry, Biology and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes including English Language, Physics, Mathematics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-civil-law",
+      "name": "Civil Law",
+      "aliases": [
+        "Law"
+      ],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "economics",
+                "commerce",
+                "accounting",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "fine-art",
+                "music"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Any three (3) Arts or Social Science subjects.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5)'O' Level credit passes to include English Language, Literature in English and Mathematics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "chemistry",
+                "agricultural-science",
+                "economics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Mathematics, Physics and one (1) of Biology, Chemistry, Agric Science, Economics and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "chemistry",
+                "biology",
+                "agricultural-science",
+                "further-mathematics",
+                "geography",
+                "computer-studies"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes to include English Language, Mathematics, Physics plus two (2) other Science subjects.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "geography",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Mathematics, Economics plus any Social Science subject.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects. For NBC holders, the other two (2) relevant subjects could be from any",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-pharmacy",
+      "name": "Pharmacy",
+      "aliases": [
+        "B.Pharm"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) SSC credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://www.uniport.edu.ng/wp-content/uploads/2025/01/General_Regulations_and_Statement_of_Academic_Policies.pdf",
+            "accessed": "2026-12-16",
+            "quote": "(b) Five (5) credits at O-Level in the relevant subjects, including English Language and Mathematics obtained at not more than two (2) sittings in the Senior Secondary School Certificate (SSC),",
+            "kind": "official",
+            "edition": "General Regulations and Statement of Academic Policies (approved at the 456th Meeting of Senate, 26 May 2021; version ratified 16 October 2023), section 2.1.1, (i) Unified Tertiary Matriculation Examination (UTME) Entry Admission Requirements"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 160,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://www.uniport.edu.ng/latest-info/advertisement-for-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "The University of Port Harcourt hereby invites candidates who chose the University as First Choice in the 2026 Unified Tertiary Matriculation Examination (UTME) and obtained a minimum score of 160,",
+            "kind": "official",
+            "edition": "ADVERTISEMENT FOR 2026/2027 POST-UTME SCREENING EXERCISE, signed Mrs. Gloria O. Chindah PhD, Registrar (no posted date shown; registration Friday, 15th May to Friday, 29th May, 2026)",
+            "secondCheck": {
+              "url": "https://www.uniport.edu.ng/latest-info/2026-2027-post-utme-screening-test-schedule/",
+              "edition": "2026/2027 POST-UTME SCREENING TEST SCHEDULE (no posted date shown)",
+              "accessed": "2026-12-17",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "uniport-doctor-of-pharmacy",
+      "name": "Doctor of Pharmacy",
+      "aliases": [
+        "Pharm.D",
+        "PharmD"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": null
+    }
+  ]
+}

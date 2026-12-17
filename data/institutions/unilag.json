@@ -1,0 +1,2522 @@
+{
+  "id": "unilag",
+  "name": "University of Lagos",
+  "shortName": "UNILAG",
+  "aliases": [
+    "Lagos",
+    "Unilag",
+    "University of Lagos, Akoka"
+  ],
+  "ibassId": 494,
+  "programmes": [
+    {
+      "id": "unilag-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 85.025,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Medicine & Surgery 85.025 79.975 79.75 83.8 81.325 81.775 81.575",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 79.8,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Nursing 79.8 73.2 73.7 77.5 77.1 77.85 77.65",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-law",
+      "name": "Law",
+      "aliases": [],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba"
+              ]
+            },
+            {
+              "pick": 1,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "economics",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language and any three Arts or Social Sciences subjects . Lagos accepts only ONE of Economics or Commerce or Accounting. Lagos also accepts Principle of Accounting. “Lagos does not",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "economics",
+                "commerce",
+                "accounting",
+                "geography",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Literature in English and any two Arts or Social Sciences subjects or Principles of Accounting and any one of Arts or Social",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 78.225,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Law 78.225 73.625 75.9 76.55 75.75 76.35 74.525",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "chemistry",
+                "biology"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and any of Chemistry or Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "further-mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "chemistry",
+                "biology"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Further Mathematics, Physics and Chemistry or Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 83.425,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Computer Science 83.425 80.125 79.6 82.025 77.5 79.2 78.1",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "accounting",
+                "geography",
+                "government",
+                "biology"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics and any one of Financial Accounting, Geography, Government and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "geography",
+                "further-mathematics",
+                "accounting",
+                "government",
+                "business-management",
+                "computer-studies",
+                "biology"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes to include English Language, Mathematics, Economics and any two (2) subjects from the following: Geography, Further Mathematics, Financial Accounting/Principles of Accounting, Government, Business Management, Data Processing/Computer",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 75.7,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Accounting 75.7 69.475 71.4 73.825 68.8 72.325 71",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-pharmacy",
+      "name": "Pharmacy",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Physics, Chemistry and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 76.4,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Pharmacy 76.4 69.175 69.5 73.3 69.55 73.725 71.275",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-medical-laboratory-science",
+      "name": "Medical Laboratory Science",
+      "aliases": [
+        "Medical Lab Science",
+        "MLS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 74.375,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Medical Laboratory Science 74.375 70.925 72 73 70.6 72.7 72.825",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-physiotherapy",
+      "name": "Physiotherapy",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 74.725,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Physiotherapy 74.725 66.25 72.975 74.2 73.6 72.25 73.175",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-physiology",
+      "name": "Physiology",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 72.875,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Physiology 72.875 66.45 63.8 70.225 57.3 70.925 67.95",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-radiography",
+      "name": "Radiography",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 77.375,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Radiography 77.375 74.9 73.975 76.9 70.35 75.625 76.7",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-pharmacology",
+      "name": "Pharmacology",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 73.125,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Pharmacology 73.125 69.025 69.65 71.925 67.075 66.3 71.6",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-biochemistry",
+      "name": "Biochemistry",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 69.4,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Biochemistry 69.4 64.775 66.275 66.275 65 64.375 67.15",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-microbiology",
+      "name": "Microbiology",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 68.075,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Microbiology 68.075 61.2 65.95 64.9 62 57.175 54.95",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-history-and-strategic-studies",
+      "name": "History and Strategic Studies",
+      "aliases": [
+        "History"
+      ],
+      "fieldId": "arts-humanities",
+      "requirement": null
+    },
+    {
+      "id": "unilag-political-science",
+      "name": "Political Science",
+      "aliases": [],
+      "fieldId": "social-sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "government"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "economics",
+                "geography"
+              ]
+            },
+            {
+              "pick": 1,
+              "from": [
+                "history",
+                "literature-in-english",
+                "crs",
+                "irs"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language , Government, Economics/Geography and any one of History, Literature-in-English, CRS/IRS.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "government",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "economics",
+                "geography"
+              ],
+              "minGrade": "C6"
+            },
+            {
+              "pick": 1,
+              "from": [
+                "history",
+                "literature-in-english",
+                "crs",
+                "irs"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five Level credit passes in English Language, Mathematics, Government, Economics/Geography and any one of History, Literature-in-English and CRS/IRS.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 68.15,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Political Science 68.15 58.325 62.75 64.275 58.75 52.075 60.9",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-philosophy",
+      "name": "Philosophy",
+      "aliases": [],
+      "fieldId": "arts-humanities",
+      "requirement": null
+    },
+    {
+      "id": "unilag-data-science",
+      "name": "Data Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "chemistry",
+                "biology",
+                "economics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and any one of Chemistry/Biology/Economics/Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "further-mathematics",
+                "chemistry",
+                "biology",
+                "economics",
+                "geography"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) WAEC/NECO SSCE credit passes in English Language, Mathematics, Physics and any of Further Mathematics /Chemistry /Biology/Economics/Geography at one sitting",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 76.925,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Data Science 76.925 72.65 74.025 75.775 73.9 74.3 72.675",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-statistics",
+      "name": "Statistics",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "chemistry",
+                "economics",
+                "biology",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and any of Chemistry, Economics, Biology and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "further-mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "economics",
+                "chemistry",
+                "geography"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Further Mathematics, Physics and any one of Economics, Chemistry and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 65.925,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Statistics 65.925 NIL 64.1 60.9 63.775 NIL 60.925",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-mathematics",
+      "name": "Mathematics",
+      "aliases": [
+        "Maths"
+      ],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "chemistry",
+                "economics",
+                "biology",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and any of Chemistry, Economics, Biology and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "further-mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "economics",
+                "chemistry",
+                "geography"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Further Mathematics, Physics and any one of Economics, Chemistry and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 63.675,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Mathematics 63.675 NIL 58.625 52.5 60.9 61.825 NIL",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-banking-and-finance",
+      "name": "Banking and Finance",
+      "aliases": [
+        "Banking & Finance"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics and any one (1) subject from Science, Social Science or Arts.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "accounting",
+                "geography",
+                "government",
+                "commerce",
+                "physics",
+                "chemistry"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Economics and any two (2) subjects from Financial Accounting, Geography, Government, Commerce, Business Studies, Physics and Chemistry.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 70.35,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Banking & Finance 70.35 59.225 64 67.625 61.725 55.875 57.375",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-business-administration",
+      "name": "Business Administration",
+      "aliases": [],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics and any one (1) subject from Science, Social Science or Arts.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Economics, and any two (2) subjects from Arts, Science and Social Sciences.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 69.3,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Business Administration 69.3 52.725 60.2 68.15 66.075 64.05 67.025",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unilag-actuarial-science",
+      "name": "Actuarial Science",
+      "aliases": [],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "accounting",
+                "geography",
+                "government",
+                "biology",
+                "chemistry",
+                "physics",
+                "further-mathematics",
+                "commerce"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics and any one (1) subject from Financial Accounting, Geography, Government, Biology, Chemistry, Physics, Further Mathematics, and Commerce.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "accounting",
+                "further-mathematics",
+                "crs",
+                "irs",
+                "geography",
+                "government",
+                "biology",
+                "chemistry",
+                "physics",
+                "commerce",
+                "civic-education"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O/Level credit passes in English Language, Mathematics, Economics, and any two (2) of Financial Accounting, Data Processing, Further Mathematics, CRS, IRS, Geography, Government, Biology, Chemistry, Physics, Commerce, Civic Education,",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "quote": "In addition, candidates must possess five (5) credit passes at one sitting in relevant O/level subjects, including English Language and Mathematics.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 200,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://unilag.edu.ng/important-notice-on-2026-2027-post-utme-screening-exercise/",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who made University of Lagos their first choice in the 2026/2027 UTME and scored 200 and above are eligible to apply for Post-UTME Online Screening.",
+            "kind": "official",
+            "edition": "UNILAG 2026/2027 Post-UTME screening notice (posted 9 June 2026)",
+            "secondCheck": {
+              "url": "https://unilag.edu.ng/2025-2026-post-utme-screening-exercise/",
+              "edition": "UNILAG 2025/2026 Post-UTME screening notice",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 64.925,
+            "source": {
+              "url": "https://unilag.edu.ng/unilag-releases-2025-2026-utme-merit-cut-off-marks/",
+              "accessed": "2026-12-16",
+              "quote": "Actuarial Science 64.925 59.725 NIL 63.15 64.05 60.375 59",
+              "kind": "official",
+              "edition": "UNILAG 2025/2026 UTME merit cut-off marks (published 3 October 2025)"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3079 @@
+{
+  "id": "ui",
+  "name": "University of Ibadan",
+  "shortName": "UI",
+  "aliases": [
+    "Ibadan",
+    "University of Ibadan, Ibadan",
+    "U.I."
+  ],
+  "ibassId": 392,
+  "programmes": [
+    {
+      "id": "ui-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 78.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medicine and Surgery 78.875 78.875 77.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 78.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medicine and Surgery 78.875 78.875 77.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 77.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medicine and Surgery 78.875 78.875 77.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level Credit Passes in English Language, Biology, Physics, Chemistry, and Mathematics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 71.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Nursing Science 71.375 71.375 67.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 71.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Nursing Science 71.375 71.375 67.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 67.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Nursing Science 71.375 71.375 67.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-law",
+      "name": "Law",
+      "aliases": [],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language and any three subjects from Arts, Social Science and / or Science.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level subjects at one sitting or 6 level subjects at 2 sittings to include English Language, Literature in English and any other subjects from Arts, Social Sciences or",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 70.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Law Law 70.875 70.875 67.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 70.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Law Law 70.875 70.875 67.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 67.625,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Law Law 70.875 70.875 67.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Chemistry and Physics .",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "further-mathematics",
+                "geography",
+                "computer-studies",
+                "technical-drawing"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level credit passes at one sitting or Six (6) level credit passes at 2 sittings to include English Language, Mathematics, Chemistry, Physics and one other Science subjects (excluding",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 63.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Computing Computer Science 63.5 63.5 53.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 63.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Computing Computer Science 63.5 63.5 53.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 53.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Computing Computer Science 63.5 63.5 53.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics"
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "economics",
+                "government",
+                "geography",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics and any two Social or Management science subjects",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "economics",
+                "accounting"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level subjects at one sitting or Six (6) level subjects at Two (2) sittings to include English Language, Mathematics and Economics/Financial Accounting and any 2 or 3 subjects",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 68.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Accounting 68.5 68.5 66.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 68.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Accounting 68.5 68.5 66.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 66.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Accounting 68.5 68.5 66.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-pharmacy",
+      "name": "Pharmacy",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology at a single sitting.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 69.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Pharmacy Pharmacy 69.125 69.125 62.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 69.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Pharmacy Pharmacy 69.125 69.125 62.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 62.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Pharmacy Pharmacy 69.125 69.125 62.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-physiotherapy",
+      "name": "Physiotherapy",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 65.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiotherapy 65.125 65.125 61.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 65.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiotherapy 65.125 65.125 61.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 61.625,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiotherapy 65.125 65.125 61.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-medical-laboratory-science",
+      "name": "Medical Laboratory Science",
+      "aliases": [
+        "Medical Lab Science",
+        "MLS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 63.25,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medical Laboratory Science 63.25 63.25 60.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 63.25,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medical Laboratory Science 63.25 63.25 60.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 60.25,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Medical Laboratory Science 63.25 63.25 60.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-human-nutrition-and-dietetics",
+      "name": "Human Nutrition and Dietetics",
+      "aliases": [
+        "Human Nutrition",
+        "Nutrition and Dietetics"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level Credit Passes in English Language, Mathematics, Chemistry, Biology and Physics.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 55.625,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Human Nutrition and Dietetics 55.625 55.625 52.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 55.625,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Human Nutrition and Dietetics 55.625 55.625 52.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 52.25,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Human Nutrition and Dietetics 55.625 55.625 52.25",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-physiology",
+      "name": "Physiology",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 55.75,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiology 55.75 55.75 55.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 55.75,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiology 55.75 55.75 55.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 55.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Physiology 55.75 55.75 55.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-biochemistry",
+      "name": "Biochemistry",
+      "aliases": [],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) Level Credit Passes in English Language, Mathematics, Physics, Chemistry and Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "Candidates also seeking admission to the programmes at the College of Medicine and Faculty of Pharmacy must possess five (5) credits at one sitting in relevant O level subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 53.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Biochemistry 53.125 53.125 53.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 53.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Biochemistry 53.125 53.125 53.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 53.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Biochemistry 53.125 53.125 53.125",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-microbiology",
+      "name": "Microbiology",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "biology",
+            "chemistry"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "physics",
+                "geography",
+                "mathematics"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Biology, Chemistry, Physics or Geography or Mathematics",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "physics",
+                "further-mathematics",
+                "geography",
+                "computer-studies",
+                "technical-drawing"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level credit passes at one (1) sitting or Six (6) level subjects at two (2) sittings to include English Language, Biology, Chemistry, Mathematics and any one or two",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 50.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Microbiology 50.5 50.5 50.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 50.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Microbiology 50.5 50.5 50.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 50.5,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Microbiology 50.5 50.5 50.5",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-industrial-chemistry",
+      "name": "Industrial Chemistry",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "chemistry",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "mathematics",
+                "biology"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Chemistry, Physics, Mathematics or Biology",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level subjects at one sitting or 6 level subjects at 2 sittings to include English Language, Mathematics, Chemistry, Physics, Biology and any subject as the 6th subject.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Industrial Chemistry 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Industrial Chemistry 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Industrial Chemistry 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-communication-and-language-arts",
+      "name": "Communication and Language Arts",
+      "aliases": [
+        "CLA",
+        "Communication Arts"
+      ],
+      "fieldId": "arts-humanities",
+      "requirement": null
+    },
+    {
+      "id": "ui-political-science",
+      "name": "Political Science",
+      "aliases": [],
+      "fieldId": "social-sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "history"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Government or History plus two other Social Science / Arts subjects",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "history"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level credit passes at one sitting or Six (6) level credit passes at 2 sittings to include English Language, Mathematics, Government/History and two or three other subjects.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 55.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Political Science 55.375 55.375 55.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 55.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Political Science 55.375 55.375 55.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 55.375,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Political Science 55.375 55.375 55.375",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-philosophy",
+      "name": "Philosophy",
+      "aliases": [],
+      "fieldId": "social-sciences",
+      "requirement": null
+    },
+    {
+      "id": "ui-mathematics",
+      "name": "Mathematics",
+      "aliases": [
+        "Maths"
+      ],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics"
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "biology",
+                "chemistry",
+                "physics",
+                "further-mathematics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, any two of the following: Biology, Chemistry, Physics, Further Mathematics or Geography",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "biology",
+                "chemistry",
+                "physics",
+                "further-mathematics",
+                "geography"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) level subjects at one sitting or 6 level subjects at English Language, Mathematics, and any two Science subjects from the following: Biology, Chemistry, Physics, Further Mathematics, Geography and",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Mathematics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Mathematics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 2,
+              "accessed": "2026-12-16",
+              "quote": "Mathematics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-statistics",
+      "name": "Statistics",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics"
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "biology",
+                "chemistry",
+                "physics",
+                "further-mathematics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics and any of the following subjects: Biology, Chemistry, Physics, Further Mathematics or Geography",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "biology",
+                "chemistry",
+                "physics",
+                "further-mathematics",
+                "geography"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) 'O' level subjects at one sitting or 6 'O' level subjects at two sittings to include: English Language, Mathematics and any other three subjects from the following: Biology,",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 50,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Statistics 50 50 50",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 50,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Statistics 50 50 50",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 50,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Statistics 50 50 50",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-physics",
+      "name": "Physics",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "chemistry",
+                "geography",
+                "further-mathematics"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and any of the following: Biology, Chemistry, Geography and Further Mathematics",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "biology",
+                "chemistry",
+                "geography",
+                "further-mathematics"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five (5) 'O' level subjects at one sitting or 6 'O' level subjects at two sittings to include: English Language, Mathematics, Physics and any two or three of the following:",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Physics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Physics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 51,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 3,
+              "accessed": "2026-12-16",
+              "quote": "Physics 51 51 51",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-economics",
+      "name": "Economics",
+      "aliases": [],
+      "fieldId": "social-sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "economics",
+            "mathematics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "accounting",
+                "government",
+                "history",
+                "geography",
+                "literature-in-english"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English language, Economics, Mathematics or any of Accounting, Government, History, Geography, Lit-in-English",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O’ level subjects passed at one sitting or 6 ‘O’ level subjects at two sittings to include: English language, Mathematics, Economics and any two / three of Art, Management",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/social2.e60f8b472d5ce2c89edc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 58.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Economics 58.125 58.125 53.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 58.125,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Economics 58.125 58.125 53.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 53.625,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Economics 58.125 58.125 53.625",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-banking-and-finance",
+      "name": "Banking and Finance",
+      "aliases": [],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "geography",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics, and any of Government, Geography, Commerce and Financial Accounting",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "geography",
+                "commerce",
+                "crs",
+                "irs",
+                "agricultural-science",
+                "accounting"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O’Level subjects at one sitting or six O’Level subjects at two sittings to include: English Language, Mathematics, Economics and two or three subjects of the following: Geography, Commerce, CRS/IRS,",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 51.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Banking and Finance 51.875 51.875 51.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 51.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Banking and Finance 51.875 51.875 51.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 51.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Banking and Finance 51.875 51.875 51.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ui-marketing-and-consumer-studies",
+      "name": "Marketing and Consumer Studies",
+      "aliases": [
+        "Marketing"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "commerce",
+                "government",
+                "accounting",
+                "geography",
+                "literature-in-english"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics, and any one of: Commerce, Government, Principles of Accounting, Geography, Literature in English",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            },
+            {
+              "maxSittings": 2,
+              "minCredits": 6
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "economics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "marketing",
+                "commerce",
+                "government",
+                "accounting",
+                "geography",
+                "literature-in-english"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=392&school=UNIVERSITY%20OF%20IBADAN,%20IBADAN,%20OYO%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five O’ level credit passes at one sitting, or 6 ‘O’ level credit passes at two sittings to include English Language, Mathematics, Economics, and any 2 or 3 of Marketing,",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ui.edu.ng/news/post-utmedirect-entry-screening-prospective-candidates-20262027-admission-exercise",
+            "quote": "For other programmes, candidates presenting two O level results must have at least six (6) credits in relevant subjects.",
+            "kind": "official",
+            "edition": "UI 2026/2027 Post-UTME/DE screening notice",
+            "accessed": "2026-12-16"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2025,
+          "minUtme": 200,
+          "firstChoiceOnly": false,
+          "source": {
+            "url": "https://ui.edu.ng/news/post-utme-direct-entry-screening-prospective-candidates-20252026-admission-exercise",
+            "accessed": "2026-12-16",
+            "quote": "Only candidates who scored 200 or above in the 2025 UTME are eligible to register for the Post-UTME Examination.",
+            "kind": "official",
+            "edition": "UI 2025/2026 Post-UTME/DE screening notice",
+            "secondCheck": {
+              "url": "https://ui.edu.ng/content/undergraduate-admissions-office",
+              "edition": "UI Undergraduate Admissions Office page",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": [
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "merit",
+            "value": 50.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Marketing and Consumer Studies 50.875 50.875 50.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "catchment",
+            "value": 50.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Marketing and Consumer Studies 50.875 50.875 50.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          },
+          {
+            "cycle": 2025,
+            "scale": "aggregate",
+            "list": "elds",
+            "value": 50.875,
+            "source": {
+              "url": "https://ui.edu.ng/sites/default/files/2025-26%20Cut-Off%20Marks%2012-9-2025%20FINAL.pdf",
+              "page": 1,
+              "accessed": "2026-12-16",
+              "quote": "Marketing and Consumer Studies 50.875 50.875 50.875",
+              "kind": "official",
+              "edition": "UI 2025/2026 Admission Exercise: Cut Off Marks (Undergraduate Admissions Unit)"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

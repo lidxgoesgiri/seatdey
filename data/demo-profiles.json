@@ -1,0 +1,351 @@
+[
+  {
+    "id": "demo-unilag-nursing-no-physics",
+    "label": "Nursing at UNILAG · no Physics in UTME",
+    "expectedOutcome": "DOES_NOT_FIT",
+    "profile": {
+      "utme": {
+        "combination": [
+          "biology",
+          "chemistry",
+          "economics"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C4"
+              },
+              {
+                "subject": "physics",
+                "grade": "C5"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unilag-nursing-science"
+      }
+    }
+  },
+  {
+    "id": "demo-unilag-computer-science-no-further-maths",
+    "label": "Computer Science at UNILAG · no Further Maths",
+    "expectedOutcome": "DOES_NOT_FIT",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "physics",
+          "chemistry"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C4"
+              },
+              {
+                "subject": "physics",
+                "grade": "C5"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unilag-computer-science"
+      }
+    }
+  },
+  {
+    "id": "demo-unilag-medicine-195",
+    "label": "Medicine at UNILAG · scored 195",
+    "expectedOutcome": "DOES_NOT_FIT",
+    "profile": {
+      "utme": {
+        "combination": [
+          "biology",
+          "chemistry",
+          "physics"
+        ],
+        "score": 195,
+        "status": "written"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C4"
+              },
+              {
+                "subject": "physics",
+                "grade": "C5"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "unilag-medicine-and-surgery"
+      }
+    }
+  },
+  {
+    "id": "demo-ui-medicine-no-physics",
+    "label": "Medicine at UI · no Physics in UTME",
+    "expectedOutcome": "DOES_NOT_FIT",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "A1"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "B2"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "ui-medicine-and-surgery"
+      }
+    }
+  },
+  {
+    "id": "demo-ui-law-pending-literature",
+    "label": "Law at UI · Literature result pending",
+    "expectedOutcome": "AT_RISK",
+    "profile": {
+      "utme": {
+        "combination": [
+          "literature-in-english",
+          "government",
+          "crs"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "C4"
+              },
+              {
+                "subject": "government",
+                "grade": "B3"
+              },
+              {
+                "subject": "crs",
+                "grade": "C5"
+              },
+              {
+                "subject": "history",
+                "grade": "C6"
+              },
+              {
+                "subject": "economics",
+                "grade": "C5"
+              }
+            ]
+          }
+        ],
+        "awaiting": [
+          "literature-in-english"
+        ]
+      },
+      "target": {
+        "programmeId": "ui-law"
+      }
+    }
+  },
+  {
+    "id": "demo-ui-law-two-sittings",
+    "label": "Law at UI · 6 credits over 2 sittings",
+    "expectedOutcome": "FITS",
+    "profile": {
+      "utme": {
+        "combination": [
+          "literature-in-english",
+          "government",
+          "crs"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "C4"
+              },
+              {
+                "subject": "literature-in-english",
+                "grade": "B3"
+              },
+              {
+                "subject": "government",
+                "grade": "C5"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "crs",
+                "grade": "C6"
+              },
+              {
+                "subject": "economics",
+                "grade": "C5"
+              },
+              {
+                "subject": "history",
+                "grade": "C6"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "ui-law"
+      }
+    }
+  },
+  {
+    "id": "demo-ui-computer-science-250",
+    "label": "Computer Science at UI · scored 250",
+    "expectedOutcome": "FITS",
+    "profile": {
+      "utme": {
+        "combination": [
+          "mathematics",
+          "chemistry",
+          "physics"
+        ],
+        "score": 250,
+        "status": "written"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "C4"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B3"
+              },
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "physics",
+                "grade": "C6"
+              },
+              {
+                "subject": "further-mathematics",
+                "grade": "B2"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "ui-computer-science"
+      }
+    }
+  }
+]

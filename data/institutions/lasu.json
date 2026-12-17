@@ -1,0 +1,667 @@
+{
+  "id": "lasu",
+  "name": "Lagos State University",
+  "shortName": "LASU",
+  "aliases": [
+    "Lasu",
+    "Lagos State University, Ojo"
+  ],
+  "ibassId": 503,
+  "programmes": [
+    {
+      "id": "lasu-medicine-and-surgery",
+      "name": "Medicine and Surgery",
+      "aliases": [
+        "Medicine",
+        "Medicine & Surgery",
+        "MBBS"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 1,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "candidates to be admitted into the degree programme shall possess a credit pass in each of the following: Physics, Chemistry, Biology, Mathematics and English language at the Senior Secondary Certificate",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "Mathematics and English language at the Senior Secondary Certificate (SSC) or their equivalents at one sitting."
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "lasu-nursing-science",
+      "name": "Nursing Science",
+      "aliases": [
+        "Nursing"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "candidate must obtain five Senior Secondary Certificate (SSC) (or its equivalent) credit passes including Mathematics, Physics, Chemistry, Biology and English Language at not more than two sittings.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "including Mathematics, Physics, Chemistry, Biology and English Language at not more than two sittings."
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "lasu-law",
+      "name": "Law",
+      "aliases": [],
+      "fieldId": "law",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "literature-in-english",
+                "government",
+                "history",
+                "crs",
+                "irs",
+                "geography",
+                "economics",
+                "commerce",
+                "accounting",
+                "french",
+                "arabic",
+                "hausa",
+                "igbo",
+                "yoruba",
+                "fine-art",
+                "music"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English and any three Arts or Social Science subjects. Eg. Literature, IRS/CRS, and Government",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "literature-in-english",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "five (5) subjects at O’ Level in a nationally recognised examination, including English Language and Literature in English obtained at not more than two sittings",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/law2.b9d2b9a1d45cec78c1f3.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "including English Language and Literature in English obtained at not more than two sittings"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "lasu-computer-science",
+      "name": "Computer Science",
+      "aliases": [],
+      "fieldId": "sciences",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "physics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "biology",
+                "chemistry",
+                "agricultural-science",
+                "economics",
+                "geography"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Physics and one of Biology, Chemistry, Agric Science, Economics and Geography.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 2,
+              "from": [
+                "chemistry",
+                "biology",
+                "agricultural-science",
+                "further-mathematics",
+                "geography",
+                "computer-studies"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Five Senior Secondary Certificate (SSC)-credits passes including English Language, Mathematics, Physics and any other relevant Science subjects in not more than two sittings.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/sciences2.bad9ac2971d976b5becc.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "including English Language, Mathematics, Physics and any other relevant Science subjects in not more than two sittings."
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "lasu-accounting",
+      "name": "Accounting",
+      "aliases": [
+        "Accountancy"
+      ],
+      "fieldId": "administration",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "mathematics",
+            "economics"
+          ],
+          "oneOf": [
+            {
+              "pick": 1,
+              "from": [
+                "government",
+                "geography",
+                "commerce",
+                "accounting"
+              ]
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Mathematics, Economics and any other Social Science subject.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [
+            {
+              "pick": 3,
+              "from": [
+                "accounting",
+                "commerce",
+                "economics",
+                "book-keeping",
+                "office-practice",
+                "marketing"
+              ],
+              "minGrade": "C6"
+            }
+          ],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "Credit passes in five Senior Secondary Certificate Examination (SSCE) subjects or its equivalent including English Language and Mathematics with any other three (3) from Principles of Accounting, Commerce, Economics and",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/administration2.761d70e6bc1b9835cf46.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": false
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "any other relevant WAEC/NECO commercial subjects at not more than two sittings."
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    },
+    {
+      "id": "lasu-doctor-of-pharmacy",
+      "name": "Doctor of Pharmacy",
+      "aliases": [
+        "Pharm.D",
+        "PharmD",
+        "Pharmacy"
+      ],
+      "fieldId": "med-pharm-health",
+      "requirement": {
+        "cycle": 2027,
+        "utme": {
+          "required": [
+            "physics",
+            "chemistry",
+            "biology"
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "English Language, Physics, Chemistry, and Biology.",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "olevel": {
+          "sittingOptions": [
+            {
+              "maxSittings": 2,
+              "minCredits": 5
+            }
+          ],
+          "required": [
+            {
+              "subject": "english",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "mathematics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "physics",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "chemistry",
+              "minGrade": "C6"
+            },
+            {
+              "subject": "biology",
+              "minGrade": "C6"
+            }
+          ],
+          "oneOf": [],
+          "source": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "quote": "The minimum academic requirements is credit level passes in five subjects at Senior Secondary Certificate including; English Language, Mathematics, Physics, Chemistry and Biology at not more than two (2) sittings",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "secondCheck": {
+              "url": "https://ibass.jamb.gov.ng/static/media/medical2.405f991c7ddd53f4c45b.pdf",
+              "edition": "IBASS faculty brochure PDF (January 2025)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          },
+          "sittingSource": {
+            "url": "https://ibass.jamb.gov.ng/brochure-courses?id=503&school=LAGOS%20STATE%20UNIVERSITY,%20OJO,%20LAGOS%20STATE",
+            "accessed": "2026-12-16",
+            "kind": "official",
+            "edition": "IBASS live brochure (2027 admission cycle)",
+            "quote": "English Language, Mathematics, Physics, Chemistry and Biology at not more than two (2) sittings"
+          }
+        },
+        "considerations": [],
+        "conflicts": [],
+        "postUtme": {
+          "cycle": 2026,
+          "minUtme": 195,
+          "firstChoiceOnly": true,
+          "source": {
+            "url": "https://lasu.edu.ng/home/news/read.php?id=642",
+            "accessed": "2026-12-16",
+            "quote": "Candidates who have chosen Lagos State University as their First Choice of institution in the 2026 Unified Tertiary Matriculation Examination (UTME), and have scored a minimum of 195 marks are",
+            "kind": "official",
+            "edition": "2026/2027 Online Admission Screening Exercise for 100 Level Regular and 200 Level Direct Entry Candidates (posted 01 Jun 2026, 05:58pm; signed Emmanuel A. FANU, Registrar and Secretary to Council)",
+            "secondCheck": {
+              "url": "https://lasu.edu.ng/home/news/read.php?id=552",
+              "edition": "2025/2026 Online Admission Screening Exercise for 100 Level Regular and Direct Entry Candidates (posted 27 Jun 2025, 12:29pm)",
+              "accessed": "2026-12-16",
+              "agrees": true
+            }
+          }
+        },
+        "cutoffs": []
+      }
+    }
+  ]
+}
