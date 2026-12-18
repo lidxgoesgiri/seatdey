@@ -51,6 +51,7 @@ flowchart LR
 ## Quality
 
 - `npm test` runs the Vitest suite: engine rules, data validation, the message parser, share links.
+- `npm run test:e2e` drives the real app in Chrome on a phone-sized screen, against a production build (run `npm run build` first) or a deployed site via `E2E_BASE_URL`: a Pidgin message typed on the home page, the step-by-step form with a later "Change", and the alternatives list ([e2e/flows.e2e.ts](e2e/flows.e2e.ts)).
 - `npm run eval` runs the golden admission cases and parser samples in [evals/](evals). Latest run: [evidence/eval-2026-12-17.md](evidence/eval-2026-12-17.md).
 - `npm run validate-data` checks every data file against the zod schemas, flags duplicate course ids and unknown fields, and warns about sources read more than 90 days ago.
 
