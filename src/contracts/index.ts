@@ -2,6 +2,10 @@
 import { z } from "zod";
 import subjectsFile from "../../data/subjects.json";
 
+// The CSP has no 'unsafe-eval'. Zod's JIT probe calls `new Function`, which the browser reports as a CSP violation
+// even though Zod catches the error, so validate without JIT. Our schemas are small; the speed difference is negligible.
+z.config({ jitless: true });
+
 export const SUBJECTS = subjectsFile.subjects;
 export const SubjectSchema = z.enum(SUBJECTS.map((s) => s.id) as [string, ...string[]]);
 export type Subject = z.infer<typeof SubjectSchema>;

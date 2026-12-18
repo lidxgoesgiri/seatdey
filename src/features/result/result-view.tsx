@@ -242,7 +242,8 @@ function Result({
                         const altHash = `#${encodeShare({ ...fragment, profile: { ...fragment.profile, target: { programmeId: a.programmeId } } })}`;
                         return (
                           <li key={a.programmeId}>
-                            <Link href={`/r${altHash}`} className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors duration-(--dur-fast) hover:border-input">
+                            {/* A plain link on purpose: the browser's own #-navigation fires hashchange, which this view listens for; next/link's pushState fires nothing. */}
+                            <a href={`/r${altHash}`} className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors duration-(--dur-fast) hover:border-input">
                               <VerdictGlyph status={OUTCOME_STATUS[a.outcome]} className="mt-0.5" />
                               <span className="min-w-0 flex-1">
                                 <span className="block font-semibold">{alt?.programme.name ?? a.programmeId}</span>
@@ -253,7 +254,7 @@ function Result({
                                 </span>
                               </span>
                               <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                            </Link>
+                            </a>
                           </li>
                         );
                       })}

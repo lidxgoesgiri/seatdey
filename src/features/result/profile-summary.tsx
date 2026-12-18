@@ -43,14 +43,15 @@ export function ProfileSummary({ profile, course, hash }: { profile: Profile; co
       </h2>
       <dl className="mt-2 divide-y divide-border">
         {rows.map((r) => (
-          <div key={r.label} className="flex items-start justify-between gap-3 py-3">
-            <div className="min-w-0">
-              <dt className="text-sm text-muted-foreground">{r.label}</dt>
-              <dd className="mt-0.5 break-words text-[0.9375rem]">{r.value}</dd>
-            </div>
-            <Link href={`/check?step=${r.step}${hash}`} className="inline-flex min-h-11 shrink-0 items-center rounded-md px-1 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              Change<span className="sr-only"> {r.label.toLowerCase()}</span>
-            </Link>
+          // A <dl> row may only hold <dt>/<dd>, so the Change link sits in a second <dd> placed by the grid.
+          <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 py-3">
+            <dt className="text-sm text-muted-foreground">{r.label}</dt>
+            <dd className="col-start-1 mt-0.5 break-words text-[0.9375rem]">{r.value}</dd>
+            <dd className="col-start-2 row-span-2 row-start-1">
+              <Link href={`/check?step=${r.step}${hash}`} className="inline-flex min-h-11 items-center rounded-md px-1 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+                Change<span className="sr-only"> {r.label.toLowerCase()}</span>
+              </Link>
+            </dd>
           </div>
         ))}
       </dl>
