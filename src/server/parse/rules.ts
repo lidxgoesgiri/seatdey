@@ -69,6 +69,7 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
   if (exams.length > 1) warnings.push("More than one exam was mentioned. Check which results belong to which sitting in the form.");
 
   const seenGrades = new Set<Subject>();
+  const courseBits: string[] = []; // segments without grades: where a course is named when no sentence says "want"/"read"
   let afterUtme = false; // "I scored 214 in UTME. My subjects were ..." names the combination in the next sentence
   for (const sentence of sentences(text)) {
     const lower = sentence.toLowerCase();
@@ -106,7 +107,10 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
       const seg = segment.toLowerCase();
       const subjects = subjectHits(seg);
       const grades = gradeHits(seg);
-      if (!grades.length) continue; // course names and chatter carry no grades
+      if (!grades.length) {
+        courseBits.push(seg); // course names and chatter carry no grades
+        continue;
+      }
       if (subjects.length !== grades.length) {
         unresolved.push(segment.slice(0, 80));
         continue;
@@ -123,9 +127,10 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
   }
 
   if (draft.utme.score !== undefined) draft.utme.status = "written";
-  // Course names often double as subject names ("Economics"), so look for the course where the candidate says what they want.
+  // Course names often double as subject names ("Economics", "Maths"), so look for the course where the candidate says
+  // what they want, else in the parts that carry no grades ("Maths B3, English C4. Law for UNILAG" means Law).
   const intent = sentences(text).filter((s) => INTENT_RE.test(s.toLowerCase())).join(" ").toLowerCase();
-  draft.target = resolveTarget(intent || lowerAll, institutions, warnings);
+  draft.target = resolveTarget(intent || courseBits.join(" ") || lowerAll, institutions, warnings);
   return { draft, unresolved, warnings };
 }
 

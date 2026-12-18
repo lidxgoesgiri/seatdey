@@ -441,7 +441,9 @@
     {
       "id": "ui-computer-science",
       "name": "Computer Science",
-      "aliases": [],
+      "aliases": [
+        "Comp Sci"
+      ],
       "fieldId": "sciences",
       "requirement": {
         "cycle": 2027,

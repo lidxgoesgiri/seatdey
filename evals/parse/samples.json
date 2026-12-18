@@ -191,5 +191,63 @@
       "score": 231,
       "programmeId": "ui-pharmacy"
     }
+  },
+  {
+    "id": "course-after-grades-no-intent",
+    "text": "Maths B3, English C4. Law for UNILAG",
+    "expected": {
+      "grades": [
+        {
+          "subject": "mathematics",
+          "grade": "B3"
+        },
+        {
+          "subject": "english",
+          "grade": "C4"
+        }
+      ],
+      "programmeId": "unilag-law"
+    }
+  },
+  {
+    "id": "shorthand-physic-lit-in-eng",
+    "text": "WAEC: English B3, Physic C4, Lit in Eng C5, Maths B2, Biology C6. JAMB subjects: English, Physic, Chemistry and Biology. I want Medicine at UI.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "physics",
+          "grade": "C4"
+        },
+        {
+          "subject": "literature-in-english",
+          "grade": "C5"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "B2"
+        },
+        {
+          "subject": "biology",
+          "grade": "C6"
+        }
+      ],
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "programmeId": "ui-medicine-and-surgery"
+    }
+  },
+  {
+    "id": "comp-sci-alias",
+    "text": "I wan read comp sci for UI",
+    "expected": {
+      "programmeId": "ui-computer-science"
+    }
   }
 ]

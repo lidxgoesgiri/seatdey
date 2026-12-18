@@ -328,7 +328,9 @@
     {
       "id": "unn-computer-science",
       "name": "Computer Science",
-      "aliases": [],
+      "aliases": [
+        "Comp Sci"
+      ],
       "fieldId": "sciences",
       "requirement": {
         "cycle": 2027,
@@ -500,7 +502,7 @@
           "source": {
             "url": "https://ibass.jamb.gov.ng/brochure-courses?id=805&school=UNIVERSITY%20OF%20NIGERIA,%20NSUKKA,%20ENUGU%20STATE",
             "accessed": "2026-12-16",
-            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects. For NBC holders, the other two (2) relevant subjects could be from any",
+            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects.",
             "kind": "official",
             "edition": "IBASS live brochure (2027 admission cycle)",
             "secondCheck": {

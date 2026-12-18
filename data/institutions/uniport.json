@@ -336,7 +336,9 @@
     {
       "id": "uniport-computer-science",
       "name": "Computer Science",
-      "aliases": [],
+      "aliases": [
+        "Comp Sci"
+      ],
       "fieldId": "sciences",
       "requirement": {
         "cycle": 2027,
@@ -514,7 +516,7 @@
           "source": {
             "url": "https://ibass.jamb.gov.ng/brochure-courses?id=668&school=UNIVERSITY%20OF%20PORT-HARCOURT,%20RIVERS%20STATE",
             "accessed": "2026-12-16",
-            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects. For NBC holders, the other two (2) relevant subjects could be from any",
+            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects.",
             "kind": "official",
             "edition": "IBASS live brochure (2027 admission cycle)",
             "secondCheck": {

@@ -86,4 +86,14 @@ describe("parseWithRules", () => {
     const waec = parseWithRules("I scored 214 in UTME. My WAEC subjects are English, Mathematics and Biology.", catalog);
     expect(waec.draft.utme.combination).toEqual([]);
   });
+
+  it("takes the course from the parts without grades when no sentence says what the candidate wants", () => {
+    const programmes = [
+      ...catalog[0].programmes,
+      { id: "unilag-mathematics", name: "Mathematics", aliases: ["Maths"], fieldId: "sciences", requirement: null },
+      { id: "unilag-law", name: "Law", aliases: [], fieldId: "law", requirement: null },
+    ];
+    const r = parseWithRules("Maths B3, English C4. Law for UNILAG", [{ ...catalog[0], programmes }]);
+    expect(r.draft.target.programmeId).toBe("unilag-law");
+  });
 });

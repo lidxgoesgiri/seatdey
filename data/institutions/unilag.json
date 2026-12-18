@@ -296,7 +296,7 @@
           "source": {
             "url": "https://ibass.jamb.gov.ng/brochure-courses?id=494&school=UNIVERSITY%20OF%20LAGOS,%20LAGOS%20STATE",
             "accessed": "2026-12-16",
-            "quote": "English Language and any three Arts or Social Sciences subjects . Lagos accepts only ONE of Economics or Commerce or Accounting. Lagos also accepts Principle of Accounting. “Lagos does not",
+            "quote": "English Language and any three Arts or Social Sciences subjects . Lagos accepts only ONE of Economics or Commerce or Accounting. Lagos also accepts Principle of Accounting.",
             "kind": "official",
             "edition": "IBASS live brochure (2027 admission cycle)",
             "secondCheck": {
@@ -410,7 +410,9 @@
     {
       "id": "unilag-computer-science",
       "name": "Computer Science",
-      "aliases": [],
+      "aliases": [
+        "Comp Sci"
+      ],
       "fieldId": "sciences",
       "requirement": {
         "cycle": 2027,
