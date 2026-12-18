@@ -654,6 +654,64 @@
     }
   },
   {
+    "id": "oau-medicine-two-sittings",
+    "why": "OAU's College of Health Sciences handbooks ask MBChB candidates for one sitting",
+    "profile": {
+      "utme": {
+        "combination": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "status": "planned"
+      },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              {
+                "subject": "english",
+                "grade": "B3"
+              },
+              {
+                "subject": "mathematics",
+                "grade": "B2"
+              },
+              {
+                "subject": "physics",
+                "grade": "C4"
+              }
+            ]
+          },
+          {
+            "exam": "NECO",
+            "grades": [
+              {
+                "subject": "chemistry",
+                "grade": "C5"
+              },
+              {
+                "subject": "biology",
+                "grade": "B3"
+              }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": {
+        "programmeId": "oau-medicine-and-surgery"
+      }
+    },
+    "expected": {
+      "outcome": "DOES_NOT_FIT",
+      "includeCodes": [
+        "OLEVEL_SITTINGS"
+      ]
+    }
+  },
+  {
     "id": "unn-medicine-two-sittings",
     "why": "The 2025 brochure asks UNN Medicine candidates for one sitting",
     "profile": {

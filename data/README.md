@@ -43,7 +43,7 @@ When the live brochure and the 2025 PDF differ, the live brochure is used and a 
 
 Notes per institution:
 
-- **OAU**: IBASS lists Computer Science with Economics twice with different rules. SeatDey checks what both entries require and answers **Can't tell** when that is all a candidate meets. A 2018 Nursing department handbook, hosted on a student association site, asks for one sitting; OAU's official general rule allows two, and SeatDey uses the official rule.
+- **OAU**: IBASS lists Computer Science with Economics twice with different rules. SeatDey checks what both entries require and answers **Can't tell** when that is all a candidate meets. Medicine and Surgery needs one sitting (two official College of Health Sciences handbooks, 2019–2024 and 2019–2020). Nursing allows two (the official 2019–2024 handbook; a 2018 copy on a student association site says one). Other courses use the university-wide rule of at most two sittings (Postgraduate College publication, 2026/27).
 - **UNN**: the sitting rule comes from an undated faculty page on unn.edu.ng that states it for all courses. Medicine and Surgery needs one sitting (2025 IBASS PDF).
 - **UNIBEN**: no dated Post-UTME notice could be read. The admission policy page states 200 but carries no date or session, so no UNIBEN minimum is claimed. Accounting is not in the 2025 PDF.
 - **UNIPORT**: the minimum rose from 150 (2025/26) to 160 (2026/27). Doctor of Pharmacy has empty requirement cells in IBASS.

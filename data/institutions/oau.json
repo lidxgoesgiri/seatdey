@@ -44,7 +44,7 @@
         "olevel": {
           "sittingOptions": [
             {
-              "maxSittings": 2,
+              "maxSittings": 1,
               "minCredits": 5
             }
           ],
@@ -85,11 +85,18 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://documents.oauife.edu.ng/download/faculty-of-basic-medical-sciences-handbook/",
+            "page": 51,
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "provided all the subjects are taken and passed at a single sitting.",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU College of Health Sciences, Faculty of Basic Medical Sciences Handbook 2019-2024, M.B.Ch.B./B.Ch.D. Entry Requirements (i)",
+            "secondCheck": {
+              "url": "https://documents.oauife.edu.ng/download/faculty-of-clinical-sciences/",
+              "edition": "OAU Faculty of Clinical Sciences Handbook 2019-2020, 21 Entry Requirements (i), pp. 57-58",
+              "accessed": "2026-12-18",
+              "agrees": true
+            }
           }
         },
         "considerations": [],
@@ -189,11 +196,12 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://documents.oauife.edu.ng/download/faculty-of-basic-medical-sciences-handbook/",
+            "page": 91,
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "at Credit Level in at least five subjects including English Language, Mathematics, Chemistry, Biology and Physics in not more than two sittings.",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU College of Health Sciences, Faculty of Basic Medical Sciences Handbook 2019-2024, B.N.Sc. 4.A Admission into Part I"
           }
         },
         "considerations": [],
@@ -301,11 +309,11 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://pgapply.oauife.edu.ng/files/2026-2027%20HARMATTAN%20PUBLICATION.pdf",
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "O'Level requirements for Matriculation into first degree programmes of the Obafemi Awolowo University, that is, Five Credit passes in relevant subjects at not more than two sittings",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU Postgraduate College, Harmattan 2026/2027 admission publication (university-wide matriculation requirement)"
           }
         },
         "considerations": [],
@@ -405,11 +413,11 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://pgapply.oauife.edu.ng/files/2026-2027%20HARMATTAN%20PUBLICATION.pdf",
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "O'Level requirements for Matriculation into first degree programmes of the Obafemi Awolowo University, that is, Five Credit passes in relevant subjects at not more than two sittings",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU Postgraduate College, Harmattan 2026/2027 admission publication (university-wide matriculation requirement)"
           }
         },
         "considerations": [],
@@ -535,11 +543,11 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://pgapply.oauife.edu.ng/files/2026-2027%20HARMATTAN%20PUBLICATION.pdf",
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "O'Level requirements for Matriculation into first degree programmes of the Obafemi Awolowo University, that is, Five Credit passes in relevant subjects at not more than two sittings",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU Postgraduate College, Harmattan 2026/2027 admission publication (university-wide matriculation requirement)"
           }
         },
         "considerations": [],
@@ -629,7 +637,7 @@
           "source": {
             "url": "https://ibass.jamb.gov.ng/brochure-courses?id=620&school=OBAFEMI%20AWOLOWO%20UNIVERSITY,%20ILE-IFE,%20OSUN%20STATE",
             "accessed": "2026-12-16",
-            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects. For NBC holders, the other two (2) relevant subjects could be from any",
+            "quote": "Five (5) SSC credit passes including English Language, Mathematics, Economics and any other two (2) other subjects.",
             "kind": "official",
             "edition": "IBASS live brochure (2027 admission cycle)",
             "secondCheck": {
@@ -640,11 +648,11 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://pgapply.oauife.edu.ng/files/2026-2027%20HARMATTAN%20PUBLICATION.pdf",
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "O'Level requirements for Matriculation into first degree programmes of the Obafemi Awolowo University, that is, Five Credit passes in relevant subjects at not more than two sittings",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU Postgraduate College, Harmattan 2026/2027 admission publication (university-wide matriculation requirement)"
           }
         },
         "considerations": [],
@@ -744,11 +752,11 @@
             }
           },
           "sittingSource": {
-            "url": "https://science.oauife.edu.ng/undergraduate/",
+            "url": "https://pgapply.oauife.edu.ng/files/2026-2027%20HARMATTAN%20PUBLICATION.pdf",
             "accessed": "2026-12-16",
-            "quote": "chosen from a list approved from time to time by Senate provided that in each case all the five subjects are taken and passed at not more than two sittings.",
+            "quote": "O'Level requirements for Matriculation into first degree programmes of the Obafemi Awolowo University, that is, Five Credit passes in relevant subjects at not more than two sittings",
             "kind": "official",
-            "edition": "Faculty of Science, OAU: Undergraduate, section 'General Entry Requirements' (official oauife.edu.ng subdomain; no date shown)"
+            "edition": "OAU Postgraduate College, Harmattan 2026/2027 admission publication (university-wide matriculation requirement)"
           }
         },
         "considerations": [],
