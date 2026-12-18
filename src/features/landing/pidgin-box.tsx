@@ -2,13 +2,17 @@
 
 import { ArrowRight, MessageSquareText } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { EXAMPLE_MESSAGE, TEXT_HANDOFF_KEY, writeSession } from "@/features/check/text-handoff";
 
 export function PidginBox() {
   const router = useRouter();
   const [text, setText] = useState("");
+  // The /check route may still be loading on a slow connection; the spinner shows the tap was taken.
+  const [pending, startTransition] = useTransition();
   const typed = text.trim().length > 0;
 
   return (
@@ -16,9 +20,9 @@ export function PidginBox() {
       onSubmit={(e) => {
         e.preventDefault();
         writeSession(TEXT_HANDOFF_KEY, typed ? text.trim() : EXAMPLE_MESSAGE);
-        router.push("/check?mode=text");
+        startTransition(() => router.push("/check?mode=text"));
       }}
-      className="rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-[border-color,box-shadow] duration-(--dur-base) focus-within:border-primary/40 focus-within:shadow-md"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-subheading">
@@ -39,12 +43,14 @@ export function PidginBox() {
         placeholder={EXAMPLE_MESSAGE}
         className="mt-3 min-h-28 resize-none text-base"
       />
-      <button
-        type="submit"
-        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-primary px-4 text-[0.9375rem] font-semibold text-primary transition-[background-color,transform] duration-(--dur-fast) hover:bg-accent active:scale-[0.98]"
-      >
-        {typed ? "Read my message" : "Try the example"} <ArrowRight aria-hidden className="size-4" />
-      </button>
+      <Button type="submit" variant="outline" size="touch" disabled={pending} aria-busy={pending} className="group/cta mt-3 border-primary text-primary disabled:opacity-80">
+        {typed ? "Read my message" : "Try the example"}
+        {pending ? (
+          <Spinner aria-hidden />
+        ) : (
+          <ArrowRight aria-hidden className="size-4 transition-transform duration-(--dur-fast) ease-move group-hover/cta:translate-x-0.5" />
+        )}
+      </Button>
       <p className="mt-2 text-sm text-muted-foreground">Leave out your name and phone number. We read the message once and don&apos;t store it.</p>
     </form>
   );

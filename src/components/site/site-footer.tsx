@@ -53,7 +53,7 @@ export function SiteFooter() {
           </section>
         </div>
         <p className="mt-8 max-w-[90ch] text-sm text-muted-foreground">
-          Built with open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, cmdk, Lucide, Sonner and Zod. Type: Atkinson Hyperlegible
+          Built with open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, Aceternity UI, Motion, Vaul, cmdk, Lucide, Sonner and Zod. Type: Atkinson Hyperlegible
           Next and Mono by the Braille Institute.{" "}
           <a href={REPO} target="_blank" rel="noreferrer" className={linkClass}>
             Code on GitHub<span className="sr-only"> (opens in new tab)</span>

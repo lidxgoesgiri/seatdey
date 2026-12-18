@@ -7,7 +7,9 @@ import type { Outcome, Reason } from "@/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { HoverEffect } from "@/components/ui/card-hover-effect";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { checkProfile, type Dataset } from "@/engine";
 import { demandPerPlace, findProgramme, requirementStatus, STATUS_MEANING } from "@/lib/catalog";
 import { decodeShare, encodeShare } from "@/lib/share";
@@ -79,12 +81,14 @@ function Result({
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [href]);
-  // Keyed by href, so opening another result collapses the list again.
+  // Keyed by href, so opening another result starts again on the first tab, collapsed.
   const [expandedFor, setExpandedFor] = useState<string | null>(null);
+  const [tabFor, setTabFor] = useState<{ href: string; value: string } | null>(null);
   const url = new URL(href);
 
   const { verdict, alternatives } = result;
-  const showAll = expandedFor === href;
+  const groups = ALT_GROUPS.map((g) => ({ ...g, items: alternatives.filter((a) => a.outcome === g.outcome) })).filter((g) => g.items.length);
+  const tab = tabFor?.href === href ? tabFor.value : groups[0]?.outcome;
   const found = findProgramme(data, verdict.programmeId);
   const { label, line } = outcomeCopy(verdict.outcome, verdict.reasons);
   const shared = url.searchParams.get("s") === "1";
@@ -223,58 +227,73 @@ function Result({
           <h2 id="alt-title" className="text-heading">
             Other courses for your results
           </h2>
-          {alternatives.length ? (
-            <>
-            {/* Sorted best first, so the first six favour "Fits"; each outcome keeps its own heading so nothing unchecked reads as a fit. */}
-            <div id="alt-list">
-              {ALT_GROUPS.map(({ outcome, title }) => {
-                const group = (showAll ? alternatives : alternatives.slice(0, 6)).filter((a) => a.outcome === outcome);
-                if (!group.length) return null;
+          {groups.length ? (
+            // One tab per outcome, best first, so nothing unchecked ever sits beside a fit; the counts show the whole picture at once.
+            <Tabs value={tab} onValueChange={(value) => setTabFor({ href, value })} className="mt-3">
+              <TabsList aria-label="Other courses by result" className="w-full justify-start overflow-x-auto overflow-y-hidden group-data-horizontal/tabs:h-auto sm:w-fit">
+                {groups.map(({ outcome, items }) => (
+                  <TabsTrigger
+                    key={outcome}
+                    value={outcome}
+                    className="h-auto min-h-11 flex-none gap-2 px-3 text-[0.9375rem] font-semibold text-muted-foreground"
+                  >
+                    <span aria-hidden>
+                      <VerdictGlyph status={OUTCOME_STATUS[outcome]} className="size-4" />
+                    </span>
+                    {outcomeCopy(outcome, []).label}
+                    <span className="rounded-full border border-border px-1.5 font-mono text-xs">{items.length}</span>
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+              {groups.map(({ outcome, title, items }) => {
+                const key = `${href}|${outcome}`;
+                const showAll = expandedFor === key;
                 return (
-                  <div key={outcome} className="mt-4">
-                    <h3 className="text-subheading">
-                      {outcome === "FITS" && fragment.profile.utme.score === undefined ? "Your subjects and grades meet the published minimums" : title}
-                    </h3>
-                    <ul className="mt-2 grid gap-3 sm:grid-cols-2">
-                      {group.map((a) => {
+                  <TabsContent key={outcome} value={outcome} className="mt-2 text-base">
+                    <p className="text-muted-foreground">
+                      {outcome === "FITS" && fragment.profile.utme.score === undefined ? "Your subjects and grades meet the published minimums." : `${title}.`}
+                    </p>
+                    <HoverEffect
+                      id="alt-list"
+                      className="mt-4"
+                      items={showAll ? items : items.slice(0, 6)}
+                      itemKey={(a) => a.programmeId}
+                      renderItem={(a) => {
                         const alt = findProgramme(data, a.programmeId);
                         const demand = alt && demandPerPlace(data, alt.programme.fieldId);
                         const altHash = `#${encodeShare({ ...fragment, profile: { ...fragment.profile, target: { programmeId: a.programmeId } } })}`;
                         return (
-                          <li key={a.programmeId}>
-                            {/* A plain link on purpose: the browser's own #-navigation fires hashchange, which this view listens for; next/link's pushState fires nothing. */}
-                            <a href={`/r${altHash}`} className="flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-colors duration-(--dur-fast) hover:border-input">
-                              <VerdictGlyph status={OUTCOME_STATUS[a.outcome]} className="mt-0.5" />
-                              <span className="min-w-0 flex-1">
-                                <span className="block font-semibold">{alt?.programme.name ?? a.programmeId}</span>
-                                <span className="block text-sm text-muted-foreground">{alt?.institution.name}</span>
-                                <span className="mt-1 block text-sm">{a.why}</span>
-                                <span className="mt-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">
-                                  {demand ? `${demand.ratio.toFixed(1)} applicants per place (${demand.cycle})` : "Demand unknown"}
-                                </span>
+                          // A plain link on purpose: the browser's own #-navigation fires hashchange, which this view listens for; next/link's pushState fires nothing.
+                          <a
+                            href={`/r${altHash}`}
+                            className="group/alt flex h-full items-start gap-3 rounded-xl border border-border bg-card p-4 transition-[border-color,transform] duration-(--dur-fast) hover:border-input active:scale-[0.99]"
+                          >
+                            <VerdictGlyph status={OUTCOME_STATUS[a.outcome]} className="mt-0.5" />
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-semibold">{alt?.programme.name ?? a.programmeId}</span>
+                              <span className="block text-sm text-muted-foreground">{alt?.institution.name}</span>
+                              <span className="mt-1 block text-sm">{a.why}</span>
+                              <span className="mt-2 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-semibold">
+                                {demand ? `${demand.ratio.toFixed(1)} applicants per place (${demand.cycle})` : "Demand unknown"}
                               </span>
-                              <ArrowRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                            </a>
-                          </li>
+                            </span>
+                            <ArrowRight
+                              aria-hidden
+                              className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-(--dur-fast) ease-move group-hover/alt:translate-x-0.5 group-hover/alt:text-primary"
+                            />
+                          </a>
                         );
-                      })}
-                    </ul>
-                  </div>
+                      }}
+                    />
+                    {items.length > 6 && (
+                      <Button variant="outline" size="touch" className="mt-4" aria-controls="alt-list" aria-expanded={showAll} onClick={() => setExpandedFor(showAll ? null : key)}>
+                        {showAll ? "Show fewer" : `Show all ${items.length}`}
+                      </Button>
+                    )}
+                  </TabsContent>
                 );
               })}
-            </div>
-            {alternatives.length > 6 && (
-              <Button
-                variant="outline"
-                className="mt-4 min-h-11"
-                aria-controls="alt-list"
-                aria-expanded={showAll}
-                onClick={() => setExpandedFor(showAll ? null : href)}
-              >
-                {showAll ? "Show fewer" : `Show all ${alternatives.length}`}
-              </Button>
-            )}
-            </>
+            </Tabs>
           ) : (
             <p className="mt-3 text-muted-foreground">
               No other course we cover fits this profile yet.{" "}
@@ -326,9 +345,9 @@ function BrokenLink() {
     <div className="mx-auto max-w-[680px] px-4 py-16 text-center">
       <h1 className="text-title">This link is broken or incomplete.</h1>
       <p className="mt-2 text-muted-foreground">It may have been cut short when it was shared.</p>
-      <Link href="/check" className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-primary px-5 font-semibold text-primary-foreground hover:bg-primary-hover">
-        Check my course
-      </Link>
+      <Button asChild size="touch" className="mt-6 px-5">
+        <Link href="/check">Check my course</Link>
+      </Button>
     </div>
   );
 }

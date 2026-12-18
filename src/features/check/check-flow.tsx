@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProfileSchema } from "@/contracts";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import type { Dataset } from "@/engine";
 import { findProgramme, subjectName } from "@/lib/catalog";
 import { decodeShare, encodeShare } from "@/lib/share";
@@ -79,6 +81,11 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
   useEffect(() => {
     writeSession(DRAFT_KEY, JSON.stringify(draft));
   }, [draft]);
+  // A result's "Change" link carries the profile in the #fragment, which matches no element, so Next keeps the result
+  // page's scroll position and the question opens off screen. Block body: newer Chrome returns a Promise from scrollTo.
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []);
   const [view, setView] = useState<View>(initial.view);
   const [errors, setErrors] = useState<StepError[]>([]);
   const [reviewSeen, setReviewSeen] = useState(!!initial.fragment);
@@ -215,20 +222,17 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
       </div>
 
       <div className="sticky bottom-0 -mx-4 mt-8 border-t border-border bg-background px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
-        <button
-          type="button"
-          onClick={step === STEPS ? onSubmit : onContinue}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground transition-[background-color,transform] duration-(--dur-fast) hover:bg-primary-hover active:scale-[0.98] sm:w-auto"
-        >
+        <Button size="cta" onClick={step === STEPS ? onSubmit : onContinue} className="w-full sm:w-auto">
           {step === STEPS ? "Check my course" : "Continue"}
-        </button>
+        </Button>
       </div>
     </div>
   );
 }
 
 function Start({ headingRef, onSteps, onText }: { headingRef: React.RefObject<HTMLHeadingElement | null>; onSteps: () => void; onText: () => void }) {
-  const card = "flex min-h-[72px] w-full items-start gap-4 rounded-xl border border-input bg-card p-4 text-left transition-colors duration-(--dur-fast) hover:border-primary hover:bg-accent";
+  const card =
+    "flex min-h-[72px] w-full items-start gap-4 rounded-xl border border-input bg-card p-4 text-left transition-[background-color,border-color,box-shadow,transform] duration-(--dur-fast) hover:-translate-y-0.5 hover:border-primary hover:bg-accent hover:shadow-md active:translate-y-0 active:scale-[0.99]";
   return (
     <div className="mx-auto max-w-[680px] px-4 py-10 sm:px-6">
       <h1 ref={headingRef} tabIndex={-1} className="text-title outline-none">
@@ -366,15 +370,10 @@ function TextMode({
           </>
         )}
       </p>
-      <button
-        type="button"
-        onClick={() => read()}
-        disabled={state !== "idle"}
-        aria-busy={state !== "idle"}
-        className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary-hover disabled:opacity-70 sm:w-auto"
-      >
+      <Button size="cta" onClick={() => read()} disabled={state !== "idle"} aria-busy={state !== "idle"} className="mt-2 w-full disabled:opacity-80 sm:w-auto">
+        {state !== "idle" && <Spinner aria-hidden className="size-5" />}
         {state === "idle" ? "Read my message" : "Reading…"}
-      </button>
+      </Button>
       <p className="mt-6 text-sm text-muted-foreground">
         Prefer to choose from lists?{" "}
         <button type="button" onClick={onSteps} className="font-semibold text-primary underline underline-offset-4">

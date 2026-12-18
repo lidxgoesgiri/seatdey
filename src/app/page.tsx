@@ -1,5 +1,7 @@
 import { ArrowRight, Info, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { PointerHighlight } from "@/components/ui/pointer-highlight";
 import { loadDataset } from "@/data/load";
 import { outcomeCopy } from "@/features/result/copy";
 import { OUTCOME_STATUS, VerdictGlyph } from "@/features/result/verdict-glyph";
@@ -32,16 +34,22 @@ export default function Home() {
       <section className="grid gap-8 py-10 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
         <div className="lg:col-span-7">
           <CountdownChip />
-          <h1 className="mt-5 text-display">Find the course where a seat is waiting for you.</h1>
+          <h1 className="mt-5 text-display">
+            Find the course where a{" "}
+            <PointerHighlight rectangleClassName="text-fits-glyph" pointerClassName="text-fits-glyph">
+              seat
+            </PointerHighlight>{" "}
+            is waiting for you.
+          </h1>
           <p className="mt-4 max-w-[52ch] text-lead text-muted-foreground">
             Check your UTME subjects, O&apos;level grades and score against published requirements. Free, no sign-up.
           </p>
-          <Link
-            href="/check"
-            className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-lg bg-primary px-6 text-base font-semibold text-primary-foreground transition-[background-color,transform] duration-(--dur-fast) hover:bg-primary-hover active:scale-[0.98]"
-          >
-            Check my course <ArrowRight aria-hidden className="size-4" />
-          </Link>
+          <Button asChild size="cta" className="group/cta mt-6">
+            <Link href="/check">
+              Check my course
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-(--dur-fast) ease-move group-hover/cta:translate-x-0.5" />
+            </Link>
+          </Button>
           <p className="mt-3 flex items-start gap-2 text-sm text-muted-foreground">
             <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-fits-glyph" />
             <span>
@@ -71,7 +79,7 @@ export default function Home() {
                     <Link
                       href={d.href}
                       aria-label={`Example: ${d.label}. Result: ${d.outcome}`}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-input bg-card px-4 py-2 text-left text-[0.9375rem] transition-colors duration-(--dur-fast) hover:bg-accent hover:text-accent-foreground"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-input bg-card px-4 py-2 text-left text-[0.9375rem] transition-[background-color,color,box-shadow,transform] duration-(--dur-fast) hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground hover:shadow-sm active:translate-y-0 active:scale-[0.98]"
                     >
                       <VerdictGlyph status={OUTCOME_STATUS[d.expectedOutcome]} className="size-4 shrink-0" />
                       <span className="shrink-0 whitespace-nowrap font-semibold">{d.outcome}</span>

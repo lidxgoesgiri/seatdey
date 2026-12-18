@@ -209,6 +209,22 @@
   animation: glyph-draw var(--dur-base) var(--ease-enter) both;
 }
 
+/* Seat map, PRD §6.6 #12: seats appear in order once the map is in view, then the green seat pulses once (≤ 900 ms).
+   Seats are only hidden after <Reveal> arms the map, so the map stays visible without JavaScript. */
+.seat-map[data-reveal="armed"] .seat {
+  opacity: 0;
+}
+.seat-map[data-reveal="in"] .seat {
+  animation: seat-in var(--dur-base) var(--ease-enter) both;
+  animation-delay: calc(var(--i) * 5ms);
+}
+.seat-map[data-reveal="in"] .seat-yours {
+  animation:
+    seat-in var(--dur-base) var(--ease-enter) both,
+    seat-pulse 200ms var(--ease-move);
+  animation-delay: calc(var(--i) * 5ms), 700ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

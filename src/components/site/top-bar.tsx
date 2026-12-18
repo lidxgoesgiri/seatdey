@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { SeatGlyph } from "./seat-glyph";
 
 const link =
@@ -28,12 +29,9 @@ export function TopBar() {
               </Link>
             </li>
             <li>
-              <Link
-                href="/check"
-                className="ml-1 inline-flex min-h-11 items-center rounded-lg bg-primary px-3.5 text-[0.9375rem] font-semibold text-primary-foreground transition-colors duration-(--dur-fast) hover:bg-primary-hover"
-              >
-                Check
-              </Link>
+              <Button asChild size="touch" className="ml-1 px-3.5">
+                <Link href="/check">Check</Link>
+              </Button>
             </li>
           </ul>
         </nav>

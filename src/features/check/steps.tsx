@@ -1,10 +1,12 @@
 "use client";
 
-import { Plus, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { GRADES, SUBJECTS, UTME_SUBJECT_IDS, type Requirement } from "@/contracts";
 import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { Dataset } from "@/engine";
 import { REGISTRATION_CLOSES } from "@/features/result/copy";
 import { VerdictGlyph } from "@/features/result/verdict-glyph";
@@ -98,44 +100,41 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
   );
   const chosen = draft.combination;
   const full = chosen.length === 3;
-  const toggle = (id: string) =>
-    setDraft({ ...draft, combination: chosen.includes(id) ? chosen.filter((s) => s !== id) : full ? chosen : [...chosen, id] });
+  // Radix keeps click order; a fourth pick is ignored, as before, so the chip simply stays off.
+  const choose = (next: string[]) => next.length <= 3 && setDraft({ ...draft, combination: next });
   const missing = req?.utme.required.filter((s) => s !== "english" && !chosen.includes(s)) ?? [];
   const error = fieldError(errors, "subjects");
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-muted-foreground">
+      <p className="text-sm text-muted-foreground" aria-live="polite">
         {chosen.length} of 3 chosen{full && ". Remove one to pick another."}
       </p>
-      <ul id="subjects" className="flex flex-wrap gap-2" aria-label="UTME subjects">
-        <li>
-          <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input bg-muted px-4 font-semibold" aria-disabled="true">
-            English Language <span className="text-xs font-normal text-muted-foreground">Everyone writes English</span>
-          </span>
-        </li>
+      {/* One tab stop for all chips; arrow keys move between them (Radix roving focus). */}
+      <ToggleGroup
+        type="multiple"
+        id="subjects"
+        aria-label="UTME subjects"
+        value={chosen}
+        onValueChange={choose}
+        variant="choice"
+        size="touch"
+        className="w-full flex-wrap justify-start"
+      >
+        <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input bg-muted px-4 font-semibold">
+          English Language <span className="text-xs font-normal text-muted-foreground">Everyone writes English</span>
+        </span>
         {options.map((s) => {
           const on = chosen.includes(s.id);
           return (
-            <li key={s.id}>
-              <button
-                type="button"
-                aria-pressed={on}
-                aria-disabled={!on && full}
-                onClick={() => toggle(s.id)}
-                className={cn(
-                  "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-semibold transition-colors duration-(--dur-fast)",
-                  on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-accent",
-                  !on && full && "opacity-50",
-                )}
-              >
-                {"utmeName" in s && s.utmeName ? s.utmeName : s.name}
-                {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>Needed</span>}
-              </button>
-            </li>
+            <ToggleGroupItem key={s.id} value={s.id} aria-disabled={!on && full} className={cn("rounded-full", !on && full && "opacity-50")}>
+              {on && <Check aria-hidden className="size-4 animate-in zoom-in-50 duration-(--dur-fast)" />}
+              {"utmeName" in s && s.utmeName ? s.utmeName : s.name}
+              {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>Needed</span>}
+            </ToggleGroupItem>
           );
         })}
-      </ul>
+      </ToggleGroup>
       {error && <p className="font-semibold text-fail">{error}</p>}
       {req && (
         <section aria-live="polite" aria-label="This course needs" className="rounded-xl border border-border bg-card p-4">
@@ -208,18 +207,27 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
         return (
           <section key={i} aria-label={`Sitting ${i + 1}`} className="rounded-xl border border-border bg-card p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <label className="flex items-center gap-2 font-semibold">
-                {i === 0 ? "First sitting" : "Second sitting"}
-                <select
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span id={`exam-${i}`} className="font-semibold">
+                  {i === 0 ? "First sitting" : "Second sitting"}
+                </span>
+                {/* Three boards fit on one row, so one tap beats opening a list. */}
+                <ToggleGroup
+                  type="single"
+                  aria-labelledby={`exam-${i}`}
                   value={sitting.exam}
-                  onChange={(e) => update(i, sitting.grades, e.target.value as Exam)}
-                  className="min-h-11 rounded-lg border border-input bg-card px-3"
+                  onValueChange={(x) => x && update(i, sitting.grades, x as Exam)}
+                  variant="choice"
+                  size="touch"
+                  spacing={0}
                 >
                   {EXAMS.map((x) => (
-                    <option key={x}>{x}</option>
+                    <ToggleGroupItem key={x} value={x} className="-ml-px px-3 first:ml-0 data-[state=on]:z-10">
+                      {x}
+                    </ToggleGroupItem>
                   ))}
-                </select>
-              </label>
+                </ToggleGroup>
+              </div>
               {i === 1 && (
                 <button type="button" onClick={() => setDraft({ ...draft, sittings: draft.sittings.slice(0, 1) })} className="min-h-11 px-2 text-sm font-semibold text-primary">
                   Remove this sitting
@@ -237,7 +245,11 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
                     <span className="min-w-0 flex-1">
                       {subjectName(subject)}
                       {min && <span className="block text-xs text-muted-foreground">Needs {min} or better</span>}
-                      {error && <span className="block text-sm font-semibold text-fail">{error}</span>}
+                      {error && (
+                        <span id={`${field}-error`} className="block text-sm font-semibold text-fail">
+                          {error}
+                        </span>
+                      )}
                     </span>
                     {min && g && g !== "awaiting" && (
                       <VerdictGlyph status={GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail"} className="size-4" />
@@ -291,12 +303,13 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
   const error = fieldError(errors, "score");
   const option = (value: Draft["scoreStatus"], title: string, hint: string) => (
     <label
+      htmlFor={`score-${value}`}
       className={cn(
-        "flex min-h-16 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors duration-(--dur-fast)",
-        draft.scoreStatus === value ? "border-primary bg-accent" : "border-input bg-card",
+        "flex min-h-16 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-[background-color,border-color,box-shadow] duration-(--dur-fast)",
+        draft.scoreStatus === value ? "border-primary bg-accent shadow-sm" : "border-input bg-card hover:border-primary/60 hover:bg-accent/50",
       )}
     >
-      <input type="radio" name="score-status" value={value} checked={draft.scoreStatus === value} onChange={() => setDraft({ ...draft, scoreStatus: value })} className="mt-1 size-5 accent-[var(--primary)]" />
+      <RadioGroupItem id={`score-${value}`} value={value} className="mt-1 size-5" />
       <span>
         <span className="block font-semibold">{title}</span>
         <span className="block text-sm text-muted-foreground">{hint}</span>
@@ -304,10 +317,11 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
     </label>
   );
   return (
-    <fieldset className="space-y-3">
-      <legend className="sr-only">Have you written UTME yet?</legend>
-      {option("planned", "Not yet (UTME 2027)", "We'll show the minimum UTME score this course needs.")}
-      {option("written", "Yes, I have a score", "Out of 400.")}
+    <div className="space-y-3">
+      <RadioGroup aria-label="Have you written UTME yet?" value={draft.scoreStatus} onValueChange={(v) => setDraft({ ...draft, scoreStatus: v as Draft["scoreStatus"] })} className="gap-3">
+        {option("planned", "Not yet (UTME 2027)", "We'll show the minimum UTME score this course needs.")}
+        {option("written", "Yes, I have a score", "Out of 400.")}
+      </RadioGroup>
       {draft.scoreStatus === "written" && (
         <div>
           <label htmlFor="score" className="font-semibold">
@@ -330,6 +344,6 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
           )}
         </div>
       )}
-    </fieldset>
+    </div>
   );
 }

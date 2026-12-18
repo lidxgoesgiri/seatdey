@@ -74,7 +74,7 @@ Then open http://localhost:3000. Checks: `npm test`, `npm run eval`, `npm run va
 
 - Requirements: JAMB IBASS and the admission pages of the seven universities. [/sources](https://seatdey.vercel.app/sources) lists every page and PDF with the date we read it.
 - Unfilled-places figure: Edugist. Registration dates: Vanguard. Registrar quote: Tribune.
-- Open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, cmdk, Lucide, Sonner, Zod and the Vercel AI SDK.
+- Open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, Aceternity UI (Pointer Highlight, Card Hover Effect), Motion, Vaul, cmdk, Lucide, Sonner, Zod and the Vercel AI SDK.
 - Type: Atkinson Hyperlegible Next and Mono by the Braille Institute, under the SIL Open Font License.
 
 ## Disclaimer

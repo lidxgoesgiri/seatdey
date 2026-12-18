@@ -9,13 +9,14 @@ const COLOR: Record<Variant, string> = {
 };
 
 /** The one SeatDey motif: a seat back over a seat. Filled = taken, outline = empty, green with a tick = a seat for you. */
-export function SeatGlyph({ variant = "filled", label, className }: { variant?: Variant; label?: string; className?: string }) {
+export function SeatGlyph({ variant = "filled", label, className, style }: { variant?: Variant; label?: string; className?: string; style?: React.CSSProperties }) {
   const color = COLOR[variant];
   const fill = variant === "empty" ? "none" : color;
   return (
     <svg
       viewBox="0 0 24 24"
       className={cn("shrink-0", className)}
+      style={style}
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
