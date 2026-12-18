@@ -12,7 +12,7 @@ Every response carries an `x-request-id` header. Errors share one shape:
 |---|---|---|
 | `BAD_INPUT` | 400 | The body is not JSON, or the text is empty. |
 | `INVALID_PROFILE` | 400 | The profile is missing answers or contradicts itself. |
-| `TOO_LARGE` | 413 | Text over 1,000 characters, or a body over 4 KB. |
+| `TOO_LARGE` | 413 | Text over 1,000 characters, or a body over 4 KB (`/api/parse`) or 8 KB (`/api/check`). |
 | `UNKNOWN_PROGRAMME` | 404 | The course is not in SeatDey's coverage. |
 | `PARSE_UNUSABLE` | 422 | No subject, grade, score or course could be read from the text. |
 | `RATE_LIMITED` | 429 | Too many requests from one network; see `retry-after`. |

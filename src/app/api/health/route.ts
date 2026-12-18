@@ -32,6 +32,7 @@ export const GET = withRoute("health", async () => {
       gemini: process.env.GEMINI_API_KEY ? "configured" : "missing",
       groq: process.env.GROQ_API_KEY ? "configured" : "missing",
     },
-    build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local",
+    // A CLI deploy from a git worktree carries no SHA (empty string), so the deploy passes SEATDEY_BUILD instead.
+    build: (process.env.VERCEL_GIT_COMMIT_SHA || process.env.SEATDEY_BUILD || "local").slice(0, 7),
   });
 });

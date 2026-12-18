@@ -1,5 +1,5 @@
 // Removes personal data before free text leaves the server (Gemini's free tier may use prompts to improve its products).
-// shortcut: regex-only, so a bare first name, school or town without a cue phrase still passes; docs/submission/responsible-ai.md says so.
+// shortcut: regex-only, so a bare first name, school or town without a cue phrase still passes; add a name-entity pass if real messages show leaks.
 
 const REDACTED = "[REDACTED]";
 
