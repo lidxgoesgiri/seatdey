@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO } from "@/components/site/logo";
 
 // One generic card for every page: /r#… keeps the profile in the fragment, so a shared link never shows it (PRD §5.5.7).
 export const alt = "SeatDey — check your course before JAMB registration closes";
@@ -27,7 +28,11 @@ export default function Image() {
           ))}
         </div>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 36, fontWeight: 700, color: "#1f3f96" }}>SeatDey</div>
+          <svg width={254} height={48} viewBox={LOGO.viewBox}>
+            <path fill="#1f3f96" transform={LOGO.markTransform} d={LOGO.mark} />
+            <path fill="#18202f" d={LOGO.seat} />
+            <path fill="#1f3f96" d={LOGO.dey} />
+          </svg>
           <div style={{ marginTop: 20, fontSize: 60, fontWeight: 700, lineHeight: 1.1, color: "#18202f" }}>
             Check your course before JAMB registration closes
           </div>
