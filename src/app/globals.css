@@ -10,7 +10,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-atkinson);
   --font-mono: var(--font-atkinson-mono);
-  --font-heading: var(--font-atkinson);
+  --font-heading: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -49,28 +49,141 @@
   --radius-2xl: calc(var(--radius) * 1.6);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-control: 6px;
+  --radius-inset: 8px;
+  --radius-card: 12px;
+  --radius-chip: 9999px;
 
-  /* Type scale, PRD §6.3 */
-  --text-display: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 750;
-  --text-title: 1.75rem;
-  --text-title--line-height: 1.2;
-  --text-title--font-weight: 700;
-  --text-heading: 1.375rem;
-  --text-heading--line-height: 1.25;
-  --text-heading--font-weight: 700;
-  --text-subheading: 1.125rem;
-  --text-subheading--line-height: 1.35;
-  --text-subheading--font-weight: 650;
-  --text-lead: 1.125rem;
-  --text-lead--line-height: 1.55;
+  /* Popovers, sheets and toasts only; cards stay flat. Tinted with ink, not black. */
+  --shadow-popover:
+    0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 6px 16px -8px color-mix(in oklab, var(--foreground) 14%, transparent);
 
   /* Motion, PRD §6.6 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-hand-draw: hand-draw var(--dur-calm) var(--ease-out) both;
+}
+
+/* Type scale as utilities (--text-* theme values cannot set font-family); no weight synthesis, so no faux-bold serif. */
+@utility text-display-xl {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+@utility text-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+@utility text-heading {
+  @apply text-title;
+}
+@utility text-subheading {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  font-weight: 500;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.625;
+  letter-spacing: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
+  @variant sm {
+    font-size: 1.25rem;
+  }
+}
+
+/* Loading shimmer: a highlight slides across with transform only. */
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  /* shadcn/tailwind.css ships a text-sweep `shimmer` that merges into this class; switch its paint off. */
+  && {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--card) 70%, transparent),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer 1.6s var(--ease-standard) infinite;
+  }
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Reading progress: CSS scroll timeline only, so it renders only where supported and motion is welcome. */
+@utility reading-progress {
+  display: none;
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 60;
+      height: 2px;
+      background-color: var(--primary);
+      transform-origin: left;
+      pointer-events: none;
+      animation-name: reading-progress;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Light theme. Every text/UI pair here was checked with contrast_check.py (PRD §6.3). */
@@ -111,10 +224,12 @@
   --seat-filled: #1f3f96;
   --seat-empty: #8f887b;
 
-  --dur-instant: 100ms;
+  --dur-instant: 90ms;
   --dur-fast: 160ms;
-  --dur-base: 220ms;
+  --dur-base: 240ms;
   --dur-slow: 320ms;
+  --dur-calm: 420ms;
+  --dur-story: 700ms;
 }
 
 .dark {
@@ -162,9 +277,32 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
     line-height: 1.6;
+  }
+  /* Exam-paper grid under layout.tsx's z-10 wrapper; at its darkest pixel --muted-foreground still reads 5.36:1. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--border) 58%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--border) 58%, transparent) 1px, transparent 1px),
+      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--input) 26%, transparent) 1px, transparent 0);
+    background-size: 40px 40px;
+    background-position: top center;
+    mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.6) 50%, rgb(0 0 0 / 0.25));
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -204,15 +342,27 @@
     transform: scale(1.15);
   }
 }
+/* Hand-drawn marks: paths use pathLength="1" and stroke-dasharray: 1. */
+@keyframes hand-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 .glyph-draw {
   stroke-dasharray: 20;
   animation: glyph-draw var(--dur-base) var(--ease-enter) both;
 }
 
 /* Seat map, PRD §6.6 #12: seats appear in order once the map is in view, then the green seat pulses once (≤ 900 ms).
-   Seats are only hidden after <Reveal> arms the map, so the map stays visible without JavaScript. */
-.seat-map[data-reveal="armed"] .seat {
-  opacity: 0;
+   Seats are only hidden after <Reveal> arms the map, so the map stays visible without JavaScript, and never under
+   reduced motion, where the map would otherwise sit blank until scrolled into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .seat-map[data-reveal="armed"] .seat {
+    opacity: 0;
+  }
 }
 .seat-map[data-reveal="in"] .seat {
   animation: seat-in var(--dur-base) var(--ease-enter) both;
@@ -235,5 +385,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Hand marks render fully drawn and the shimmer stands still; .reading-progress is already display: none here. */
+  .animate-hand-draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .shimmer::after {
+    animation: none !important;
   }
 }

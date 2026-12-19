@@ -1,6 +1,7 @@
 import type { Verdict } from "@/contracts";
 
-const pct = (value: number, max: number) => `${Math.min(100, Math.max(0, (value / max) * 100))}%`;
+const fraction = (value: number, max: number) => Math.min(1, Math.max(0, value / max));
+const pct = (value: number, max: number) => `${fraction(value, max) * 100}%`;
 
 /**
  * Two separate scales that are never merged (PRD §6.5): the UTME score (0–400) is judged against the minimum,
@@ -23,29 +24,32 @@ export function CutoffRangeBar({
     <div className="space-y-6">
       <figure>
         <figcaption className="mb-2 text-sm text-muted-foreground">UTME score, out of 400</figcaption>
-        <div className="relative h-2 rounded-full bg-muted" aria-hidden>
-          <div
-            className="absolute inset-y-0 left-0 origin-left rounded-full bg-primary/20 animate-[grow-x_var(--dur-slow)_var(--ease-enter)_both]"
-            style={{ width: pct(score.minUtme, 400) }}
-          />
-          <div className="absolute -top-1.5 h-5 w-0.5 bg-foreground" style={{ left: pct(score.minUtme, 400) }} />
+        <div className="relative h-2" aria-hidden>
+          <div className="absolute inset-0 overflow-hidden rounded-full bg-border">
+            {/* Scaled, not sized: the fill grows on the compositor and never reflows the bar. */}
+            <div
+              className="absolute inset-0 origin-left bg-primary/30 animate-[grow-x_var(--dur-calm)_var(--ease-out)_both]"
+              style={{ transform: `scaleX(${fraction(score.minUtme, 400)})` }}
+            />
+          </div>
+          <div className="absolute -top-1.5 h-5 w-0.5 -translate-x-1/2 bg-foreground" style={{ left: pct(score.minUtme, 400) }} />
           {utmeScore !== undefined && (
             <div
-              className={`absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-card animate-in fade-in zoom-in-50 ${meets ? "bg-fits-glyph" : "bg-fail-glyph"}`}
-              style={{ left: pct(utmeScore, 400), animationDuration: "var(--dur-slow)", animationDelay: "var(--dur-base)" }}
+              className={`absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-card animate-in fade-in zoom-in-50 fill-mode-both duration-(--dur-base) ease-out ${meets ? "bg-fits-glyph" : "bg-fail-glyph"}`}
+              style={{ left: pct(utmeScore, 400), animationDelay: "var(--dur-base)" }}
             />
           )}
         </div>
         <p className="mt-2 text-sm">
-          Minimum: <span className="font-mono font-semibold">{score.minUtme}</span> ({score.cycle})
+          Minimum: <span className="font-mono font-medium tabular-nums">{score.minUtme}</span> ({score.cycle})
           {utmeScore === undefined && (
             <>
-              {" · "}Yours: <span className="font-semibold">not written yet</span>
+              {" · "}Yours: <span className="font-medium">not written yet</span>
             </>
           )}
           {utmeScore !== undefined && (
             <>
-              {" · "}Yours: <span className="font-mono font-semibold">{utmeScore}</span>, {meets ? "at or above" : "below"} {whose}
+              {" · "}Yours: <span className="font-mono font-medium tabular-nums">{utmeScore}</span>, {meets ? "at or above" : "below"} {whose}
             </>
           )}
         </p>
@@ -61,7 +65,7 @@ export function CutoffRangeBar({
           <figcaption className="mb-2 text-sm text-muted-foreground">
             Last cut-off ({score.lastCutoffs[0].cycle}), aggregate out of 100. For reference only: it combines UTME, O&apos;level and Post-UTME, so a UTME score alone can&apos;t be compared with it.
           </figcaption>
-          <div className="relative h-2 rounded-full bg-muted" aria-hidden>
+          <div className="relative h-2 rounded-full bg-border" aria-hidden>
             {score.lastCutoffs.map((c) => (
               <div key={c.list} className="absolute -top-1 size-4 -translate-x-1/2 rounded-full border-2 border-card bg-seat-filled" style={{ left: pct(c.value, 100) }} />
             ))}
@@ -69,7 +73,7 @@ export function CutoffRangeBar({
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {score.lastCutoffs.map((c) => (
               <li key={c.list}>
-                <span className="capitalize">{c.list === "elds" ? "ELDS" : c.list}</span> <span className="font-mono font-semibold">{c.value}</span>
+                <span className="capitalize">{c.list === "elds" ? "ELDS" : c.list}</span> <span className="font-mono font-medium tabular-nums">{c.value}</span>
               </li>
             ))}
           </ul>

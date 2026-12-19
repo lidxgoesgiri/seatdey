@@ -1,41 +1,23 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { SeatGlyph } from "./seat-glyph";
+import { Logo } from "./logo";
+import { TopBarFrame, TopBarNav } from "./top-bar-client";
 
-const link =
-  "inline-flex min-h-11 items-center rounded-lg px-2.5 text-[0.9375rem] font-semibold text-muted-foreground transition-colors duration-(--dur-fast) hover:text-foreground sm:px-3";
+const NOTE = "Free · no sign-up";
 
+// Stays a server component: only the scroll border and the pathname-aware nav ship JavaScript.
 export function TopBar() {
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+    <TopBarFrame>
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <div className="flex items-center gap-3">
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-lg text-lg font-extrabold tracking-tight">
-            <SeatGlyph className="size-6" />
-            SeatDey
+          <Link href="/" className="inline-flex min-h-11 items-center rounded-control">
+            <Logo />
+            <span className="sr-only">SeatDey</span>
           </Link>
-          <span className="hidden text-sm text-muted-foreground md:inline">Free · no sign-up</span>
+          <span className="hidden text-sm text-muted-foreground md:inline">{NOTE}</span>
         </div>
-        <nav aria-label="Main">
-          <ul className="flex items-center gap-0.5 sm:gap-1">
-            <li>
-              <Link href="/sources" className={link}>
-                Sources
-              </Link>
-            </li>
-            <li>
-              <Link href="/#faq" className={link}>
-                FAQ
-              </Link>
-            </li>
-            <li>
-              <Button asChild size="touch" className="ml-1 px-3.5">
-                <Link href="/check">Check</Link>
-              </Button>
-            </li>
-          </ul>
-        </nav>
+        <TopBarNav note={NOTE} />
       </div>
-    </header>
+    </TopBarFrame>
   );
 }

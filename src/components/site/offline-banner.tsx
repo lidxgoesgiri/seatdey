@@ -2,6 +2,7 @@
 
 import { WifiOff } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { Alert, AlertTitle } from "@/components/ui/alert";
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener("online", onChange);
@@ -18,9 +19,13 @@ export function OfflineBanner() {
   return (
     <div role="status" aria-live="polite">
       {!online && (
-        <p className="flex items-center justify-center gap-2 bg-unknown-bg px-4 py-2 text-sm font-semibold text-foreground">
-          <WifiOff aria-hidden className="size-4" /> You&apos;re offline. Checks still work on this page.
-        </p>
+        <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6">
+          {/* No role="alert": the polite status region above announces it without interrupting. */}
+          <Alert variant="unknown" role={undefined}>
+            <WifiOff aria-hidden />
+            <AlertTitle>You&apos;re offline. Checks still work on this page.</AlertTitle>
+          </Alert>
+        </div>
       )}
     </div>
   );

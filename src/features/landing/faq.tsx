@@ -9,7 +9,10 @@ const PRIVACY = LLM
 const FAQ = [
   ["Is SeatDey official?", "No. We read JAMB and university publications and link to each one. Always confirm on JAMB IBASS before you register."],
   ["Does “Fits” mean I'm admitted?", "No. It means you meet the published minimums. Post-UTME screening, catchment and quotas still apply."],
-  ["Where does the data come from?", "Official publications first, each checked against a second source, with the date we read it. See Sources."],
+  [
+    "Where does the data come from?",
+    "Official publications from JAMB IBASS and each university, with the date we read them. Where a second official source exists we compare the two, and every result shows whether a rule is “Verified” or rests on “One source”. See Sources.",
+  ],
   ["Do you keep my details?", PRIVACY],
   ["My course isn't listed. What now?", "We only cover courses we could check against official sources. For others we say “Can't tell” and link to JAMB IBASS."],
 ] as const;
@@ -19,8 +22,8 @@ export function Faq() {
     <Accordion type="single" collapsible className="w-full">
       {FAQ.map(([q, a]) => (
         <AccordionItem key={q} value={q}>
-          <AccordionTrigger className="min-h-11 text-left text-base font-semibold">{q}</AccordionTrigger>
-          <AccordionContent className="max-w-[65ch] text-base text-muted-foreground">{a}</AccordionContent>
+          <AccordionTrigger className="min-h-11 text-base font-medium">{q}</AccordionTrigger>
+          <AccordionContent className="max-w-2xl text-base text-muted-foreground">{a}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

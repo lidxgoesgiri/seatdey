@@ -12,12 +12,14 @@ import { REGISTRATION_CLOSES } from "@/features/result/copy";
 import { VerdictGlyph } from "@/features/result/verdict-glyph";
 import { anyOther, findProgramme, freeChoices, olevelText, subjectName, utmeParts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
+import { courseKeywords, matchesCourse } from "./course-search";
 import type { Draft, Exam, StepError } from "./draft";
 import { GradePicker } from "./grade-picker";
 
 type StepProps = { data: Dataset; draft: Draft; setDraft: (d: Draft) => void; errors: StepError[] };
 
 const fieldError = (errors: StepError[], field: string) => errors.find((e) => e.field === field)?.message;
+const EMPTY_LINK = "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4";
 
 function Requires({ requirement }: { requirement: Requirement }) {
   return (
@@ -48,22 +50,34 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
   const error = fieldError(errors, "course");
   return (
     <div className="space-y-4">
-      <Command id="course" aria-invalid={!!error} className={cn("rounded-xl border bg-card", error ? "border-2 border-fail-glyph" : "border-input")}>
+      {/* The search icon stretches to the field's height, so a tap anywhere in the field lands on the input or the icon, which focuses it. */}
+      <Command
+        id="course"
+        aria-invalid={!!error}
+        filter={(_, search, keywords) => (matchesCourse(search, keywords ?? []) ? 1 : 0)}
+        className={cn("rounded-card border **:data-[slot=input-group-addon]:self-stretch", error ? "border-2 border-fail-glyph" : "border-input")}
+      >
         {/* 16px keeps iOS Safari from zooming on focus (PRD §6.3). */}
-        <CommandInput placeholder="Search course or institution" aria-label="Search course or institution" className="text-base" />
+        <CommandInput placeholder="Search course or institution" aria-label="Search course or institution" className="min-h-11 text-base" />
         <CommandList className="max-h-72">
           <CommandEmpty>
-            We don&apos;t cover that course yet.{" "}
-            <Link href="/sources" className="font-semibold text-primary underline underline-offset-4">
-              See what we cover
-            </Link>
+            <p>We don&apos;t cover that course yet.</p>
+            <p className="mt-1 flex flex-wrap justify-center gap-x-4">
+              <Link href="/sources" className={EMPTY_LINK}>
+                See what we cover
+              </Link>
+              <a href="https://ibass.jamb.gov.ng" target="_blank" rel="noreferrer" className={EMPTY_LINK}>
+                Check it on JAMB IBASS<span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </p>
           </CommandEmpty>
           {data.institutions.map((inst) => (
             <CommandGroup key={inst.id} heading={inst.name}>
               {inst.programmes.map((p) => (
                 <CommandItem
                   key={p.id}
-                  value={[p.name, inst.shortName, inst.name, ...p.aliases, ...inst.aliases, p.id].join(" ")}
+                  value={p.id}
+                  keywords={courseKeywords(p, inst)}
                   onSelect={() => setDraft({ ...draft, programmeId: p.id })}
                   className="min-h-11"
                 >
@@ -78,8 +92,8 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
       </Command>
       {error && <p className="font-semibold text-fail">{error}</p>}
       {selected && (
-        <section aria-label="What this course asks for" className="rounded-xl border border-border bg-card p-4">
-          <p className="font-semibold">
+        <section aria-label="What this course asks for" className="rounded-card border border-border bg-card p-5">
+          <p className="font-medium">
             {selected.programme.name}, {selected.institution.shortName}
           </p>
           <h2 className="mt-3 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">What this course asks for</h2>
@@ -121,13 +135,13 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
         size="touch"
         className="w-full flex-wrap justify-start"
       >
-        <span className="inline-flex min-h-11 items-center gap-2 rounded-full border border-input bg-muted px-4 font-semibold">
+        <span className="inline-flex min-h-11 items-center gap-2 rounded-chip border border-input bg-muted px-4 font-medium">
           English Language <span className="text-xs font-normal text-muted-foreground">Everyone writes English</span>
         </span>
         {options.map((s) => {
           const on = chosen.includes(s.id);
           return (
-            <ToggleGroupItem key={s.id} value={s.id} aria-disabled={!on && full} className={cn("rounded-full", !on && full && "opacity-50")}>
+            <ToggleGroupItem key={s.id} value={s.id} aria-disabled={!on && full} className={cn("rounded-chip", !on && full && "opacity-50")}>
               {on && <Check aria-hidden className="size-4 animate-in zoom-in-50 duration-(--dur-fast)" />}
               {"utmeName" in s && s.utmeName ? s.utmeName : s.name}
               {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>Needed</span>}
@@ -137,7 +151,7 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
       </ToggleGroup>
       {error && <p className="font-semibold text-fail">{error}</p>}
       {req && (
-        <section aria-live="polite" aria-label="This course needs" className="rounded-xl border border-border bg-card p-4">
+        <section aria-live="polite" aria-label="This course needs" className="rounded-card border border-border bg-card p-5">
           <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">This course needs</h2>
           <ul className="mt-2 space-y-2">
             {req.utme.required
@@ -205,10 +219,10 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
         const present = Object.keys(sitting.grades);
         const addable = SUBJECTS.filter((s) => !present.includes(s.id));
         return (
-          <section key={i} aria-label={`Sitting ${i + 1}`} className="rounded-xl border border-border bg-card p-4">
+          <section key={i} aria-label={`Sitting ${i + 1}`} className="rounded-card border border-border bg-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span id={`exam-${i}`} className="font-semibold">
+                <span id={`exam-${i}`} className="font-medium">
                   {i === 0 ? "First sitting" : "Second sitting"}
                 </span>
                 {/* Three boards fit on one row, so one tap beats opening a list. */}
@@ -222,14 +236,14 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
                   spacing={0}
                 >
                   {EXAMS.map((x) => (
-                    <ToggleGroupItem key={x} value={x} className="-ml-px px-3 first:ml-0 data-[state=on]:z-10">
+                    <ToggleGroupItem key={x} value={x}>
                       {x}
                     </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
               </div>
               {i === 1 && (
-                <button type="button" onClick={() => setDraft({ ...draft, sittings: draft.sittings.slice(0, 1) })} className="min-h-11 px-2 text-sm font-semibold text-primary">
+                <button type="button" onClick={() => setDraft({ ...draft, sittings: draft.sittings.slice(0, 1) })} className="min-h-11 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
                   Remove this sitting
                 </button>
               )}
@@ -241,8 +255,9 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
                 const g = sitting.grades[subject];
                 const min = needed.get(subject);
                 return (
-                  <li key={subject} className="flex flex-wrap items-center gap-3 py-2">
-                    <span className="min-w-0 flex-1">
+                  <li key={subject} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
+                    {/* No min-w-0: the name keeps its longest word, so on a narrow phone the controls wrap below it instead of covering it. */}
+                    <span className="grow">
                       {subjectName(subject)}
                       {min && <span className="block text-xs text-muted-foreground">Needs {min} or better</span>}
                       {error && (
@@ -251,28 +266,33 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
                         </span>
                       )}
                     </span>
-                    {min && g && g !== "awaiting" && (
-                      <VerdictGlyph status={GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail"} className="size-4" />
-                    )}
-                    <GradePicker id={field} subject={subject} value={g} invalid={!!error} onChange={(grade) => update(i, { ...sitting.grades, [subject]: grade })} />
-                    <button
-                      type="button"
-                      aria-label={`Remove ${subjectName(subject)}`}
-                      onClick={() => update(i, Object.fromEntries(Object.entries(sitting.grades).filter(([s]) => s !== subject)))}
-                      className="inline-flex size-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted"
-                    >
-                      <X aria-hidden className="size-4" />
-                    </button>
+                    <span className="ml-auto flex items-center gap-3">
+                      {/* Holds the pass mark's place, so picking a grade doesn't reflow the row. */}
+                      {min && (
+                        <span className="flex size-4">
+                          {g && g !== "awaiting" && <VerdictGlyph status={GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail"} className="size-4" />}
+                        </span>
+                      )}
+                      <GradePicker id={field} subject={subject} value={g} invalid={!!error} onChange={(grade) => update(i, { ...sitting.grades, [subject]: grade })} />
+                      <button
+                        type="button"
+                        aria-label={`Remove ${subjectName(subject)}`}
+                        onClick={() => update(i, Object.fromEntries(Object.entries(sitting.grades).filter(([s]) => s !== subject)))}
+                        className="inline-flex size-11 items-center justify-center rounded-control text-muted-foreground transition-colors duration-(--dur-fast) hover:bg-foreground/5 hover:text-foreground"
+                      >
+                        <X aria-hidden className="size-4" />
+                      </button>
+                    </span>
                   </li>
                 );
               })}
             </ul>
-            <label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+            <label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
               <Plus aria-hidden className="size-4" /> Add subject
               <select
                 value=""
                 onChange={(e) => e.target.value && update(i, { ...sitting.grades, [e.target.value]: undefined })}
-                className="min-h-11 flex-1 rounded-lg border border-input bg-card px-3 font-normal"
+                className="min-h-11 max-w-full flex-1 rounded-control border border-input bg-card px-3 font-normal"
               >
                 <option value="">Choose a subject</option>
                 {addable.map((s) => (
@@ -290,7 +310,7 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
         <button
           type="button"
           onClick={() => setDraft({ ...draft, sittings: [...draft.sittings, { exam: "NECO", grades: {} }] })}
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-input px-4 font-semibold text-primary"
+          className="inline-flex min-h-11 items-center gap-2 rounded-control border border-dashed border-input px-4 font-medium text-primary transition-colors duration-(--dur-fast) hover:border-primary hover:bg-accent"
         >
           <Plus aria-hidden className="size-4" /> Add a second sitting
         </button>
@@ -305,13 +325,13 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
     <label
       htmlFor={`score-${value}`}
       className={cn(
-        "flex min-h-16 cursor-pointer items-start gap-3 rounded-xl border p-4 transition-[background-color,border-color,box-shadow] duration-(--dur-fast)",
-        draft.scoreStatus === value ? "border-primary bg-accent shadow-sm" : "border-input bg-card hover:border-primary/60 hover:bg-accent/50",
+        "flex min-h-16 cursor-pointer items-start gap-3 rounded-card border p-5 transition-[background-color,border-color] duration-(--dur-fast) ease-out",
+        draft.scoreStatus === value ? "border-primary bg-accent" : "border-input bg-card hover:border-primary/60 hover:bg-accent/50",
       )}
     >
       <RadioGroupItem id={`score-${value}`} value={value} className="mt-1 size-5" />
       <span>
-        <span className="block font-semibold">{title}</span>
+        <span className="block font-medium">{title}</span>
         <span className="block text-sm text-muted-foreground">{hint}</span>
       </span>
     </label>
@@ -324,7 +344,7 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
       </RadioGroup>
       {draft.scoreStatus === "written" && (
         <div>
-          <label htmlFor="score" className="font-semibold">
+          <label htmlFor="score" className="font-medium">
             Your UTME score
           </label>
           <input
@@ -335,7 +355,10 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
             aria-invalid={!!error}
             aria-describedby={error ? "score-error" : undefined}
             onChange={(e) => setDraft({ ...draft, score: e.target.value.replace(/[^\d]/g, "").slice(0, 3) })}
-            className={cn("mt-1 block min-h-11 w-32 rounded-lg border bg-card px-3 font-mono", error ? "border-2 border-fail-glyph" : "border-input")}
+            className={cn(
+              "mt-1 block min-h-11 w-32 rounded-control border bg-card px-3 font-mono tabular-nums transition-[border-color] duration-(--dur-fast) ease-out",
+              error ? "border-2 border-fail-glyph" : "border-input",
+            )}
           />
           {error && (
             <p id="score-error" className="mt-1 font-semibold text-fail">

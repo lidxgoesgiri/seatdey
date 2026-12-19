@@ -14,7 +14,8 @@ test("the health endpoint reports the dataset", async ({ request }) => {
 test("a Pidgin message typed on the landing page is read into the form and checked", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Try the example" }).click();
-  await expect(page.getByRole("heading", { name: "Check what we understood" })).toBeVisible();
+  // Loading /check and reading the message is two round trips; a busy machine can need more than the 5 s default.
+  await expect(page.getByRole("heading", { name: "Check what we understood" })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText("Nursing Science, UNILAG")).toBeVisible();
   await page.getByRole("button", { name: "Check my course" }).click();
   await expect(page).toHaveURL(/\/r#/);
@@ -54,6 +55,35 @@ test("step by step, a science candidate fits UI Medicine, and Change reopens the
 
   await page.goBack();
   await expect(page).toHaveURL(result);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fits");
+});
+
+test("step by step still reaches a result when the connection drops after /check loads", async ({ page, context }) => {
+  await page.goto("/check");
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  await page.getByRole("button", { name: /Answer step by step/ }).click();
+
+  await page.getByRole("combobox", { name: "Search course or institution" }).fill("Medicine");
+  await page.getByRole("group", { name: "University of Ibadan" }).getByRole("option", { name: /Medicine and Surgery/ }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  const subjects = page.getByRole("toolbar", { name: "UTME subjects" });
+  for (const s of ["Physics", "Chemistry", "Biology"]) await subjects.getByRole("button", { name: new RegExp(`^${s}`) }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  for (const s of ["English Language", "Mathematics", "Physics", "Chemistry", "Biology"]) {
+    await page.getByRole("button", { name: `Grade for ${s}: not added` }).click();
+    await page.getByRole("radiogroup", { name: `Grade for ${s}` }).getByRole("radio", { name: "B3", exact: true }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await page.getByLabel("Yes, I have a score").check();
+  await page.getByLabel("Your UTME score").fill("250");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Check my course" }).click();
+
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fits");
 });
 

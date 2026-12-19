@@ -8,15 +8,21 @@ const YOURS = SEATS.indexOf("empty", 57);
 /** Seats appear row by row when the map scrolls into view, then the green one pulses once (PRD §6.6 #12, globals.css). */
 export function SeatMap({ caption }: { caption: string }) {
   return (
-    <Reveal role="img" aria-label={caption} className="seat-map grid w-full max-w-[360px] grid-cols-10 gap-1.5">
-      {SEATS.map((variant, i) => (
-        <SeatGlyph
-          key={i}
-          variant={i === YOURS ? "yours" : (variant as "filled" | "empty")}
-          className={i === YOURS ? "seat seat-yours aspect-square h-auto w-full" : "seat aspect-square h-auto w-full"}
-          style={{ "--i": i } as React.CSSProperties}
-        />
-      ))}
-    </Reveal>
+    <div className="rounded-card border bg-card p-5 sm:p-6">
+      {/* The map is already named by the caption, so screen readers hear it once. */}
+      <p aria-hidden className="border-b pb-3 text-sm text-muted-foreground">
+        {caption}
+      </p>
+      <Reveal role="img" aria-label={caption} className="seat-map mt-5 grid w-full max-w-[360px] grid-cols-10 gap-1.5">
+        {SEATS.map((variant, i) => (
+          <SeatGlyph
+            key={i}
+            variant={i === YOURS ? "yours" : (variant as "filled" | "empty")}
+            className={i === YOURS ? "seat seat-yours aspect-square h-auto w-full" : "seat aspect-square h-auto w-full"}
+            style={{ "--i": i } as React.CSSProperties}
+          />
+        ))}
+      </Reveal>
+    </div>
   );
 }

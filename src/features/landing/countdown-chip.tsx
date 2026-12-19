@@ -12,9 +12,22 @@ export function CountdownChip() {
   // The static HTML carries the date, so the deadline shows before (or without) JavaScript; the browser adds the day count.
   const days = now === null ? null : Math.ceil((CLOSES - now) / 86_400_000);
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold">
-      <span className="size-2 rounded-full bg-risk-glyph" aria-hidden />
-      UTME 2027 registration closes 17 Jan 2027{days !== null && ` · ${days === 1 ? "last day" : `${days} days left`}`}
+    <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium">
+      <span className="size-2 shrink-0 rounded-full bg-risk-glyph" aria-hidden />
+      <span>
+        UTME 2027 registration closes 17 Jan 2027
+        {/* Until the browser knows the date, an invisible "00 days left" holds the count's room, so the chip can't re-wrap and push the heading down. */}
+        <span className={days === null ? "invisible noscript:hidden" : undefined}>
+          {" · "}
+          {days === 1 ? (
+            "last day"
+          ) : (
+            <span className="whitespace-nowrap">
+              <span className="font-mono tabular-nums">{days ?? "00"}</span> days left
+            </span>
+          )}
+        </span>
+      </span>
     </p>
   );
 }

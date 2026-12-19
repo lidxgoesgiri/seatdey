@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Instrument_Serif } from "next/font/google";
 import { OfflineBanner } from "@/components/site/offline-banner";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TopBar } from "@/components/site/top-bar";
@@ -22,6 +22,15 @@ const atkinsonMono = Atkinson_Hyperlegible_Mono({
   adjustFontFallback: false,
   fallback: ["ui-monospace", "Cascadia Mono", "Roboto Mono", "monospace"],
 });
+// Display headings only (1.5rem and up). next/font has metrics for this family, so the fallback is size-adjusted.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
 
 export const metadata: Metadata = {
   // Absolute URLs for the OG image; Vercel sets VERCEL_PROJECT_PRODUCTION_URL in its builds.
@@ -36,21 +45,24 @@ export const viewport: Viewport = { themeColor: "#f8f6f1", viewportFit: "cover" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} ${atkinsonMono.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-card focus:px-4 focus:py-2"
-        >
-          Skip to content
-        </a>
-        <TopBar />
-        <OfflineBanner />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-        <Toaster position="bottom-center" />
+    <html lang="en" className={`${atkinson.variable} ${atkinsonMono.variable} ${instrumentSerif.variable} antialiased`}>
+      <body>
+        {/* Above the body::before grid in globals.css. */}
+        <div className="relative z-10 flex min-h-dvh flex-col">
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-control focus:bg-foreground focus:px-4 focus:text-sm focus:text-background"
+          >
+            Skip to content
+          </a>
+          <TopBar />
+          <OfflineBanner />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <Toaster position="bottom-right" />
+        </div>
       </body>
     </html>
   );
