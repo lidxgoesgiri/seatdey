@@ -44,7 +44,7 @@ Response:
 ```
 
 - Phone numbers, emails, long ID numbers and introduced names are removed before any AI provider sees the text.
-- `provider` is `gemini` or `groq` (free tiers, used only when a key is configured) or `rules`, the built-in parser used when no AI answers within about 10 seconds.
+- `provider` is `gemini` or `groq` (free tiers, used only when a key is configured) or `rules`, the built-in parser used when no AI answers within about 10 seconds. The live site has no key set, so it answers `rules`.
 - `unresolved` lists phrases that could not be read; `warnings` lists things to double-check in the form.
 
 ## `POST /api/check`
@@ -53,7 +53,7 @@ Runs the same rules engine the browser runs.
 
 Request: `{ "profile": Profile }`, where `Profile` is the full, confirmed profile (see `src/contracts`).
 
-Response: `{ "verdict": Verdict, "alternatives": [...], "dataVersion": "…", "asOf": "YYYY-MM-DD" }`. Every reason in the verdict carries the official source it rests on.
+Response: `{ "verdict": Verdict, "alternatives": [...], "dataVersion": "…", "asOf": "YYYY-MM-DD" }`. Every reason that applies a published rule carries the official source it rests on; a reason saying a rule couldn't be found has none. Each alternative's `outcome` is the same engine's result with that course as the target.
 
 ## `GET /api/health`
 

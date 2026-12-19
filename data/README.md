@@ -18,28 +18,31 @@ Every rule SeatDey checks lives in this folder as plain JSON, so anyone can read
 |---|---|---|
 | UTME subjects, O'level requirements, special considerations | [JAMB IBASS](https://ibass.jamb.gov.ng), the live brochure (2027 edition; institutions had to update it by 27 Nov 2026) | IBASS faculty brochure PDFs (January 2025 edition) |
 | Sittings | The IBASS O'level text when it states them; otherwise the institution's own Post-UTME notice, admission policy or regulations | A 2025 IBASS PDF item that names the institution, where one exists |
-| Post-UTME minimum | The institution's own Post-UTME notice for the 2026 cycle | The previous year's notice, or another notice of the same cycle |
+| Post-UTME minimum | The institution's own Post-UTME notice for the 2026 cycle | The previous year's notice, or another notice of the same cycle (none for UNN) |
 | Cut-offs | The institution's official 2025/26 cut-off list | None exists; blogs are never used |
-| National minimum | JAMB 2026 Bi-Annual Report, 2026 Policy Meeting, item 15 | JAMB news |
-| Competition per faculty | JAMB 2025 Annual Report, section 2.18 | Press coverage of the same report |
+| National minimum | JAMB 2026 Bi-Annual Report, 2026 Policy Meeting, item 15 | None recorded |
+| Competition per faculty | JAMB 2025 Annual Report, section 2.18 | None recorded |
 
 Each rule carries its source link, the page, the edition, the date it was read, and a short verbatim quote (30 words or fewer).
 
-## Coverage (read 16–17 December 2026)
+## Coverage (read 16–18 December 2026)
 
-| Institution | Courses | Both sources agree | Live IBASS differs from the 2025 PDF | No second source (Can't tell) | Post-UTME minimum |
-|---|---|---|---|---|---|
-| University of Lagos (UNILAG) | 22 | 14 | 6 | 2 | 200, first choice |
-| University of Ibadan (UI) | 22 | 10 | 10 | 2 | 200 |
-| Obafemi Awolowo University (OAU) | 7 | 5 | 2 | 0 | 200, first choice |
-| University of Nigeria, Nsukka (UNN) | 6 | 4 | 2 | 0 | 160, first choice |
-| University of Benin (UNIBEN) | 7 | 5 | 1 | 1 | not found (national minimum used) |
-| Lagos State University (LASU) | 6 | 3 | 3 | 0 | 195, first choice |
-| University of Port Harcourt (UNIPORT) | 7 | 3 | 3 | 1 | 160, first choice |
+The status names are the ones the app shows on each result and on `/sources`.
+
+| Institution | Courses | Verified (both sources agree) | One source (live IBASS differs from the 2025 PDF) | Sources disagree | Can't tell (no confirmed rule) | Post-UTME minimum |
+|---|---|---|---|---|---|---|
+| University of Lagos (UNILAG) | 22 | 14 | 6 | 0 | 2 | 200, first choice |
+| University of Ibadan (UI) | 22 | 10 | 10 | 0 | 2 | 200 |
+| Obafemi Awolowo University (OAU) | 7 | 4 | 2 | 1 | 0 | 200, first choice |
+| University of Nigeria, Nsukka (UNN) | 6 | 4 | 2 | 0 | 0 | 160, first choice (one source) |
+| University of Benin (UNIBEN) | 7 | 5 | 1 | 0 | 1 | not found (national minimum used) |
+| Lagos State University (LASU) | 6 | 3 | 3 | 0 | 0 | 195, first choice |
+| University of Port Harcourt (UNIPORT) | 7 | 3 | 3 | 0 | 1 | 160, first choice |
+| **Total** | **77** | **43** | **27** | **1** | **6** | |
 
 UNILAG and UI cover 22 courses each. The other five cover six core courses where the institution offers them: Medicine and Surgery, Nursing, Law, Computer Science, Accounting and Pharmacy.
 
-When the live brochure and the 2025 PDF differ, the live brochure is used and a fit is shown as **At risk** with a note to verify. One-tap demos only use courses where both sources agree. Cut-offs: UNILAG merit list and UI merit, catchment and ELDS lists for 2025/26; no official list was found for the other five, and the app says so.
+When the live brochure and the 2025 PDF differ, the live brochure is used and a fit is shown as **At risk** with a note to verify. The same applies to a Post-UTME minimum that only one source confirms (UNN): a passing score there gives **At risk**. One-tap demos only use courses where both sources agree. Cut-offs: UNILAG merit list and UI merit, catchment and ELDS lists for 2025/26; no official list was found for the other five, and the app says so. Counts and sources in detail: [evidence/coverage-2026-12-19.md](../evidence/coverage-2026-12-19.md).
 
 Notes per institution:
 
@@ -51,7 +54,7 @@ Notes per institution:
 
 ## Rules we follow
 
-1. **Two sources or none.** A course's rules are entered only when two official sources agree, or when the live IBASS brochure is newer than the PDF and the difference is recorded. Otherwise the course stays in the file with `requirement: null` and the app answers "Can't tell".
+1. **Two sources, or a capped answer.** A course's rules are entered when two official sources agree, or when the live IBASS brochure is newer than the PDF and the difference is recorded; a rule only one source confirms never gives "Fits", only "At risk". With no confirmed rule, the course stays in the file with `requirement: null` and the app answers "Can't tell".
 2. **Live beats old.** When the live IBASS brochure and the 2025 PDF differ, the live brochure wins.
 3. **Two scales, never mixed.** The national minimum and Post-UTME minimum are UTME scores (0–400) and are checked. Institutional cut-offs are aggregates (0–100) that include the Post-UTME mark, so SeatDey only shows them for information.
 4. **No scraping.** Rules are read from the public IBASS pages one course at a time.
