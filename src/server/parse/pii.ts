@@ -5,7 +5,7 @@ const REDACTED = "[REDACTED]";
 
 const PATTERNS: RegExp[] = [
   /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, // email
-  /(?:\+?234|\b0)[789][01]\d{8}\b/g, // Nigerian mobile, local or +234
+  /(?:\+?234[\s-]?|\b0)[789][01]\d(?:[\s.-]?\d){7}\b/g, // Nigerian mobile, local or +234, digits grouped or not
   /\b\d{8,}[A-Za-z]{0,2}\b/g, // JAMB registration number, NIN, BVN, account numbers
 ];
 

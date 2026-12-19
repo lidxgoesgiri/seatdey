@@ -1,0 +1,264 @@
+[
+  {
+    "id": "unilag-medicine-wrong-combination-score-320",
+    "why": "Right course and a high score, but Economics in place of Physics: the score never rescues a wrong UTME combination",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "economics"], "score": 320, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "biology", "grade": "A1" },
+              { "subject": "chemistry", "grade": "B2" },
+              { "subject": "physics", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unilag-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_REQUIRED_MISSING", "SCORE_OK"] }
+  },
+  {
+    "id": "unilag-nursing-no-physics-olevel",
+    "why": "Physics is in the UTME combination but there is no Physics credit in O'level",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "physics"], "status": "planned" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "C4" },
+              { "subject": "biology", "grade": "B2" },
+              { "subject": "chemistry", "grade": "C5" },
+              { "subject": "economics", "grade": "B3" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unilag-nursing-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["UTME_OK", "OLEVEL_REQUIRED_MISSING"] }
+  },
+  {
+    "id": "unilag-nursing-awaiting-cannot-complete",
+    "why": "Physics is awaited, but Biology is missing and not awaited, so even the best pending result cannot meet the minimum",
+    "profile": {
+      "utme": { "combination": ["biology", "chemistry", "physics"], "status": "planned" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "C5" }
+            ]
+          }
+        ],
+        "awaiting": ["physics"]
+      },
+      "target": { "programmeId": "unilag-nursing-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["OLEVEL_REQUIRED_MISSING"], "excludeCodes": ["OLEVEL_AWAITING"] }
+  },
+  {
+    "id": "oau-medicine-199-below-postutme",
+    "why": "199 is one point under OAU's Post-UTME minimum of 200",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 199, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "oau-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "oau-medicine-200-meets-postutme",
+    "why": "200 meets OAU's Post-UTME minimum exactly; both OAU notices agree on it",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 200, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "oau-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK", "FIRST_CHOICE"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "ui-computer-science-199-below-postutme",
+    "why": "199 is one point under UI's Post-UTME minimum of 200",
+    "profile": {
+      "utme": { "combination": ["mathematics", "chemistry", "physics"], "score": 199, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "biology", "grade": "C5" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "ui-computer-science" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "ui-computer-science-200-meets-postutme",
+    "why": "200 meets UI's Post-UTME minimum exactly",
+    "profile": {
+      "utme": { "combination": ["mathematics", "chemistry", "physics"], "score": 200, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "biology", "grade": "C5" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "ui-computer-science" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "uniport-medicine-159-below-postutme",
+    "why": "159 clears the national minimum but is one point under UNIPORT's Post-UTME minimum of 160",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 159, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "uniport-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "DOES_NOT_FIT", "includeCodes": ["SCORE_BELOW_POSTUTME"], "excludeCodes": ["SCORE_BELOW_NATIONAL"] }
+  },
+  {
+    "id": "uniport-medicine-160-meets-postutme",
+    "why": "160 meets UNIPORT's 2026/27 Post-UTME minimum exactly (it was 150 a year earlier)",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 160, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "uniport-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+  },
+  {
+    "id": "unn-pharmacy-250-single-source-postutme",
+    "why": "Every subject rule is confirmed by two sources, but UNN's Post-UTME minimum has only one, so a passing score gives At risk, never Fits",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 250, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "unn-pharmacy" }
+    },
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["UTME_OK", "OLEVEL_OK", "SCORE_OK", "VERIFY_SOURCE"] }
+  },
+  {
+    "id": "abu-medicine-not-covered",
+    "why": "ABU is outside the coverage, so SeatDey answers Can't tell instead of guessing",
+    "profile": {
+      "utme": { "combination": ["physics", "chemistry", "biology"], "score": 250, "status": "written" },
+      "olevel": {
+        "sittings": [
+          {
+            "exam": "WAEC",
+            "grades": [
+              { "subject": "english", "grade": "B3" },
+              { "subject": "mathematics", "grade": "B2" },
+              { "subject": "physics", "grade": "C4" },
+              { "subject": "chemistry", "grade": "B3" },
+              { "subject": "biology", "grade": "B2" }
+            ]
+          }
+        ],
+        "awaiting": []
+      },
+      "target": { "programmeId": "abu-medicine-and-surgery" }
+    },
+    "expected": { "outcome": "CANT_TELL", "includeCodes": ["UNKNOWN_PROGRAMME"] }
+  }
+]

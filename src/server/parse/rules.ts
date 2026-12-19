@@ -14,6 +14,8 @@ const ALIAS_TO_ID = new Map(SUBJECT_ALIASES.map((x) => [x.alias, x.id]));
 const SUBJECT_RE = new RegExp(`(?<![a-z])(${SUBJECT_ALIASES.map((x) => escape(x.alias)).join("|")})(?![a-z])`, "g");
 const GRADE_RE = /(?<![a-z0-9])([a-f])\s?([1-9])(?![a-z0-9])/g;
 const SCORE_RE = /(?<![\d/])(\d{2,3})(?!\s*%|\d)/g;
+// A phone number written in groups ("0803 123 4567") holds 3-digit runs that would pass for a score.
+const PHONE_RE = /(?:\+?234[\s.-]?|\b0)[789][01]\d(?:[\s.-]?\d){7}(?!\d)/g;
 
 type Hit<T> = { value: T; at: number };
 
@@ -27,17 +29,22 @@ function gradeHits(lower: string): Hit<Grade>[] {
     .filter((h): h is Hit<Grade> => VALID_GRADES.has(h.value));
 }
 
+/** Numbers that could be a UTME score, in order: never a phone number's digits, a percentage or the 400 it is out of. */
+function scoreCandidates(lower: string): number[] {
+  const text = lower.replace(PHONE_RE, " ");
+  return [...text.matchAll(SCORE_RE)].flatMap((m) => {
+    const n = Number(m[1]);
+    const before = text.slice(Math.max(0, m.index! - 8), m.index!);
+    if (n > 400) return [];
+    if (n === 400 && /(over|out of|\/)\s*$/.test(before)) return [];
+    if (/\b(utme|jamb)\s*$/.test(before) && n >= 20 && n <= 30) return []; // "UTME 27" style years
+    return [n];
+  });
+}
+
 function scoreIn(lower: string): number | undefined {
   if (!/\b(jamb|utme|score|scored|got|get|na)\b/.test(lower)) return undefined;
-  for (const m of lower.matchAll(SCORE_RE)) {
-    const n = Number(m[1]);
-    const before = lower.slice(Math.max(0, m.index! - 8), m.index!);
-    if (n > 400 || n < 0) continue;
-    if (n === 400 && /(over|out of|\/)\s*$/.test(before)) continue;
-    if (/\b(utme|jamb)\s*$/.test(before) && n >= 20 && n <= 30) continue; // "UTME 27" style years
-    return n;
-  }
-  return undefined;
+  return scoreCandidates(lower)[0];
 }
 
 const sentences = (text: string) => text.split(/[\n;!?]+|\.(?=\s|$)/).map((s) => s.trim()).filter(Boolean);
@@ -58,18 +65,32 @@ function matchCatalog(lower: string, institutions: InstitutionFile[]) {
   return { institution, programmes };
 }
 
+export const TWO_EXAMS = "More than one exam was mentioned. Check which results belong to which sitting in the form.";
+
+const BOARD = /\b(waec|wassce|gce|neco|nabteb)\b/g;
+const BOARD_TWICE = /\b(waec|wassce|gce|neco|nabteb)\b[^.!?\n]*\b(twice|two times)\b|\b(twice|two times)\b[^.!?\n]*\b(waec|wassce|gce|neco|nabteb)\b/;
+
+// More than one sitting: two boards, one board named twice ("WAEC 2024 … WAEC 2025"; GCE is a separate private sitting),
+// "second sitting" / "two sittings", or "WAEC twice". "WAEC (WASSCE)" is one exam written two ways.
+export const mentionsTwoExams = (lower: string) => {
+  const text = lower.replace(/\bwaec\W{0,3}wassce\b|\bwassce\W{0,3}waec\b/g, "waec");
+  return [...text.matchAll(BOARD)].length > 1 || /\b(sittings|(?:second|2nd|two|2)\s+sitting)\b/.test(text) || BOARD_TWICE.test(text);
+};
+
 export function parseWithRules(text: string, institutions: InstitutionFile[]): RulesParse {
   const draft = emptyDraft();
   const unresolved: string[] = [];
   const warnings: string[] = [];
   const lowerAll = text.toLowerCase();
 
-  const exams = [...new Set([...lowerAll.matchAll(/\b(waec|wassce|gce|neco|nabteb)\b/g)].map((m) => (m[1] === "neco" ? "NECO" : m[1] === "nabteb" ? "NABTEB" : "WAEC")))];
+  const examWords = [...lowerAll.matchAll(/\b(waec|wassce|gce|neco|nabteb)\b/g)].map((m) => m[1]);
+  const exams = [...new Set(examWords.map((w) => (w === "neco" ? "NECO" : w === "nabteb" ? "NABTEB" : "WAEC")))];
   if (exams.length) draft.olevel.exam = exams[0] as ProfileDraft["olevel"]["exam"];
-  if (exams.length > 1) warnings.push("More than one exam was mentioned. Check which results belong to which sitting in the form.");
+  if (mentionsTwoExams(lowerAll)) warnings.push(TWO_EXAMS);
 
   const seenGrades = new Set<Subject>();
   const courseBits: string[] = []; // segments without grades: where a course is named when no sentence says "want"/"read"
+  const numbers: number[] = []; // every 100–400 number, so one not read as the score can be shown back
   let afterUtme = false; // "I scored 214 in UTME. My subjects were ..." names the combination in the next sentence
   for (const sentence of sentences(text)) {
     const lower = sentence.toLowerCase();
@@ -81,6 +102,7 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
 
     const score = scoreIn(lower);
     if (score !== undefined && draft.utme.score === undefined && gradeHits(lower).length === 0) draft.utme.score = score;
+    numbers.push(...scoreCandidates(lower).filter((n) => n >= 100));
 
     if (isUtme && gradeHits(lower).length === 0) {
       for (const { value } of subjectHits(lower)) {
@@ -127,10 +149,12 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
   }
 
   if (draft.utme.score !== undefined) draft.utme.status = "written";
+  // A bare number ("… chem. 260") is shown back under "We couldn't read" for the candidate to enter, never guessed as the score.
+  for (const n of new Set(numbers)) if (n !== draft.utme.score) unresolved.push(String(n));
   // Course names often double as subject names ("Economics", "Maths"), so look for the course where the candidate says
   // what they want, else in the parts that carry no grades ("Maths B3, English C4. Law for UNILAG" means Law).
   const intent = sentences(text).filter((s) => INTENT_RE.test(s.toLowerCase())).join(" ").toLowerCase();
-  draft.target = resolveTarget(intent || courseBits.join(" ") || lowerAll, institutions, warnings);
+  draft.target = resolveTarget(intent || courseBits.join(" "), institutions, warnings);
   return { draft, unresolved, warnings };
 }
 

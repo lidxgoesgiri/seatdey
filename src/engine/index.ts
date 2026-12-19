@@ -175,8 +175,18 @@ function checkScore(
     reasons.push({ area: "score", status: "fail", code: "SCORE_BELOW_POSTUTME", text: `${institution.shortName} only screens candidates who scored ${post.minUtme} or more in UTME (${post.cycle}).`, source: post.source });
   else if (!post)
     reasons.push({ area: "score", status: "risk", code: "SCORE_POSTUTME_UNKNOWN", text: `We couldn't find ${institution.shortName}'s Post-UTME minimum. Check its admissions page before you register.` });
-  else
+  else {
     reasons.push({ area: "score", status: "pass", code: "SCORE_OK", text: `Your UTME score of ${s} meets ${where} of ${binding.value} (${binding.cycle}).`, source: binding.source });
+    // Same rule as a subject requirement: a minimum only one source confirms can't support a Fits.
+    if (!verified(post.source))
+      reasons.push({
+        area: "score",
+        status: "risk",
+        code: "VERIFY_SOURCE",
+        text: `We could confirm ${institution.shortName}'s Post-UTME minimum from only one source. Check its admissions page before you register.`,
+        source: post.source,
+      });
+  }
 
   if (post?.firstChoiceOnly)
     reasons.push({ area: "score", status: "info", code: "FIRST_CHOICE", text: `${institution.shortName} only screens candidates who chose it as their first choice.`, source: post.source });

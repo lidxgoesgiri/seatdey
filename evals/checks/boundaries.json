@@ -73,7 +73,7 @@
   },
   {
     "id": "unn-nursing-160-meets-postutme",
-    "why": "160 meets UNN's Post-UTME minimum exactly",
+    "why": "160 meets UNN's Post-UTME minimum exactly; that minimum has only one official source, so At risk, not Fits",
     "profile": {
       "utme": { "combination": ["physics", "chemistry", "biology"], "score": 160, "status": "written" },
       "olevel": {
@@ -93,7 +93,7 @@
       },
       "target": { "programmeId": "unn-nursing-science" }
     },
-    "expected": { "outcome": "FITS", "includeCodes": ["SCORE_OK"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
+    "expected": { "outcome": "AT_RISK", "includeCodes": ["SCORE_OK", "VERIFY_SOURCE"], "excludeCodes": ["SCORE_BELOW_POSTUTME"] }
   },
   {
     "id": "lasu-nursing-194-below-postutme",

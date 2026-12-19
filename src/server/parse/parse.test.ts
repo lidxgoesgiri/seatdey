@@ -32,6 +32,13 @@ describe("redactPii", () => {
     expect(redactions).toBe(5);
   });
 
+  it("removes phone numbers written in groups", () => {
+    const { text, redactions } = redactPii("Call 0803 123 4567, 0812-345-6789 or +234 803 123 4567. I score 255.");
+    expect(text).not.toMatch(/0803|0812|234 803|4567|6789/);
+    expect(text).toContain("I score 255.");
+    expect(redactions).toBe(3);
+  });
+
   it("keeps course words and lowercase phrases that only look like introductions", () => {
     const keep = new Set(["nursing"]);
     expect(redactPii("I am Nursing aspirant and I am awaiting result", keep).text).toBe("I am Nursing aspirant and I am awaiting result");
@@ -87,6 +94,63 @@ describe("parseWithRules", () => {
     expect(waec.draft.utme.combination).toEqual([]);
   });
 
+  it("warns that the sittings need checking when results come from more than one exam, including WAEC and GCE", () => {
+    const warns = (text: string) => parseWithRules(text, catalog).warnings.some((w) => /more than one exam/i.test(w));
+    expect(warns("WAEC: English B3, Maths C4, Biology B2. NECO: Chemistry C5, Physics C6.")).toBe(true);
+    // WAEC's school exam and its private GCE are two sittings, even though both are WAEC results.
+    expect(warns("WAEC: English B3, Maths C4, Biology B2. GCE: Chemistry C5, Physics C6.")).toBe(true);
+    expect(warns("WAEC: English B3, Maths C4, Biology B2, Chemistry C5, Physics C6.")).toBe(false);
+  });
+
+  it("warns when one exam board was sat twice, which merged grades would hide", () => {
+    const warns = (text: string) => parseWithRules(text, catalog).warnings.some((w) => /more than one exam/i.test(w));
+    expect(warns("First sitting WAEC: English B3, Maths C4, Biology B2. Second sitting WAEC: Chemistry C5, Physics C6.")).toBe(true);
+    expect(warns("NECO 2024: English B3, Maths C4. NECO 2025: Chemistry C5, Physics C6.")).toBe(true);
+    expect(warns("I write WAEC two times. English B3, Maths C4, Physics C6.")).toBe(true);
+    expect(warns("My 2 sittings: English B3, Maths C4, Physics C6.")).toBe(true);
+    expect(warns("I get two sitting: English B3, Maths C4, Physics C6.")).toBe(true);
+    // One exam, however it is written, and other things done twice, are not a second sitting.
+    expect(warns("My WAEC (WASSCE) result: English B3, Maths C4, Physics C6, all in one sitting.")).toBe(false);
+    expect(warns("I wrote JAMB twice. WAEC: English B3, Maths C4, Physics C6.")).toBe(false);
+  });
+
+  it("reads shorthand in any letter case", () => {
+    const r = parseWithRules("MATHS b2, ENG c4, PHYSIC B3, CHEM c5, LIT IN ENG A1. JAMB: eng, PHYSIC, chem, COMP SCI. i wan read NURSING for unilag", catalog);
+    expect(r.draft.olevel.grades.map((g) => `${g.subject} ${g.grade}`)).toEqual(["mathematics B2", "english C4", "physics B3", "chemistry C5", "literature-in-english A1"]);
+    expect(r.draft.utme.combination).toEqual(["physics", "chemistry", "computer-studies"]);
+    expect(r.draft.target.programmeId).toBe("unilag-nursing-science");
+  });
+
+  it("never turns an invalid grade into a valid one", () => {
+    const r = parseWithRules("Maths B1, English C4, Biology G7, Chemistry C10, Physics A0", catalog);
+    expect(r.draft.olevel.grades).toEqual([{ subject: "english", grade: "C4" }]);
+  });
+
+  it("does not read a phone number as a UTME score", () => {
+    const r = parseWithRules("My number na 08031234567 and I get B3 maths. I wan read Nursing for UNILAG", catalog);
+    expect(r.draft.utme.score).toBeUndefined();
+    expect(r.draft.utme.status).toBe("planned");
+  });
+
+  it("never reads a phone number written in groups as a UTME score, nor lists its digits", () => {
+    for (const phone of ["0803 123 4567", "0803-123-4567", "+234 803 123 4567"]) {
+      const r = parseWithRules(`My number na ${phone}. JAMB: maths, physics, chem`, catalog);
+      expect(r.draft.utme.score).toBeUndefined();
+      expect(r.unresolved).toEqual([]);
+    }
+  });
+
+  it("lists a bare number it can't place under unresolved instead of guessing it is the UTME score", () => {
+    const r = parseWithRules("I get B3 maths, C4 english, B2 biology, C5 chemistry, C6 physics. My jamb: maths, physics, chem. 260", catalog);
+    expect(r.unresolved).toEqual(["260"]);
+    expect(r.draft.utme.score).toBeUndefined();
+    expect(r.draft.utme).toMatchObject({ combination: ["mathematics", "physics", "chemistry"], status: "planned" });
+    // A number the message calls a score is still read, and neither it nor the 400 it is out of is listed.
+    const said = parseWithRules("I score 255 for jamb. My jamb score na 255 out of 400.", catalog);
+    expect(said.draft.utme.score).toBe(255);
+    expect(said.unresolved).toEqual([]);
+  });
+
   it("takes the course from the parts without grades when no sentence says what the candidate wants", () => {
     const programmes = [
       ...catalog[0].programmes,
@@ -95,5 +159,13 @@ describe("parseWithRules", () => {
     ];
     const r = parseWithRules("Maths B3, English C4. Law for UNILAG", [{ ...catalog[0], programmes }]);
     expect(r.draft.target.programmeId).toBe("unilag-law");
+  });
+
+  it("never takes a graded O'level subject for the course when no course is named", () => {
+    const programmes = [...catalog[0].programmes, { id: "unilag-mathematics", name: "Mathematics", aliases: ["Maths"], fieldId: "sciences", requirement: null }];
+    const r = parseWithRules("I get A1 maths, B3 english for UNILAG", [{ ...catalog[0], programmes }]);
+    expect(r.draft.target.programmeId).toBeUndefined();
+    expect(r.draft.olevel.grades).toHaveLength(2);
+    expect(r.warnings).toEqual([]);
   });
 });

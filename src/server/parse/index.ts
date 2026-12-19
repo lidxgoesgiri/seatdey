@@ -4,7 +4,7 @@ import { AppError } from "../platform/errors";
 import { emptyDraft, type ProfileDraft } from "./draft";
 import { redactPii } from "./pii";
 import type { Adapter, ModelReading } from "./reading";
-import { parseWithRules, resolveTarget } from "./rules";
+import { mentionsTwoExams, parseWithRules, resolveTarget, TWO_EXAMS } from "./rules";
 
 export const MAX_TEXT = 1000;
 
@@ -56,7 +56,8 @@ export async function parseProfile(text: string, deps: { adapters: Adapter[]; in
   const { text: redacted } = redactPii(trimmed, keepWords(deps.institutions));
 
   for (const adapter of deps.adapters) {
-    const warnings: string[] = [];
+    // A model returns one set of grades, so the sittings warning comes from the text whoever reads it.
+    const warnings: string[] = mentionsTwoExams(redacted.toLowerCase()) ? [TWO_EXAMS] : [];
     try {
       const reading = await adapter.read(redacted, AbortSignal.timeout(adapter.timeoutMs));
       const draft = fromReading(reading, deps.institutions, warnings);

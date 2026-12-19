@@ -150,6 +150,22 @@ describe("UTME score", () => {
     expect(r.verdict.score).toMatchObject({ minUtme: 150, minIsNational: true, lastCutoffs: [] });
   });
 
+  it("is at most at risk when only one source confirms the Post-UTME minimum the score passed", () => {
+    const data = structuredClone(dataset);
+    data.institutions[0].programmes.find((p) => p.id === "testu-nursing")!.requirement!.postUtme!.source = source(false);
+    const p = profile({ combo: ["biology", "chemistry", "physics"], target: "testu-nursing", score: 230 });
+    const r = checkProfile(p, data, { asOf });
+    expect(r.verdict.outcome).toBe("AT_RISK");
+    expect(r.verdict.reasons.filter((x) => x.area === "score").map((x) => [x.code, x.status])).toEqual([
+      ["SCORE_OK", "pass"],
+      ["VERIFY_SOURCE", "risk"],
+      ["FIRST_CHOICE", "info"],
+      ["CUTOFF_AGGREGATE", "info"],
+    ]);
+    // Without a score nothing rests on that minimum yet, so subjects and grades alone can still fit.
+    expect(checkProfile(profile({ combo: ["biology", "chemistry", "physics"], target: "testu-nursing" }), data, { asOf }).verdict.outcome).toBe("FITS");
+  });
+
   it("warns a candidate who has not written UTME that the institution's own minimum was not found", () => {
     const r = check({ combo: ["biology", "chemistry", "physics"], target: "otheru-nursing" });
     expect(r.verdict.reasons.find((x) => x.code === "SCORE_TARGET")?.text).toContain("couldn't find OTHERU's own Post-UTME minimum");

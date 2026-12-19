@@ -249,5 +249,240 @@
     "expected": {
       "programmeId": "ui-computer-science"
     }
+  },
+  {
+    "id": "example-law-unilag-maths-d7",
+    "text": "I get B3 for english, B2 literature, C4 government, B3 CRS, C5 economics but maths na D7. JAMB subjects na literature, government and CRS. I score 255 for jamb. I wan read Law for UNILAG.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "literature-in-english",
+          "grade": "B2"
+        },
+        {
+          "subject": "government",
+          "grade": "C4"
+        },
+        {
+          "subject": "crs",
+          "grade": "B3"
+        },
+        {
+          "subject": "economics",
+          "grade": "C5"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "D7"
+        }
+      ],
+      "combination": [
+        "literature-in-english",
+        "government",
+        "crs"
+      ],
+      "score": 255,
+      "programmeId": "unilag-law"
+    }
+  },
+  {
+    "id": "example-nursing-lasu-physics-pending",
+    "text": "WAEC: English B3, Mathematics C4, Biology B2, Chemistry C5. My Physics result is still pending. UTME subjects: Biology, Chemistry, Physics. I want to study Nursing at LASU.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "C4"
+        },
+        {
+          "subject": "biology",
+          "grade": "B2"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "C5"
+        }
+      ],
+      "awaiting": [
+        "physics"
+      ],
+      "combination": [
+        "biology",
+        "chemistry",
+        "physics"
+      ],
+      "programmeId": "lasu-nursing-science"
+    }
+  },
+  {
+    "id": "example-pharmacy-ui-score-187",
+    "text": "I get C4 english, B3 maths, C5 physics, B2 chem, B3 bio for WAEC. JAMB subjects na physics, chem and bio. I score 187 for jamb. Abeg I fit read Pharmacy for UI?",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "C4"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "B3"
+        },
+        {
+          "subject": "physics",
+          "grade": "C5"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "B2"
+        },
+        {
+          "subject": "biology",
+          "grade": "B3"
+        }
+      ],
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "score": 187,
+      "programmeId": "ui-pharmacy"
+    }
+  },
+  {
+    "id": "example-medicine-oau-score-290",
+    "text": "WAEC: English B2, Mathematics A1, Physics B3, Chemistry B2, Biology A1. UTME subjects: Physics, Chemistry, Biology. I scored 290 in UTME. I want to study Medicine at OAU.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "B2"
+        },
+        {
+          "subject": "mathematics",
+          "grade": "A1"
+        },
+        {
+          "subject": "physics",
+          "grade": "B3"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "B2"
+        },
+        {
+          "subject": "biology",
+          "grade": "A1"
+        }
+      ],
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "score": 290,
+      "programmeId": "oau-medicine-and-surgery"
+    }
+  },
+  {
+    "id": "mixed-case-shorthand",
+    "text": "MATHS b2, ENG c4, PHYSIC B3, CHEM c5, BIO A1. JAMB: eng, PHYSIC, chem, bio. i wan read MEDICINE for unilag",
+    "expected": {
+      "grades": [
+        {
+          "subject": "mathematics",
+          "grade": "B2"
+        },
+        {
+          "subject": "english",
+          "grade": "C4"
+        },
+        {
+          "subject": "physics",
+          "grade": "B3"
+        },
+        {
+          "subject": "chemistry",
+          "grade": "C5"
+        },
+        {
+          "subject": "biology",
+          "grade": "A1"
+        }
+      ],
+      "combination": [
+        "physics",
+        "chemistry",
+        "biology"
+      ],
+      "programmeId": "unilag-medicine-and-surgery"
+    }
+  },
+  {
+    "id": "ambiguous-course-without-school",
+    "text": "I wan read Nursing",
+    "expected": {
+      "programmeId": null
+    }
+  },
+  {
+    "id": "invalid-grades-not-read",
+    "text": "Maths B1, English C4, Biology G7, Chemistry C10. I wan read Pharmacy for UI",
+    "expected": {
+      "grades": [
+        {
+          "subject": "english",
+          "grade": "C4"
+        }
+      ],
+      "programmeId": "ui-pharmacy"
+    }
+  },
+  {
+    "id": "name-and-phone-not-read-as-score",
+    "text": "My name is Chioma Okeke and my number na 08031234567. I get B3 maths, C4 english. I wan read Law for UNILAG.",
+    "expected": {
+      "grades": [
+        {
+          "subject": "mathematics",
+          "grade": "B3"
+        },
+        {
+          "subject": "english",
+          "grade": "C4"
+        }
+      ],
+      "score": null,
+      "programmeId": "unilag-law"
+    }
+  },
+  {
+    "id": "graded-subject-not-taken-for-course",
+    "text": "I get A1 maths, B3 english, C4 economics for UNILAG",
+    "expected": {
+      "grades": [
+        {
+          "subject": "mathematics",
+          "grade": "A1"
+        },
+        {
+          "subject": "english",
+          "grade": "B3"
+        },
+        {
+          "subject": "economics",
+          "grade": "C4"
+        }
+      ],
+      "programmeId": null
+    }
   }
 ]

@@ -15,7 +15,12 @@ type CheckCase = {
   profile: Profile;
   expected: { outcome: Outcome; includeCodes?: string[]; excludeCodes?: string[] };
 };
-type ParseCase = { id: string; text: string; expected: Partial<{ grades: ProfileDraft["olevel"]["grades"]; combination: string[]; score: number; programmeId: string }> };
+// `null` pins that nothing was read: no score in a phone number, no course when several schools offer it.
+type ParseCase = {
+  id: string;
+  text: string;
+  expected: Partial<{ grades: ProfileDraft["olevel"]["grades"]; awaiting: string[]; combination: string[]; score: number | null; programmeId: string | null }>;
+};
 
 const root = process.cwd();
 // Local calendar date: a UTC date can name yesterday and overwrite that day's evidence.
@@ -47,9 +52,10 @@ const parseResults = jsonFiles(join(root, "evals/parse")).flatMap((file) => read
   const { draft } = parseWithRules(c.text, institutions);
   const fields: [string, unknown, unknown][] = [];
   if (c.expected.grades) fields.push(["grades", draft.olevel.grades, c.expected.grades]);
+  if (c.expected.awaiting) fields.push(["awaiting", draft.olevel.awaiting, c.expected.awaiting]);
   if (c.expected.combination) fields.push(["combination", draft.utme.combination, c.expected.combination]);
-  if (c.expected.score !== undefined) fields.push(["score", draft.utme.score, c.expected.score]);
-  if (c.expected.programmeId) fields.push(["programmeId", draft.target.programmeId, c.expected.programmeId]);
+  if (c.expected.score !== undefined) fields.push(["score", draft.utme.score ?? null, c.expected.score]);
+  if (c.expected.programmeId !== undefined) fields.push(["programmeId", draft.target.programmeId ?? null, c.expected.programmeId]);
   const misses = fields.filter(([, got, want]) => JSON.stringify(got) !== JSON.stringify(want)).map(([name]) => name);
   return { id: c.id, fields: fields.length, correct: fields.length - misses.length, misses };
 });

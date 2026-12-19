@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { InstitutionFile } from "@/contracts";
 import { parseProfile } from ".";
 import type { Adapter, ModelReading } from "./reading";
+import { TWO_EXAMS } from "./rules";
 
 const institutions: InstitutionFile[] = [
   {
@@ -61,9 +62,31 @@ describe("parseProfile", () => {
     expect(seen[0]).not.toMatch(/0803|ada@/);
   });
 
+  it("removes an introduced name and a phone number before any adapter reads the message, and keeps the course", async () => {
+    const seen: string[] = [];
+    await parseProfile("My name is Chioma Okeke, my number na +2348031234567. A1 maths. I wan read Nursing for UNILAG", { adapters: [fake("ok", seen)], institutions });
+    expect(seen[0]).not.toMatch(/Chioma|Okeke|803123/);
+    expect(seen[0]).toMatch(/Nursing for UNILAG/);
+  });
+
+  it("falls back to the rules-based parser when an adapter reads nothing usable", async () => {
+    const empty: Adapter = { name: "fake", timeoutMs: 50, read: async () => ({ ...reading, olevelGrades: [], awaitingSubjects: [], utmeSubjects: [], utmeScore: null, institutionName: null, courseName: null }) };
+    const r = await parseProfile("A1 maths, B2 english. I wan read Nursing for UNILAG", { adapters: [empty], institutions });
+    expect(r.provider).toBe("rules");
+    expect(r.profile.olevel.grades).toHaveLength(2);
+  });
+
   it("rejects empty, oversized and unreadable text with typed errors", async () => {
     await expect(parseProfile("   ", { adapters: [], institutions })).rejects.toMatchObject({ code: "BAD_INPUT" });
     await expect(parseProfile("x".repeat(1001), { adapters: [], institutions })).rejects.toMatchObject({ code: "TOO_LARGE" });
     await expect(parseProfile("hello there", { adapters: [], institutions })).rejects.toMatchObject({ code: "PARSE_UNUSABLE" });
+  });
+
+  it("warns about two exams when a model reads the message, as the rules reader does", async () => {
+    const r = await parseProfile("WAEC: English B3, Maths C4. NECO: Physics C6. I wan read Nursing for UNILAG", { adapters: [fake("ok")], institutions });
+    expect(r.provider).toBe("fake");
+    expect(r.warnings).toContain(TWO_EXAMS);
+    const one = await parseProfile("WAEC: English B3, Maths C4. I wan read Nursing for UNILAG", { adapters: [fake("ok")], institutions });
+    expect(one.warnings).not.toContain(TWO_EXAMS);
   });
 });

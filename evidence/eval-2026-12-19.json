@@ -1,0 +1,593 @@
+{
+  "asOf": "2026-12-19",
+  "dataVersion": "1f9b8d08",
+  "checks": {
+    "passed": 66,
+    "total": 66,
+    "results": [
+      {
+        "id": "uniben-computer-science-149-below-national",
+        "why": "149 is one point under the national minimum of 150 for degree courses",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-computer-science-150-meets-national",
+        "why": "150 meets the national minimum exactly; UNIBEN's own Post-UTME minimum is unknown, so At risk, never a pass on a guess",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-nursing-159-below-postutme",
+        "why": "159 clears the national minimum but is one point under UNN's Post-UTME minimum of 160",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-nursing-160-meets-postutme",
+        "why": "160 meets UNN's Post-UTME minimum exactly; that minimum has only one official source, so At risk, not Fits",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-nursing-194-below-postutme",
+        "why": "194 is one point under LASU's Post-UTME minimum of 195",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-nursing-195-meets-postutme",
+        "why": "195 meets LASU's Post-UTME minimum exactly",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-199-below-postutme",
+        "why": "199 is one point under UNILAG's Post-UTME minimum of 200",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-200-meets-postutme",
+        "why": "200 meets UNILAG's Post-UTME minimum exactly; the aggregate cut-off stays information and is never compared with the UTME score",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-physics-awaiting",
+        "why": "Physics result still pending: the course may fit, so At risk with the pending subject named, never Fits",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-political-science-government-and-two-sciences",
+        "why": "IBASS asks for Government or History plus two other Social Science / Arts subjects; Physics and Chemistry are neither",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-political-science-government-and-two-arts",
+        "why": "Government plus Economics and Literature in English fills the UTME; the live brochure and the 2025 PDF differ, so At risk",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-medicine-wrong-combination-score-320",
+        "why": "Right course and a high score, but Economics in place of Physics: the score never rescues a wrong UTME combination",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-no-physics-olevel",
+        "why": "Physics is in the UTME combination but there is no Physics credit in O'level",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-awaiting-cannot-complete",
+        "why": "Physics is awaited, but Biology is missing and not awaited, so even the best pending result cannot meet the minimum",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-medicine-199-below-postutme",
+        "why": "199 is one point under OAU's Post-UTME minimum of 200",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-medicine-200-meets-postutme",
+        "why": "200 meets OAU's Post-UTME minimum exactly; both OAU notices agree on it",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-computer-science-199-below-postutme",
+        "why": "199 is one point under UI's Post-UTME minimum of 200",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-computer-science-200-meets-postutme",
+        "why": "200 meets UI's Post-UTME minimum exactly",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniport-medicine-159-below-postutme",
+        "why": "159 clears the national minimum but is one point under UNIPORT's Post-UTME minimum of 160",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniport-medicine-160-meets-postutme",
+        "why": "160 meets UNIPORT's 2026/27 Post-UTME minimum exactly (it was 150 a year earlier)",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-pharmacy-250-single-source-postutme",
+        "why": "Every subject rule is confirmed by two sources, but UNN's Post-UTME minimum has only one, so a passing score gives At risk, never Fits",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "abu-medicine-not-covered",
+        "why": "ABU is outside the coverage, so SeatDey answers Can't tell instead of guessing",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-medicine-two-sittings",
+        "why": "All five credits, but spread over WAEC and NECO; LASU Medicine asks for one sitting",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-nursing-two-sittings-allowed",
+        "why": "Same results for LASU Nursing, which allows two sittings",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "lasu-computer-science-sources-differ",
+        "why": "Meets IBASS live, but the 2025 brochure asks LASU candidates for Chemistry",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-medicine-two-sittings",
+        "why": "UNIBEN's own admission policy asks Medicine candidates for one sitting",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-computer-science-one-other-science",
+        "why": "Only one other Science credit besides Physics (Economics is not a Science subject)",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-computer-science-fits",
+        "why": "Two other Science credits (Chemistry, Biology); both sources agree",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniben-accounting-no-second-source",
+        "why": "UNIBEN Accounting is not in the 2025 brochure, so there is no second check",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniport-doctor-of-pharmacy-empty",
+        "why": "IBASS lists UNIPORT Doctor of Pharmacy with empty requirement cells",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "uniport-civil-law-needs-arts",
+        "why": "Two Science subjects in the UTME combination; Civil Law needs three Arts or Social Science subjects",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-computer-science-with-economics-two-entries",
+        "why": "Meets what both IBASS entries share, but IBASS lists the course twice with different rules",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-computer-science-with-economics-no-physics",
+        "why": "No Physics in the UTME combination fails both IBASS entries",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-computer-science-with-mathematics-fits",
+        "why": "English, Mathematics and three of the listed Science credits; both sources agree",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "oau-medicine-two-sittings",
+        "why": "OAU's College of Health Sciences handbooks ask MBChB candidates for one sitting",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-medicine-two-sittings",
+        "why": "The 2025 brochure asks UNN Medicine candidates for one sitting",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-nursing-score-below-postutme",
+        "why": "155 clears the National Minimum (150) but not UNN's Post-UTME minimum (160)",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unn-law-literature-and-two-arts",
+        "why": "Literature in English plus two Arts or Social Science subjects fills the UTME (IBASS: 'any other two'); live and the 2025 PDF differ, so At risk",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-fits",
+        "why": "Science candidate with every required subject and credit in one sitting",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-utme-missing-physics",
+        "why": "The JAMB registrar's case: good results, wrong UTME combination",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-two-sittings",
+        "why": "College of Medicine takes credits from one sitting only (UI 2026/27 notice)",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-english-d7",
+        "why": "A pass (D7) is not a credit",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-score-below-postutme",
+        "why": "190 passes the national minimum (150) but not UI's Post-UTME minimum (200)",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-medicine-score-below-national",
+        "why": "140 is below JAMB's 2026 national minimum of 150 for degree courses",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-law-six-credits-two-sittings",
+        "why": "UI Law accepts 6 credits across 2 sittings",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-law-five-credits-two-sittings",
+        "why": "Two sittings need 6 credits, not 5",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-law-missing-literature",
+        "why": "Literature in English is a named O'level credit for UI Law",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-computer-science-agric-not-science",
+        "why": "The fifth credit must be a science subject other than Agricultural Science",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-computer-science-fits-with-score",
+        "why": "Written UTME score of 250 clears both the national and Post-UTME minimums",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-economics-sources-disagree",
+        "why": "Live IBASS and the 2025 brochure differ, so a fit is capped at At risk with a verify note",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "ui-philosophy-no-verified-data",
+        "why": "No second official source was found, so SeatDey answers Can't tell instead of guessing",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-no-physics-utme",
+        "why": "Strong O'level results, but Physics is missing from the UTME combination",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-nursing-fits",
+        "why": "Same candidate with Physics in the UTME combination",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-computer-science-needs-further-maths",
+        "why": "UNILAG Computer Science names Further Mathematics as an O'level credit",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-computer-science-fits",
+        "why": "Further Mathematics present, one sitting",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-medicine-score-below-postutme",
+        "why": "195 clears the national minimum but not UNILAG's 200 for Post-UTME screening",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-law-two-of-economics-commerce-accounting",
+        "why": "UNILAG Law accepts only one of Economics, Commerce or Accounting in the UTME combination",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-law-valid-but-sources-differ",
+        "why": "Live IBASS and the 2025 brochure disagree on Principles of Accounting, so a fit is capped at At risk",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "unilag-history-no-verified-data",
+        "why": "No second official source found, so Can't tell instead of a guess",
+        "outcome": "CANT_TELL",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-unilag-nursing-no-physics",
+        "why": "Demo chip \"Nursing at UNILAG · no Physics in UTME\"",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-unilag-computer-science-no-further-maths",
+        "why": "Demo chip \"Computer Science at UNILAG · no Further Maths\"",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-unilag-medicine-195",
+        "why": "Demo chip \"Medicine at UNILAG · scored 195\"",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-ui-medicine-no-physics",
+        "why": "Demo chip \"Medicine at UI · no Physics in UTME\"",
+        "outcome": "DOES_NOT_FIT",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-ui-law-pending-literature",
+        "why": "Demo chip \"Law at UI · Literature result pending\"",
+        "outcome": "AT_RISK",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-ui-law-two-sittings",
+        "why": "Demo chip \"Law at UI · 6 credits over 2 sittings\"",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      },
+      {
+        "id": "demo:demo-ui-computer-science-250",
+        "why": "Demo chip \"Computer Science at UI · scored 250\"",
+        "outcome": "FITS",
+        "pass": true,
+        "problems": []
+      }
+    ]
+  },
+  "parse": {
+    "parser": "rules",
+    "correctFields": 55,
+    "totalFields": 55,
+    "results": [
+      {
+        "id": "pidgin-medicine-ui",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "english-law-with-score",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "pidgin-shorthand-cs",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "pharmacy-alias-lasu",
+        "fields": 2,
+        "correct": 2,
+        "misses": []
+      },
+      {
+        "id": "law-alias-uniport-with-score",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "pidgin-messy-no-commas",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "pidgin-no-utme-subjects-not-guessed",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "course-after-grades-no-intent",
+        "fields": 2,
+        "correct": 2,
+        "misses": []
+      },
+      {
+        "id": "shorthand-physic-lit-in-eng",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "comp-sci-alias",
+        "fields": 1,
+        "correct": 1,
+        "misses": []
+      },
+      {
+        "id": "example-law-unilag-maths-d7",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "example-nursing-lasu-physics-pending",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "example-pharmacy-ui-score-187",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "example-medicine-oau-score-290",
+        "fields": 4,
+        "correct": 4,
+        "misses": []
+      },
+      {
+        "id": "mixed-case-shorthand",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "ambiguous-course-without-school",
+        "fields": 1,
+        "correct": 1,
+        "misses": []
+      },
+      {
+        "id": "invalid-grades-not-read",
+        "fields": 2,
+        "correct": 2,
+        "misses": []
+      },
+      {
+        "id": "name-and-phone-not-read-as-score",
+        "fields": 3,
+        "correct": 3,
+        "misses": []
+      },
+      {
+        "id": "graded-subject-not-taken-for-course",
+        "fields": 2,
+        "correct": 2,
+        "misses": []
+      }
+    ]
+  }
+}
