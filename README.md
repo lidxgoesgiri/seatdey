@@ -6,6 +6,7 @@ Find the course where a seat is waiting for you, before JAMB registration closes
 [![Demo video: 1:52 on X](https://img.shields.io/badge/Demo_video-1%3A52-18202f?style=flat-square&logo=x&logoColor=white)](https://x.com/36_bagus/status/2134689877514231873)
 [![Zura Hack: Beta Edition, Social impact track](https://img.shields.io/badge/Zura_Hack%3A_Beta_Edition-Social_impact-14653a?style=flat-square)](https://www.zura.com.ng/hackathon/beta-edition)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-18202f?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![CI](https://github.com/lidxgoesgiri/seatdey/actions/workflows/ci.yml/badge.svg)](https://github.com/lidxgoesgiri/seatdey/actions/workflows/ci.yml)
 
 [![Watch the 1:52 demo on X](docs/images/seatdey-demo.png)](https://x.com/36_bagus/status/2134689877514231873)
 
@@ -13,13 +14,21 @@ Find the course where a seat is waiting for you, before JAMB registration closes
 
 - **The problem:** a UTME candidate can score well and still be ineligible, because one subject, one O'level credit or one sitting doesn't match what the university asks for. JAMB's new 2027 tool checks the UTME subject combination only.
 - **What it checks:** UTME subjects, O'level credits and sittings (including results still awaited) and the UTME score, against the published requirements of 71 courses at 7 universities. Then it lists other courses the same results fit. Free, no sign-up.
-- **Why trust it:** Google Gemini only reads a typed message into the form, and the candidate confirms every answer. A deterministic rules engine decides. Each rule it applies links its official source with the date it was read, and 69 of 69 golden admission cases pass.
+- **Why trust it:** Google Gemini only reads a typed message into the form, and the candidate confirms every answer. A deterministic rules engine decides. Each rule it applies links its official source with the date it was read, and 69 of 69 golden admission cases pass in CI on every push.
 
-[Demo video](#-demo-video) · [Try it](#-try-it-in-30-seconds) · [How it decides](#-how-it-decides) · [Coverage](#%EF%B8%8F-coverage) · [Evidence](#-evidence) · [Run it locally](#-run-it-locally)
+[Demo video](#-demo-video) · [Screens](#-on-a-phone) · [Try it](#-try-it-in-30-seconds) · [How it decides](#-how-it-decides) · [Coverage](#%EF%B8%8F-coverage) · [Evidence](#-evidence) · [Run it locally](#-run-it-locally)
 
 ## 🎥 Demo video
 
 [Watch the 1:52 demo on X](https://x.com/36_bagus/status/2134689877514231873). An example Pidgin message for Law at UNILAG goes from typed text to a result: Gemini reads it, the candidate confirms it, the rules engine answers **Does not fit** because UNILAG needs at least C6 in Maths, and Law at UI fits the same results.
+
+## 📱 On a phone
+
+The live site at 390 px wide, with the Law at UNILAG example message (an example, not a real person).
+
+| Confirm what was read | The result | Other courses that fit |
+|---|---|---|
+| <img src="docs/images/phone-confirm.png" width="250" alt="Check what we understood: the example message in Pidgin, then the course, UTME subjects and O'level that Google Gemini read from it, each marked From your message with a Change link"> | <img src="docs/images/phone-result.png" width="250" alt="Result for Law at UNILAG: Does not fit, one requirement not met, and what the candidate can still change: at least C6 in Mathematics"> | <img src="docs/images/phone-alternatives.png" width="250" alt="The UTME score against UNILAG's minimum of 200, then Other courses for your results: Law at the University of Ibadan fits"> |
 
 ## ⚡ Try it in 30 seconds
 
@@ -116,6 +125,7 @@ Live counts: [/sources](https://seatdey.vercel.app/sources) and [/api/health](ht
 
 | Check | Result | Proof |
 |---|---|---|
+| Every push, in GitHub Actions | lint, type check, 743 unit tests, data validation, 69 golden cases, build and the 8 end-to-end flows pass | [CI runs](https://github.com/lidxgoesgiri/seatdey/actions/workflows/ci.yml), [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 | Golden admission cases | 69 of 69 pass on data version `983e67da` | [evidence/eval-2026-12-20.md](evidence/eval-2026-12-20.md), `npm run eval` |
 | SeatDey's own message reader, the backup when Gemini can't answer | 55 of 55 fields right | same file |
 | Unit tests (Vitest) | 743 of 743 pass | `npm test` |
