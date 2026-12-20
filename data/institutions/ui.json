@@ -8,6 +8,40 @@
     "U.I."
   ],
   "ibassId": 392,
+  "creditSubjects": {
+    "subjects": [
+      "english",
+      "mathematics",
+      "biology",
+      "chemistry",
+      "physics",
+      "literature-in-english",
+      "yoruba",
+      "igbo",
+      "hausa",
+      "french",
+      "arabic",
+      "economics",
+      "commerce",
+      "government",
+      "accounting",
+      "fine-art",
+      "history",
+      "crs",
+      "irs",
+      "geography",
+      "further-mathematics",
+      "agricultural-science",
+      "technical-drawing"
+    ],
+    "source": {
+      "url": "https://admissions.ui.edu.ng/LIST%20OF%20MATRICULATING%20SUBJECTS.pdf",
+      "accessed": "2026-12-20",
+      "quote": "The matriculating subjects, as approved by the University Senate, are as follows:",
+      "kind": "official",
+      "edition": "UI Admissions, list of matriculating subjects (27 subjects, October 2023)"
+    }
+  },
   "programmes": [
     {
       "id": "ui-medicine-and-surgery",

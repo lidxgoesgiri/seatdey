@@ -39,6 +39,7 @@ SeatDey checks what that leaves out: O'level credits and sittings, results still
 ## What it does
 
 - Checks one course against three things: the UTME combination (English plus three subjects); O'level credits, grades and sittings, including results still awaited; and the UTME score against the national minimum and the university's Post-UTME minimum.
+- Counts only the O'level credits a university accepts. At UI, a credit outside its [Senate list of matriculating subjects](https://admissions.ui.edu.ng/LIST%20OF%20MATRICULATING%20SUBJECTS.pdf), such as Marketing, doesn't count unless the course itself names it, and the result says so.
 - Answers **Fits**, **At risk**, **Does not fit** or **Can't tell**, one reason per line. Each rule it applies links to the page or PDF it came from, with the date it was read.
 - Says what the candidate can still change, and lists other courses the same results fit, starting with the same course at other universities.
 - Reads a typed message in English or Pidgin, such as *"I get C4 english, B3 maths, C5 physics, B2 chem, B3 bio for WAEC. JAMB subjects na physics, chem and bio. I score 187 for jamb. Abeg I fit read Pharmacy for UI?"*, and shows what it read for the candidate to confirm before any result.
@@ -79,7 +80,7 @@ Live counts: [/sources](https://seatdey.vercel.app/sources) and [/api/health](ht
 
 ## Evidence
 
-- **Golden cases**: 66 of 66 admission cases pass, and the message reader gets 55 of 55 fields right, on data version `1f9b8d08` ([evidence/eval-2026-12-19.md](evidence/eval-2026-12-19.md), `npm run eval`). The cases cover every result, each published score minimum at and one point under it, sittings, awaited results, single-source and conflicting rules, uncovered courses, Pidgin and shorthand ([evals/](evals)).
+- **Golden cases**: 69 of 69 admission cases pass, and the message reader gets 55 of 55 fields right, on data version `983e67da` ([evidence/eval-2026-12-20.md](evidence/eval-2026-12-20.md), `npm run eval`). The cases cover every result, each published score minimum at and one point under it, sittings, awaited results, single-source and conflicting rules, uncovered courses, Pidgin and shorthand ([evals/](evals)).
 - **Unit tests** (`npm test`, Vitest): the engine's rules; checks over every course in the dataset (a Fits never rests on a single source, and every alternative is the engine's own answer for that course); the message reader; API limits; the four typed examples.
 - **End-to-end** (`npm run test:e2e`, Playwright on a Pixel 7 screen): four flows, from a Pidgin message typed on the home page to its result, the step-by-step form with a later change, the alternatives list, and the health endpoint ([e2e/flows.e2e.ts](e2e/flows.e2e.ts)).
 - **Reliability matrix**: [evidence/reliability-2026-12-19.md](evidence/reliability-2026-12-19.md). **Security check** of the live site: [evidence/security-2026-12-19.md](evidence/security-2026-12-19.md).

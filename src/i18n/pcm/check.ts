@@ -127,6 +127,7 @@ export const check: typeof enCheck = {
   olevel: {
     credits: "{credits} out of {need} credits wey you need",
     creditsOneSitting: "{credits} out of {need} credits wey you need, all for one sitting",
+    notCounted: "{school} no dey count {subjects} for these credits.",
     sitting: "Sitting {n}",
     first: "First sitting",
     second: "Second sitting",

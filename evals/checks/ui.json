@@ -76,5 +76,23 @@
     "why": "No second official source was found, so SeatDey answers Can't tell instead of guessing",
     "profile": { "utme": { "combination": ["literature-in-english", "government", "crs"], "status": "planned" }, "olevel": { "sittings": [{ "exam": "WAEC", "grades": [{ "subject": "english", "grade": "C4" }, { "subject": "literature-in-english", "grade": "B3" }] }], "awaiting": [] }, "target": { "programmeId": "ui-philosophy" } },
     "expected": { "outcome": "CANT_TELL", "includeCodes": ["NO_DATA"] }
+  },
+  {
+    "id":"ui-law-economics-fifth-credit",
+    "why": "Economics is on UI's list of matriculating subjects, so it is the fifth credit and Law fits",
+    "profile": {"utme":{"combination":["literature-in-english","government","crs"],"status":"written","score":255},"olevel":{"sittings":[{"exam":"WAEC","grades":[{"subject":"english","grade":"B3"},{"subject":"literature-in-english","grade":"B2"},{"subject":"government","grade":"C4"},{"subject":"crs","grade":"B3"},{"subject":"mathematics","grade":"D7"},{"subject":"economics","grade":"C5"}]}],"awaiting":[]},"target":{"programmeId":"ui-law"}},
+    "expected": {"outcome":"FITS","includeCodes":["OLEVEL_OK"],"excludeCodes":["OLEVEL_NOT_COUNTED"]}
+  },
+  {
+    "id":"ui-law-marketing-not-counted",
+    "why": "Marketing is not on UI's list of matriculating subjects, so only four credits count and SeatDey says why",
+    "profile": {"utme":{"combination":["literature-in-english","government","crs"],"status":"written","score":255},"olevel":{"sittings":[{"exam":"WAEC","grades":[{"subject":"english","grade":"B3"},{"subject":"literature-in-english","grade":"B2"},{"subject":"government","grade":"C4"},{"subject":"crs","grade":"B3"},{"subject":"mathematics","grade":"D7"},{"subject":"marketing","grade":"C5"}]}],"awaiting":[]},"target":{"programmeId":"ui-law"}},
+    "expected": {"outcome":"DOES_NOT_FIT","includeCodes":["OLEVEL_CREDITS_SHORT","OLEVEL_NOT_COUNTED"]}
+  },
+  {
+    "id":"ui-law-five-credits-and-marketing",
+    "why": "Five counted credits still fit when a Marketing credit is listed too",
+    "profile": {"utme":{"combination":["literature-in-english","government","crs"],"status":"written","score":255},"olevel":{"sittings":[{"exam":"WAEC","grades":[{"subject":"english","grade":"B3"},{"subject":"literature-in-english","grade":"B2"},{"subject":"government","grade":"C4"},{"subject":"crs","grade":"B3"},{"subject":"mathematics","grade":"D7"},{"subject":"economics","grade":"C5"},{"subject":"marketing","grade":"C5"}]}],"awaiting":[]},"target":{"programmeId":"ui-law"}},
+    "expected": {"outcome":"FITS","includeCodes":["OLEVEL_OK"],"excludeCodes":["OLEVEL_NOT_COUNTED"]}
   }
 ]

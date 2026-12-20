@@ -67,8 +67,20 @@ function satisfyGroups(groups: { pick: number; eligible: string[] }[], used = ne
   return choose(0, []);
 }
 
-function olevelGaps(best: Map<string, number>, ol: Olevel) {
-  const credits = [...best.values()].filter((i) => i <= CREDIT).length;
+/** Does a credit in this subject count toward the course's credits? */
+type Counts = (subject: string) => boolean;
+const countsAll: Counts = () => true;
+
+/** An institution's list of subjects that count, plus any subject the course's own requirement names. */
+export function creditCounter(ol: Olevel, institution: InstitutionFile): Counts {
+  const listed = institution.creditSubjects && new Set(institution.creditSubjects.subjects);
+  if (!listed) return countsAll;
+  const named = new Set([...ol.required.map((r) => r.subject), ...ol.oneOf.flatMap((g) => g.from)]);
+  return (subject) => listed.has(subject) || named.has(subject);
+}
+
+function olevelGaps(best: Map<string, number>, ol: Olevel, counts: Counts = countsAll) {
+  const credits = [...best].filter(([subject, i]) => i <= CREDIT && counts(subject)).length;
   const missing: { subject: string; need: number }[] = [];
   const low: { subject: string; have: number; need: number }[] = [];
   for (const { subject, minGrade } of ol.required) {
@@ -87,11 +99,11 @@ function olevelGaps(best: Map<string, number>, ol: Olevel) {
 
 const subsets = <T,>(xs: T[]): T[][] => xs.reduce<T[][]>((acc, x) => [...acc, ...acc.map((s) => [...s, x])], [[]]).filter((s) => s.length);
 
-function meets(sittings: Sitting[], ol: Olevel): boolean {
+function meets(sittings: Sitting[], ol: Olevel, counts: Counts): boolean {
   return ol.sittingOptions.some((opt) =>
     subsets(sittings).some((sub) => {
       if (sub.length > opt.maxSittings) return false;
-      const g = olevelGaps(bestGrades(sub), ol);
+      const g = olevelGaps(bestGrades(sub), ol, counts);
       return g.credits >= opt.minCredits && !g.missing.length && !g.low.length && g.groupsMet;
     }),
   );
@@ -103,12 +115,27 @@ function olevelNeeds(ol: Olevel): string {
   return `${options.join(" or ")}${including}`;
 }
 
-function checkOlevel(profile: Profile, req: Requirement): Reason[] {
+function checkOlevel(profile: Profile, req: Requirement, institution: InstitutionFile): Reason[] {
   const ol = req.olevel;
   const reason = (status: Reason["status"], code: string, text: string, source = ol.source): Reason => ({ area: "olevel", status, code, text, source });
   const sittingRule = ol.sittingSource ?? ol.source;
+  const counts = creditCounter(ol, institution);
   const actual = profile.olevel.sittings;
-  if (actual.length && meets(actual, ol)) return [reason("pass", "OLEVEL_OK", `Your O'level results meet this course's minimum: ${olevelNeeds(ol)}.`)];
+  if (actual.length && meets(actual, ol, counts)) return [reason("pass", "OLEVEL_OK", `Your O'level results meet this course's minimum: ${olevelNeeds(ol)}.`)];
+
+  // Credits left out of the count above, said once so the credit total below adds up for the candidate.
+  const notCounted = [...bestGrades(actual)].filter(([subject, i]) => i <= CREDIT && !counts(subject)).map(([subject]) => subject);
+  const notCountedNote: Reason[] =
+    notCounted.length && institution.creditSubjects
+      ? [
+          reason(
+            "info",
+            "OLEVEL_NOT_COUNTED",
+            `${institution.shortName} doesn't count ${listNames(notCounted)} toward these credits: ${notCounted.length === 1 ? "it isn't" : "they aren't"} on its list of matriculating subjects.`,
+            institution.creditSubjects.source,
+          ),
+        ]
+      : [];
 
   // Awaited results are judged at their best possible grade. They may finish an existing sitting
   // (results held back) or arrive as a new one (a resit), so either reading can make it a risk rather than a fail.
@@ -116,11 +143,14 @@ function checkOlevel(profile: Profile, req: Requirement): Reason[] {
   const pending: Sitting = { exam: "WAEC", grades: awaiting.map((subject) => ({ subject, grade: "A1" })) };
   const all: Sitting[] = awaiting.length ? [...actual, pending] : actual;
   const completed = actual.map((_, i) => actual.map((s, j) => (j === i ? { ...s, grades: [...s.grades, ...pending.grades] } : s)));
-  if (awaiting.length && [all, ...completed].some((sittings) => meets(sittings, ol)))
-    return [reason("risk", "OLEVEL_AWAITING", `Your ${listNames(awaiting)} ${awaiting.length === 1 ? "result is" : "results are"} pending. This course needs ${olevelNeeds(ol)}.`)];
+  if (awaiting.length && [all, ...completed].some((sittings) => meets(sittings, ol, counts)))
+    return [
+      reason("risk", "OLEVEL_AWAITING", `Your ${listNames(awaiting)} ${awaiting.length === 1 ? "result is" : "results are"} pending. This course needs ${olevelNeeds(ol)}.`),
+      ...notCountedNote,
+    ];
 
   // Diagnose on the most generous view: every sitting combined, awaited results at their best.
-  const gaps = olevelGaps(bestGrades(all), ol);
+  const gaps = olevelGaps(bestGrades(all), ol, counts);
   const reasons = [
     ...gaps.missing.map((m) => reason("fail", "OLEVEL_REQUIRED_MISSING", `${subjectName(m.subject)} is missing from your O'level results; this course needs at least ${GRADES[m.need]}.`)),
     ...gaps.low.map((l) => reason("fail", "OLEVEL_GRADE_LOW", `You need at least ${GRADES[l.need]} in ${subjectName(l.subject)}; your best grade is ${GRADES[l.have]}.`)),
@@ -137,7 +167,7 @@ function checkOlevel(profile: Profile, req: Requirement): Reason[] {
       reasons.push(reason("fail", "OLEVEL_SITTINGS", `This course needs its credits from ${maxSittings === 1 ? "one sitting" : `at most ${maxSittings} sittings`}; yours are spread across ${all.length}.`, sittingRule));
     else reasons.push(reason("fail", "OLEVEL_CREDITS_SHORT", `You have ${plural(gaps.credits, "credit")}; this course needs ${olevelNeeds(ol)}.`, sittingRule));
   }
-  return reasons;
+  return [...reasons, ...notCountedNote];
 }
 
 function latestNational(national: National[], cycle: number): National | undefined {
@@ -225,7 +255,7 @@ const SUBJECT_RULES = new Set(["UTME_REQUIRED_MISSING", "UTME_ONEOF_UNMET", "OLE
 const verified = (s: Source) => s.kind === "official" && s.secondCheck?.agrees === true;
 
 function requirementReasons(profile: Profile, req: Requirement, institution: InstitutionFile): Reason[] {
-  let reasons = [...checkUtme(profile, req), ...checkOlevel(profile, req)];
+  let reasons = [...checkUtme(profile, req), ...checkOlevel(profile, req, institution)];
 
   // A published special consideration may cover a failed subject rule, so it is a risk to check, not a fail.
   if (req.considerations.length && reasons.some((r) => r.status === "fail" && SUBJECT_RULES.has(r.code))) {

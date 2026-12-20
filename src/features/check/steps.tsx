@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import type { Dataset } from "@/engine";
+import { creditCounter, type Dataset } from "@/engine";
 import { REGISTRATION_CLOSES, splitTemplate } from "@/features/result/copy";
 import { VerdictGlyph } from "@/features/result/verdict-glyph";
 import { formatTemplate, type Dictionary } from "@/i18n";
@@ -224,7 +224,8 @@ const CREDIT_LAST = GRADES.indexOf("C6");
 export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
   const { t } = useApp();
   const copy = t.check.olevel;
-  const req = draft.programmeId ? findProgramme(data, draft.programmeId)?.programme.requirement : undefined;
+  const found = draft.programmeId ? findProgramme(data, draft.programmeId) : undefined;
+  const req = found?.programme.requirement;
   const needed = new Map(req?.olevel.required.map((r) => [r.subject, r.minGrade]) ?? []);
   const update = (i: number, grades: Draft["sittings"][number]["grades"], exam = draft.sittings[i].exam) =>
     setDraft({ ...draft, sittings: draft.sittings.map((s, j) => (j === i ? { exam, grades } : s)) });
@@ -233,7 +234,10 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
   for (const s of draft.sittings)
     for (const [subject, g] of Object.entries(s.grades))
       if (g && g !== "awaiting") best.set(subject, Math.min(best.get(subject) ?? 99, GRADES.indexOf(g)));
-  const credits = [...best.values()].filter((i) => i <= CREDIT_LAST).length;
+  // The same count the engine makes: a credit the school doesn't count is left out, and named below.
+  const counts = req && found ? creditCounter(req.olevel, found.institution) : () => true;
+  const credits = [...best].filter(([subject, i]) => i <= CREDIT_LAST && counts(subject)).length;
+  const notCounted = [...best].filter(([subject, i]) => i <= CREDIT_LAST && !counts(subject)).map(([subject]) => subjectName(subject));
   const need = req && Math.min(...req.olevel.sittingOptions.map((o) => o.minCredits));
   // Each language puts the count where its sentence needs it; {need} is filled first, wherever it sits.
   const [creditsBefore, creditsAfter] = splitTemplate(
@@ -249,6 +253,9 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
           {creditsBefore}
           <span className="font-mono font-semibold text-foreground">{credits}</span>
           {creditsAfter}
+          {found && notCounted.length > 0 && (
+            <span className="block">{formatTemplate(copy.notCounted, { school: found.institution.shortName, subjects: notCounted.join(", ") })}</span>
+          )}
         </p>
       )}
       {draft.sittings.map((sitting, i) => {

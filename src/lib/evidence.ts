@@ -6,9 +6,9 @@ export const EVAL_EVIDENCE: {
   parse: { passed: number; total: number };
   reportUrl: string;
 } = {
-  asOf: "2026-12-19",
-  dataVersion: "1f9b8d08",
-  checks: { passed: 66, total: 66 },
+  asOf: "2026-12-20",
+  dataVersion: "983e67da",
+  checks: { passed: 69, total: 69 },
   parse: { passed: 55, total: 55 },
-  reportUrl: "https://github.com/lidxgoesgiri/seatdey/blob/main/evidence/eval-2026-12-19.md",
+  reportUrl: "https://github.com/lidxgoesgiri/seatdey/blob/main/evidence/eval-2026-12-20.md",
 };

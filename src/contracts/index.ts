@@ -89,6 +89,9 @@ export const InstitutionFileSchema = z.object({
   shortName: z.string().min(1),
   aliases: z.array(z.string()),
   ibassId: z.number().int().positive().optional(),
+  // The O'level subjects the institution counts toward its credits (a Senate list). Any other credit counts only for a
+  // course whose own requirement names that subject. Absent: every credit counts.
+  creditSubjects: z.object({ subjects: z.array(SubjectSchema).min(1), source: SourceSchema }).optional(),
   programmes: z.array(ProgrammeSchema).min(1),
 });
 export type InstitutionFile = z.infer<typeof InstitutionFileSchema>;

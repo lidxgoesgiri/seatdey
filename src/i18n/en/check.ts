@@ -127,6 +127,7 @@ export const check = {
   olevel: {
     credits: "{credits} of {need} credits needed",
     creditsOneSitting: "{credits} of {need} credits needed, all in one sitting",
+    notCounted: "{school} doesn’t count {subjects} toward these credits.",
     sitting: "Sitting {n}",
     first: "First sitting",
     second: "Second sitting",
