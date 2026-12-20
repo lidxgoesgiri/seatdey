@@ -12,7 +12,6 @@ export const landing: typeof enLanding = {
     title: { before: "Find the course where ", marked: "seat", after: " dey wait for you." },
     lead: "Check your UTME subjects, O'level grades and score against the requirements wey dem publish. E free, you no need to sign up.",
     cta: "Check my course",
-    replay: "Play intro again",
     coverage: "{courses} courses · {universities} universities · official sources wey we read {date}.",
     coverageUndated: "{courses} courses · {universities} universities · official sources.",
     seeSources: "See dem",

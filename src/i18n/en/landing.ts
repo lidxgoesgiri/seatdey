@@ -10,7 +10,6 @@ export const landing = {
     title: { before: "Find the course where a ", marked: "seat", after: " is waiting for you." },
     lead: "Check your UTME subjects, O'level grades and score against published requirements. Free, no sign-up.",
     cta: "Check my course",
-    replay: "Replay intro",
     coverage: "{courses} courses · {universities} universities · official sources read {date}.",
     coverageUndated: "{courses} courses · {universities} universities · official sources.",
     seeSources: "See them",

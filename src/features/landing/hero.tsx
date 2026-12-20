@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Info, RotateCcw, Scale, ShieldCheck } from "lucide-react";
+import { ArrowRight, Info, Scale, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { Outcome } from "@/contracts";
@@ -26,7 +26,7 @@ const WORD_STAGGER = 60;
 
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-/** The headline: its words rise in and type themselves in; Replay remounts it (a new key) to play both again. */
+/** The headline: its words rise in and type themselves in. */
 function HeroTitle({ entering }: { entering: boolean }) {
   const { title } = useApp().t.landing.hero;
   const ref = useRef<HTMLHeadingElement>(null);
@@ -50,14 +50,13 @@ function HeroTitle({ entering }: { entering: boolean }) {
   );
 }
 
-/** Chip, promise, CTA and the trust facts, with a one-time entrance (≤ 2 s) that the Replay button can run again. */
+/** Chip, promise, CTA and the trust facts, with a one-time entrance (≤ 2 s). */
 export function HeroIntro({ courses, universities, readOn }: { courses: number; universities: number; readOn?: string }) {
   const { t } = useApp();
   const h = t.landing.hero;
   const root = useRef<HTMLDivElement>(null);
   // True while the entrance classes are on; they come off when it ends, so a language switch never replays it.
   const [entering, setEntering] = useState(true);
-  const [replays, setReplays] = useState(0);
 
   useEffect(() => {
     const node = root.current;
@@ -83,7 +82,7 @@ export function HeroIntro({ courses, universities, readOn }: { courses: number; 
         <div className={cn(entering && RISE)}>
           <CountdownChip />
         </div>
-        <HeroTitle key={replays} entering={entering} />
+        <HeroTitle entering={entering} />
       </div>
 
       <div className="mt-5 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:gap-x-10">
@@ -98,22 +97,6 @@ export function HeroIntro({ courses, universities, readOn }: { courses: number; 
                   {h.cta}
                   <ArrowRight aria-hidden className="size-4 transition-transform duration-(--dur-fast) ease-move group-hover/cta:translate-x-0.5" />
                 </Link>
-              </Button>
-            </div>
-            {/* Plays the entrance again (WCAG 2.2.2). Not part of a replay's fade, so it keeps its focus ring in view. */}
-            <div className={cn("motion-reduce:hidden noscript:hidden", entering && replays === 0 && RISE)} style={entering && replays === 0 ? delay(wordsStarted) : undefined}>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setReplays((n) => n + 1);
-                  setEntering(true);
-                }}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <RotateCcw aria-hidden />
-                {h.replay}
               </Button>
             </div>
           </div>
