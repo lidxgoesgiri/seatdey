@@ -16,6 +16,9 @@ export const wordDelay = (index: number, count: number) => (count > 1 ? index * 
 /** How long a heading of `count` words takes until its last word is real. */
 export const scrambleMs = (count: number) => (count > 0 ? wordDelay(count - 1, count) + WORD_MS : 0);
 
+/** The form and a result are read to act on, so their headings (and the footer under them) show their words at once. */
+export const plainHeadings = (pathname: string | null) => /^\/(check|r)(\/|$)/.test(pathname ?? "");
+
 const isLetter = (ch: string) => (ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z");
 export const hasLetter = (word: string) => [...word].some(isLetter);
 

@@ -2,11 +2,13 @@
 
 // Heading words that type themselves in: random letters lock into the real word, left to right, the first time the
 // heading is on screen. The real word keeps its place (opacity 0) under an aria-hidden overlay, so nothing moves and the
-// heading's name is always the real text. The server render, no JavaScript and reduced motion get the plain words.
+// heading's name is always the real text. The server render, no JavaScript, reduced motion, the form (/check) and a
+// result (/r) get the plain words.
+import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import { RoughMark } from "@/components/site/rough-mark";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { hasLetter, lastWord, scrambleMs, scrambleWord, textSeed, TICK_MS, tokenize, wordDelay, WORD_MS } from "@/lib/scramble";
+import { hasLetter, lastWord, plainHeadings, scrambleMs, scrambleWord, textSeed, TICK_MS, tokenize, wordDelay, WORD_MS } from "@/lib/scramble";
 
 const waiting = new Map<Element, () => void>();
 let observer: IntersectionObserver | undefined;
@@ -61,8 +63,9 @@ type Run = { text: string; count: number; start: number };
  * Remount (a new `key`) to play it again. A language switch shows the new words as they are.
  */
 export function useScramble(ref: RefObject<Element | null>, words: readonly string[]) {
-  // False on the server and while hydrating, so the first render is the plain heading.
-  const motion = useMediaQuery("(prefers-reduced-motion: no-preference)");
+  // False on the server and while hydrating, so the first render is the plain heading. Off on the form and a result.
+  const plain = plainHeadings(usePathname());
+  const motion = useMediaQuery("(prefers-reduced-motion: no-preference)") && !plain;
   const text = words.join(" ");
   const count = words.length;
   const [run, setRun] = useState<Run | null>(null);

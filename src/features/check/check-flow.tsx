@@ -223,7 +223,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
       <Progress value={(step / STEPS) * 100} aria-hidden className="mt-2" />
 
       <h1 ref={headingRef} tabIndex={-1} className="mt-6 text-title outline-none sm:text-[1.75rem]">
-        {/* Keyed by step, so each new question types itself in. */}
+        {/* Keyed by step: each question is a new heading. */}
         <ScrambleText
           key={step}
           parts={

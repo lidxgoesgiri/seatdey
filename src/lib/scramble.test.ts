@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { DICTIONARIES } from "@/i18n";
-import { hasLetter, lastWord, scrambleMs, scrambleWord, textSeed, TICK_MS, tokenize, wordDelay, WORD_MS } from "./scramble";
+import { hasLetter, lastWord, plainHeadings, scrambleMs, scrambleWord, textSeed, TICK_MS, tokenize, wordDelay, WORD_MS } from "./scramble";
 
 const SEED = textSeed("Check what we understood");
+
+describe("plainHeadings", () => {
+  it("keeps headings plain on the form and on a result, and nowhere else", () => {
+    for (const path of ["/check", "/check/", "/r", "/r/"]) expect(plainHeadings(path)).toBe(true);
+    for (const path of ["/", "/sources", "/rules", "/checks", null]) expect(plainHeadings(path)).toBe(false);
+  });
+});
 
 describe("scrambleWord", () => {
   it("changes only letters, into letters of the same case, and keeps the length", () => {
