@@ -339,6 +339,10 @@ function Result({
                                   <span className="block font-medium">{alt?.programme.name ?? a.programmeId}</span>
                                   <span className="block text-sm text-muted-foreground">{alt?.institution.name}</span>
                                   <span className="mt-1 block text-sm">{engineText(a.why, t)}</span>
+                                  {/* The engine says this on the course's own result; on a card it would otherwise go unsaid. */}
+                                  {alt?.programme.requirement?.postUtme?.firstChoiceOnly && (
+                                    <span className="mt-1 block text-sm text-muted-foreground">{formatTemplate(t.result.alts.firstChoice, { school: alt.institution.shortName })}</span>
+                                  )}
                                   <Badge variant="muted" className="mt-2 whitespace-normal rounded-inset text-left">
                                     {demand
                                       ? formatTemplate(t.result.alts.demand, { ratio: demand.ratio.toFixed(1), where, cycle: demand.cycle })

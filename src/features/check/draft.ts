@@ -1,5 +1,5 @@
 // In-progress answers for /check. Kept in memory only; it becomes a Profile when the candidate presses "Check my course".
-import type { Grade, Profile } from "@/contracts";
+import { GRADES, type Grade, type Profile, type Requirement } from "@/contracts";
 import { formatTemplate } from "@/i18n";
 import { check as en } from "@/i18n/en/check";
 import { subjectName } from "@/lib/catalog";
@@ -97,6 +97,23 @@ export function withDefaultRows(d: Draft, requiredSubjects: string[]): Draft {
   if (d.sittings.some((s) => Object.keys(s.grades).length)) return d;
   const rows = [...new Set(["english", "mathematics", ...requiredSubjects])];
   return { ...d, sittings: [{ ...d.sittings[0], grades: Object.fromEntries(rows.map((s) => [s, undefined])) }, ...d.sittings.slice(1)] };
+}
+
+/**
+ * The step 3 credit count, as the engine reads it: sittings add up only where the course takes that many, so a
+ * one-sitting course counts its best single sitting, and two sittings are held to the two-sitting minimum (often 6).
+ * `counts` leaves out a credit the school doesn't accept.
+ */
+export function creditProgress(d: Draft, ol: Requirement["olevel"], counts: (subject: string) => boolean = () => true) {
+  const credit = (subject: string, g: GradeOrAwaiting | undefined) => !!g && g !== "awaiting" && GRADES.indexOf(g) <= GRADES.indexOf("C6") && counts(subject);
+  const filled = d.sittings.filter((s) => Object.values(s.grades).some((g) => g && g !== "awaiting"));
+  const allowed = ol.sittingOptions.filter((o) => o.maxSittings >= Math.max(filled.length, 1));
+  const across = new Set(filled.flatMap((s) => Object.entries(s.grades).filter(([subject, g]) => credit(subject, g)).map(([subject]) => subject))).size;
+  const bestOne = Math.max(0, ...filled.map((s) => Object.entries(s.grades).filter(([subject, g]) => credit(subject, g)).length));
+  return {
+    credits: allowed.length ? across : bestOne,
+    need: Math.min(...(allowed.length ? allowed : ol.sittingOptions).map((o) => o.minCredits)),
+  };
 }
 
 /** The first step that still has problems, or STEPS (review) when everything is answered. */

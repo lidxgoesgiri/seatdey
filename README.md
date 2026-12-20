@@ -68,7 +68,7 @@ flowchart LR
 
 ## Coverage
 
-77 courses at seven universities: LASU, OAU, UI, UNIBEN, UNILAG, UNIPORT and UNN.
+77 courses at seven universities: LASU, OAU, UI, UNIBEN, UNILAG, UNIPORT and UNN. Rules are held for 71 of them, the number the home page shows; the other 6 answer **Can't tell**.
 
 - **43 Verified**: two official sources say the same thing. These can give **Fits**.
 - **27 One source**: the live 2027 IBASS brochure differs from the January 2025 IBASS PDF, so only one source confirms the rule. The best answer is **At risk**, with a prompt to check IBASS.

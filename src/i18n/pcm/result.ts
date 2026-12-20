@@ -92,6 +92,7 @@ export const result: typeof enResult = {
     nationwide: "for the whole country",
     fieldNationwide: "{field}, for the whole country",
     demandUnknown: "We no know the demand",
+    firstChoice: "{school} dey screen only people wey choose am as their first choice.",
     showAll: "See all {n}",
     showFewer: "See less",
     none: "No other course wey we cover fit this profile yet.",

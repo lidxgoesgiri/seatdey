@@ -100,6 +100,7 @@ export const result = {
     nationwide: "nationwide",
     fieldNationwide: "{field}, nationwide",
     demandUnknown: "Demand unknown",
+    firstChoice: "{school} only screens candidates who chose it as their first choice.",
     showAll: "Show all {n}",
     showFewer: "Show fewer",
     none: "No other course we cover fits this profile yet.",

@@ -17,7 +17,7 @@ import { formatTemplate, type Dictionary } from "@/i18n";
 import { findProgramme, freeChoices, olevelText, subjectName, utmeParts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { courseKeywords, matchesCourse } from "./course-search";
-import { errorText, type Draft, type Exam, type StepError } from "./draft";
+import { creditProgress, errorText, type Draft, type Exam, type StepError } from "./draft";
 import { GradePicker } from "./grade-picker";
 
 type StepProps = { data: Dataset; draft: Draft; setDraft: (d: Draft) => void; errors: StepError[] };
@@ -236,9 +236,12 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
       if (g && g !== "awaiting") best.set(subject, Math.min(best.get(subject) ?? 99, GRADES.indexOf(g)));
   // The same count the engine makes: a credit the school doesn't count is left out, and named below.
   const counts = req && found ? creditCounter(req.olevel, found.institution) : () => true;
-  const credits = [...best].filter(([subject, i]) => i <= CREDIT_LAST && counts(subject)).length;
   const notCounted = [...best].filter(([subject, i]) => i <= CREDIT_LAST && !counts(subject)).map(([subject]) => subjectName(subject));
-  const need = req && Math.min(...req.olevel.sittingOptions.map((o) => o.minCredits));
+  const progress = req && creditProgress(draft, req.olevel, counts);
+  const credits = progress?.credits ?? 0;
+  const need = progress?.need;
+  // A required subject with no row in any sitting: the count alone would hide it until the result.
+  const stillNeeded = (req?.olevel.required ?? []).filter((r) => !draft.sittings.some((s) => Object.hasOwn(s.grades, r.subject))).map((r) => subjectName(r.subject));
   // Each language puts the count where its sentence needs it; {need} is filled first, wherever it sits.
   const [creditsBefore, creditsAfter] = splitTemplate(
     req?.olevel.sittingOptions.every((o) => o.maxSittings === 1) ? copy.creditsOneSitting : copy.credits,
@@ -253,6 +256,7 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
           {creditsBefore}
           <span className="font-mono font-semibold text-foreground">{credits}</span>
           {creditsAfter}
+          {stillNeeded.length > 0 && <span className="block font-medium text-foreground">{formatTemplate(copy.stillNeeded, { subjects: stillNeeded.join(", ") })}</span>}
           {found && notCounted.length > 0 && (
             <span className="block">{formatTemplate(copy.notCounted, { school: found.institution.shortName, subjects: notCounted.join(", ") })}</span>
           )}

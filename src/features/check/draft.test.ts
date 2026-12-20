@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ProfileSchema } from "@/contracts";
+import { ProfileSchema, type Requirement } from "@/contracts";
 import { loadDataset } from "@/data/load";
 import { profile } from "@/engine/fixtures";
 import { check as pcm } from "@/i18n/pcm/check";
 import { parseProfile } from "@/server/parse";
 import {
+  creditProgress,
   draftFromParse,
   emptyDraft,
   entryStepAfterParse,
@@ -184,5 +185,32 @@ describe("check draft", () => {
     expect(tags(split)).toEqual({ course: "changed", subjects: "read", olevel: "changed", score: "added" });
     expect(provenance(reviewValues(split).score, reviewValues(read).score)).toBe("changed");
     expect(provenance(reviewValues(emptyDraft()).course, "testu-nursing")).toBe("added");
+  });
+});
+
+describe("step 3 credit count", () => {
+  const olevel = (sittingOptions: Requirement["olevel"]["sittingOptions"]) => ({ sittingOptions, required: [], oneOf: [] }) as unknown as Requirement["olevel"];
+  const oneSitting = olevel([{ maxSittings: 1, minCredits: 5 }]);
+  const twoAllowed = olevel([{ maxSittings: 1, minCredits: 5 }, { maxSittings: 2, minCredits: 6 }]);
+  const draft = (...sittings: Record<string, string>[]): Draft => ({
+    ...emptyDraft(),
+    sittings: sittings.map((grades) => ({ exam: "WAEC", grades: grades as Draft["sittings"][number]["grades"] })),
+  });
+  const one = draft({ english: "B3", mathematics: "C4", physics: "C5", chemistry: "C6", biology: "D7", economics: "awaiting" });
+  const two = draft({ english: "B3", mathematics: "C4", physics: "C5" }, { chemistry: "B2", biology: "C6" });
+
+  it("counts one sitting's credits against the fewest the course takes", () => {
+    expect(creditProgress(one, oneSitting)).toEqual({ credits: 4, need: 5 });
+    expect(creditProgress(one, twoAllowed)).toEqual({ credits: 4, need: 5 });
+  });
+
+  it("adds two sittings only where the course takes two, against its two-sitting minimum", () => {
+    expect(creditProgress(two, twoAllowed)).toEqual({ credits: 5, need: 6 });
+    // A one-sitting course: the best single sitting is what counts.
+    expect(creditProgress(two, oneSitting)).toEqual({ credits: 3, need: 5 });
+  });
+
+  it("leaves out a credit the school doesn't count", () => {
+    expect(creditProgress(draft({ english: "B3", marketing: "C5" }), oneSitting, (s) => s !== "marketing")).toEqual({ credits: 1, need: 5 });
   });
 });

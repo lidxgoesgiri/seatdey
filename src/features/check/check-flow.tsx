@@ -656,6 +656,11 @@ function ReadNotice({ warnings, unresolved, noCourse }: { warnings: string[]; un
             <li>
               {copy.noCourse.before}
               <Link href="/sources">{copy.noCourse.link}</Link>
+              {copy.noCourse.orIbass}
+              <a href="https://ibass.jamb.gov.ng" target="_blank" rel="noreferrer">
+                {copy.noCourse.ibass}
+                <span className="sr-only"> {t.common.opensInNewTab}</span>
+              </a>
               {copy.noCourse.after}
             </li>
           )}
