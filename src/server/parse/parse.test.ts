@@ -65,6 +65,11 @@ describe("parseWithRules", () => {
     expect(r.draft.target).toEqual({ institutionId: "unilag", programmeId: "unilag-nursing-science" });
   });
 
+  it("reads the short Pidgin \"never out\" as an awaited result, as the grade picker words it", () => {
+    const r = parseWithRules("A1 in maths and B2 in english. My physics never out.", catalog);
+    expect(r.draft.olevel.awaiting).toEqual(["physics"]);
+  });
+
   it("pairs two grades in one segment in order, and marks awaiting results", () => {
     const r = parseWithRules("A1 in maths and B2 in english. My physics result never come out.", catalog);
     expect(r.draft.olevel.grades).toEqual([
