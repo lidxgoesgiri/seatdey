@@ -98,7 +98,7 @@ export function parseWithRules(text: string, institutions: InstitutionFile[]): R
     const carriesOver = afterUtme && /subject/.test(lower) && !/\b(waec|wassce|gce|neco|nabteb|o'? ?level)\b/.test(lower);
     afterUtme = mentionsUtme;
     const isUtme = (mentionsUtme || carriesOver) && (subjectHits(lower).length >= 2 || /subject/.test(lower));
-    const isAwaiting = /(awaiting|pending|never (come )?out|not out yet|yet to (get|collect|come))/.test(lower);
+    const isAwaiting = /(a?waiting|pending|never (come )?out|not (yet )?out|yet to (get|collect|come|be released))/.test(lower);
 
     const score = scoreIn(lower);
     if (score !== undefined && draft.utme.score === undefined && gradeHits(lower).length === 0) draft.utme.score = score;

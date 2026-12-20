@@ -70,6 +70,12 @@ describe("parseWithRules", () => {
     expect(r.draft.olevel.awaiting).toEqual(["physics"]);
   });
 
+  it("reads \"still waiting for\" and \"not yet out\" as awaited results, not as missing subjects", () => {
+    const waiting = parseWithRules("B3 maths, C4 english, C5 physics for WAEC. I am still waiting for my WAEC result in biology and chemistry.", catalog);
+    expect(waiting.draft.olevel.awaiting).toEqual(["biology", "chemistry"]);
+    expect(parseWithRules("B3 maths, C4 english. My chemistry result is not yet out.", catalog).draft.olevel.awaiting).toEqual(["chemistry"]);
+  });
+
   it("pairs two grades in one segment in order, and marks awaiting results", () => {
     const r = parseWithRules("A1 in maths and B2 in english. My physics result never come out.", catalog);
     expect(r.draft.olevel.grades).toEqual([
