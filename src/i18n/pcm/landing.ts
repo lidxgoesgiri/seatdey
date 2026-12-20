@@ -95,7 +95,7 @@ export const landing: typeof enLanding = {
     tests: {
       before: "We test SeatDey with {checks} admission cases wey we ",
       marked: "know the answer",
-      after: " already, and {parse} checks of how e dey read message. Last run, {date}: {passing}.",
+      after: " already, and {parse} checks of how SeatDey own reader dey read message, the one wey dey work when Gemini no answer. Last run, {date}: {passing}.",
     },
     allPassing: "all of dem pass",
     somePassing: "{passed} out of {total} pass",

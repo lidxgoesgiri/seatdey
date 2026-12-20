@@ -81,7 +81,7 @@ Live counts: [/sources](https://seatdey.vercel.app/sources) and [/api/health](ht
 
 ## Evidence
 
-- **Golden cases**: 69 of 69 admission cases pass, and the message reader gets 55 of 55 fields right, on data version `983e67da` ([evidence/eval-2026-12-20.md](evidence/eval-2026-12-20.md), `npm run eval`). The cases cover every result, each published score minimum at and one point under it, sittings, awaited results, single-source and conflicting rules, uncovered courses, Pidgin and shorthand ([evals/](evals)).
+- **Golden cases**: 69 of 69 admission cases pass, and SeatDey's own message reader (the backup when Gemini can't answer) gets 55 of 55 fields right, on data version `983e67da`. Gemini's reading accuracy is not measured yet ([evidence/eval-2026-12-20.md](evidence/eval-2026-12-20.md), `npm run eval`). The cases cover every result, each published score minimum at and one point under it, sittings, awaited results, single-source and conflicting rules, uncovered courses, Pidgin and shorthand ([evals/](evals)).
 - **Unit tests** (`npm test`, Vitest): the engine's rules; checks over every course in the dataset (a Fits never rests on a single source, and every alternative is the engine's own answer for that course); the message reader; API limits; the four typed examples.
 - **End-to-end** (`npm run test:e2e`, Playwright on a Pixel 7 screen): four flows, from a Pidgin message typed on the home page to its result, the step-by-step form with a later change, the alternatives list, and the health endpoint ([e2e/flows.e2e.ts](e2e/flows.e2e.ts)).
 - **Reliability matrix**: [evidence/reliability-2026-12-19.md](evidence/reliability-2026-12-19.md). **Security check** of the live site: [evidence/security-2026-12-19.md](evidence/security-2026-12-19.md).

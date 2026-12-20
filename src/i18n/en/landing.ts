@@ -87,7 +87,7 @@ export const landing = {
     tests: {
       before: "SeatDey is tested against {checks} admission cases with ",
       marked: "known answers",
-      after: " and {parse} message-reading checks. Latest run, {date}: {passing}.",
+      after: " and {parse} checks of SeatDey’s own message reader, the backup when Gemini can’t answer. Latest run, {date}: {passing}.",
     },
     allPassing: "all passing",
     somePassing: "{passed} of {total} passing",

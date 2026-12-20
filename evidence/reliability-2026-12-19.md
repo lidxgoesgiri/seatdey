@@ -1,5 +1,7 @@
 # SeatDey reliability matrix, 19 December 2026
 
+> **Update, 20 December 2026:** since the 20 December 02:50 WIB release the live site has a Gemini key set (`/api/health` reports `"gemini": "configured"`), so Gemini reads typed messages first and SeatDey's rules reader is the backup. Statements below that live has no AI key describe 19 December. The 55-field reading score measures the rules reader only; Gemini's reading accuracy is not measured.
+
 What this covers: the decision engine (does each rule give the right result?) and the message reader (does a typed message become the right answers?). Every row points to the test or golden case that proves it.
 
 - Code: branch `feat/final-polish`, based on `5109dfd`. Data version `1f9b8d08` (the same as live `/api/health`).
