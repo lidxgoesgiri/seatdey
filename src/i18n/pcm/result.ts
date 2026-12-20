@@ -34,6 +34,8 @@ export const result: typeof enResult = {
     postUtme: "Try get {min} or more for UTME 2027",
     grade: "Get at least {grade} for {subject} when you resit (WAEC, NECO or GCE)",
     missing: "Add {subject} when you resit (WAEC, NECO or GCE)",
+    gradeOneSitting: "Get all the credits wey this course need for one new sitting (WAEC, NECO or GCE), with at least {grade} for {subject}",
+    missingOneSitting: "Get all the credits wey this course need for one new sitting (WAEC, NECO or GCE), plus {subject}",
     alone: "{step}.",
     orBelow: "{step}, or pick one of the courses for down wey {below}.",
     belowScore: "dey screen people with your score",

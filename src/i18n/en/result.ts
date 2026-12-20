@@ -35,6 +35,9 @@ export const result = {
     postUtme: "Aim for {min} or more in UTME 2027",
     grade: "Get at least {grade} in {subject} at a resit (WAEC, NECO or GCE)",
     missing: "Add {subject} at a resit (WAEC, NECO or GCE)",
+    // A course that takes every credit from one sitting can't add a resit to the old results.
+    gradeOneSitting: "Get every credit this course needs in one new sitting (WAEC, NECO or GCE), with at least {grade} in {subject}",
+    missingOneSitting: "Get every credit this course needs in one new sitting (WAEC, NECO or GCE), including {subject}",
     // {step} is one of the four lines above; {below} says which of the courses listed below to pick.
     alone: "{step}.",
     orBelow: "{step}, or pick one of the courses below that {below}.",

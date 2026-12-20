@@ -112,6 +112,7 @@ function Result({
   const courseName = found ? `${found.programme.name}, ${found.institution.shortName}` : verdict.programmeId;
   const actions = verdict.reasons.filter((r) => r.status === "fail" || r.status === "risk" || r.status === "unknown");
   const othersFit = alternatives.some((a) => a.outcome === "FITS" || a.outcome === "AT_RISK");
+  const oneSitting = !!found?.programme.requirement?.olevel.sittingOptions.every((o) => o.maxSittings === 1);
   const read = found?.programme.requirement?.utme.source.accessed;
   const ruleStatus = requirementStatus(found?.programme.requirement ?? null);
   // The banner speaks for the whole check: Verified subject rules beside a one-source Post-UTME minimum still rest on one source.
@@ -218,7 +219,7 @@ function Result({
             </h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-muted-foreground">
               {actions.map((r, i) => {
-                const [before, value, after] = nextStepParts(r, fragment.profile.utme.combination, found?.programme.requirement?.utme, othersFit, t);
+                const [before, value, after] = nextStepParts(r, fragment.profile.utme.combination, found?.programme.requirement?.utme, othersFit, t, oneSitting);
                 return (
                   <li key={r.code + r.text}>
                     {before}

@@ -46,24 +46,30 @@ type Steps = Dictionary["result"]["next"];
 
 // Each pattern reads the engine's own wording (src/engine/index.ts); a reworded reason falls back to its text. `below` points at the alternatives, only when one fits.
 // `slot` names the value the result page circles: the score, grade or subject to aim for.
+// `oneSitting` replaces the step when the course takes every credit from one sitting, where a lone resit doesn't count.
 const ACTIONS: Partial<
-  Record<string, { read: RegExp; step: keyof Steps; slot: string; vars: (m: RegExpMatchArray) => Record<string, string>; below?: keyof Steps }>
+  Record<
+    string,
+    { read: RegExp; step: keyof Steps; oneSitting?: keyof Steps; slot: string; vars: (m: RegExpMatchArray) => Record<string, string>; below?: keyof Steps }
+  >
 > = {
   SCORE_BELOW_NATIONAL: { read: /national minimum of (\d+)/, step: "national", slot: "min", vars: ([, min]) => ({ min }) },
   SCORE_BELOW_POSTUTME: { read: /scored (\d+) or more/, step: "postUtme", slot: "min", vars: ([, min]) => ({ min }), below: "belowScore" },
   OLEVEL_GRADE_LOW: {
     read: /^You need at least (\S+) in (.+); your best grade is/,
     step: "grade",
+    oneSitting: "gradeOneSitting",
     slot: "grade",
     vars: ([, grade, subject]) => ({ grade, subject }),
     below: "belowGrades",
   },
-  OLEVEL_REQUIRED_MISSING: { read: /^(.+) is missing from your O'level results/, step: "missing", slot: "subject", vars: ([, subject]) => ({ subject }), below: "belowGrades" },
+  OLEVEL_REQUIRED_MISSING: { read: /^(.+) is missing from your O'level results/, step: "missing", oneSitting: "missingOneSitting", slot: "subject", vars: ([, subject]) => ({ subject }), below: "belowGrades" },
 };
 
 /**
  * "What you can do now" phrasing per Reason, PRD §5.7: UTME problems can still be fixed before registration closes.
  * `othersFit`: a course listed below fits or might fit, so a step may send the candidate there.
+ * `oneSitting`: the course takes every credit from one sitting, so an O'level step asks for a whole new sitting.
  * Returns `[before, value, after]` around the value worth circling, or `[text]` when there is none.
  */
 export function nextStepParts(
@@ -72,6 +78,7 @@ export function nextStepParts(
   rule?: UtmeRule,
   othersFit = false,
   t: Dictionary = DICTIONARIES.en,
+  oneSitting = false,
 ): [before: string, value?: string, after?: string] {
   const steps = t.result.next;
   const date = REGISTRATION_CLOSES;
@@ -90,7 +97,7 @@ export function nextStepParts(
   if (!action || !read) return [engineText(r.text, t)];
   const { [action.slot]: value, ...vars } = action.vars(read);
   // The slot survives the first fill, so the step can sit inside the sentence before the split.
-  const step = formatTemplate(steps[action.step], vars);
+  const step = formatTemplate(steps[(oneSitting && action.oneSitting) || action.step], vars);
   const [before, after] = othersFit && action.below
     ? splitTemplate(steps.orBelow, { step, below: steps[action.below] }, action.slot)
     : splitTemplate(steps.alone, { step }, action.slot);

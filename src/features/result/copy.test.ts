@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Reason } from "@/contracts";
+import type { Profile, Reason } from "@/contracts";
+import { loadDataset } from "@/data/load";
 import { checkProfile } from "@/engine";
 import { dataset, profile } from "@/engine/fixtures";
 import { DICTIONARIES } from "@/i18n";
@@ -128,6 +129,47 @@ describe("next step for a score or O'level grade", () => {
     expect(inPidgin("SCORE_BELOW_POSTUTME", true)).toBe("Try get 200 or more for UTME 2027, or pick one of the courses for down wey dey screen people with your score.");
     expect(inPidgin("OLEVEL_GRADE_LOW", false)).toBe("Get at least C6 for Mathematics when you resit (WAEC, NECO or GCE).");
     expect(inPidgin("OLEVEL_REQUIRED_MISSING", true)).toBe("Add Physics when you resit (WAEC, NECO or GCE), or pick one of the courses for down wey your grades fit.");
+  });
+});
+
+describe("next step when a course takes every credit from one sitting", () => {
+  const data = loadDataset();
+  const asOf = "2026-12-20";
+  // The Law example: one WAEC sitting with Maths D7. UNILAG Law takes its five credits from one sitting.
+  const waec = { exam: "WAEC" as const, grades: [
+    { subject: "english", grade: "B3" as const },
+    { subject: "literature-in-english", grade: "B2" as const },
+    { subject: "government", grade: "C4" as const },
+    { subject: "crs", grade: "B3" as const },
+    { subject: "mathematics", grade: "D7" as const },
+  ] };
+  const law = (sittings: Profile["olevel"]["sittings"]): Profile => ({
+    utme: { combination: ["literature-in-english", "government", "crs"], status: "written", score: 255 },
+    olevel: { sittings, awaiting: [] },
+    target: { programmeId: "unilag-law" },
+  });
+  const low = checkProfile(law([waec]), data, { asOf }).verdict.reasons.find((r) => r.code === "OLEVEL_GRADE_LOW")!;
+
+  it("asks for a whole new sitting, not a lone resit", () => {
+    expect(nextStep(low, ["literature-in-english", "government", "crs"], undefined, true, DICTIONARIES.en, true)).toBe(
+      "Get every credit this course needs in one new sitting (WAEC, NECO or GCE), with at least C6 in Mathematics, or pick one of the courses below that your grades fit.",
+    );
+    expect(nextStepParts(low, [], undefined, false, pcm, true)).toEqual([
+      "Get all the credits wey this course need for one new sitting (WAEC, NECO or GCE), with at least ",
+      "C6",
+      " for Mathematics.",
+    ]);
+    const missing: Reason = { area: "olevel", status: "fail", code: "OLEVEL_REQUIRED_MISSING", text: "Further Mathematics is missing from your O'level results; this course needs at least C6." };
+    expect(nextStep(missing, [], undefined, false, DICTIONARIES.en, true)).toBe(
+      "Get every credit this course needs in one new sitting (WAEC, NECO or GCE), including Further Mathematics.",
+    );
+  });
+
+  it("matches the engine: a lone Maths resit still fails, a full new sitting fits", () => {
+    const resit = { exam: "NECO" as const, grades: [{ subject: "mathematics", grade: "C6" as const }] };
+    expect(checkProfile(law([waec, resit]), data, { asOf }).verdict.reasons.map((r) => r.code)).toContain("OLEVEL_SITTINGS");
+    const full = { exam: "NECO" as const, grades: waec.grades.map((g) => (g.subject === "mathematics" ? { ...g, grade: "C6" as const } : g)) };
+    expect(checkProfile(law([waec, full]), data, { asOf }).verdict.reasons.map((r) => r.code)).toContain("OLEVEL_OK");
   });
 });
 
