@@ -44,7 +44,7 @@ Response:
 ```
 
 - Phone numbers, emails, long ID numbers and introduced names are removed before any AI provider sees the text.
-- `provider` is `gemini` or `groq` (free tiers, used only when a key is configured) or `rules`, the built-in parser used when no AI answers within about 10 seconds. The live site has no key set, so it answers `rules`.
+- `provider` is `gemini` or `groq` (free tiers, used only when a key is configured) or `rules`, the built-in parser used when no AI answers within about 10 seconds. The live site has a Gemini key set, so it usually answers `gemini`.
 - `unresolved` lists phrases that could not be read; `warnings` lists things to double-check in the form.
 
 ## `POST /api/check`

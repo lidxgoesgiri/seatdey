@@ -61,7 +61,7 @@ flowchart LR
 
 - **Rules engine** ([src/engine](src/engine)): deterministic TypeScript that runs in the browser and decides every result, including each alternative course.
 - **Data** ([data/](data)): versioned JSON with a source, edition, quote and read date for every rule, validated by zod schemas in [src/contracts](src/contracts). No database ([ADR 0002](docs/adr/0002-static-dataset-no-database.md)).
-- **Reading messages** ([src/server/parse](src/server/parse)): SeatDey's own rules reader handles English and Pidgin, including shorthand such as "maths", "physic" and "lit in eng". With `GEMINI_API_KEY` or `GROQ_API_KEY` set, Google Gemini or Groq reads the message first through the Vercel AI SDK. The model returns subjects and grades from closed lists, a score and the course name, which SeatDey matches to its own catalog; it never sees the requirements or gives a result. The live site has no key set, so the rules reader answers.
+- **Reading messages** ([src/server/parse](src/server/parse)): SeatDey's own rules reader handles English and Pidgin, including shorthand such as "maths", "physic" and "lit in eng". With `GEMINI_API_KEY` or `GROQ_API_KEY` set, Google Gemini or Groq reads the message first through the Vercel AI SDK. The model returns subjects and grades from closed lists, a score and the course name, which SeatDey matches to its own catalog; it never sees the requirements or gives a result. On the live site Google Gemini reads the message; when it is unavailable, the rules reader answers.
 - **API** ([docs/api.md](docs/api.md)): `/api/parse`, `/api/check` (the same engine, as JSON) and `/api/health`.
 
 ## Coverage
@@ -98,7 +98,7 @@ Live counts: [/sources](https://seatdey.vercel.app/sources) and [/api/health](ht
 
 - No accounts. SeatDey never asks for a name, phone number or JAMB registration number.
 - The step-by-step check runs in your browser, so those answers never reach the server.
-- A typed message goes to `/api/parse` once and SeatDey doesn't store it. On the live site no AI key is set, so SeatDey's server reads it with its own rules. When a Gemini or Groq key is set, the message is sent once to that provider, with emails, phone numbers, long ID numbers and introduced names removed first; the provider's free tier may use submitted text to improve its products, so leave out personal details.
+- A typed message goes to `/api/parse` once and SeatDey doesn't store it. On the live site it is sent once to Google Gemini (free tier) to fill the form; without a key, SeatDey's server reads it with its own rules. Before any provider sees it, emails, phone numbers, long ID numbers and introduced names are removed; the provider's free tier may use submitted text to improve its products, so leave out personal details.
 - Server logs keep the route, status, timing and error code, never the message or the IP address ([src/server/platform/route.ts](src/server/platform/route.ts)).
 - A result link carries your answers after the `#`. Browsers don't send that part to the server, but it is encoded, not encrypted: anyone with the link can read your answers.
 
@@ -122,7 +122,8 @@ Then open http://localhost:3000. `npm run verify` runs every check in order: lin
 
 - Requirements: JAMB IBASS and the admission pages of the seven universities. [/sources](https://seatdey.vercel.app/sources) lists every page and PDF with the date it was read.
 - Unfilled places: Edugist. Registration dates: Vanguard. Registrar's statements: Tribune and Leadership. What JAMB's tool checks: EduTimes Africa.
-- Open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, Motion, Vaul, cmdk, Lucide, Sonner, Zod and the Vercel AI SDK.
+- Open-source software: Next.js, React, Tailwind CSS, Radix UI, shadcn/ui, Motion, Rough Notation, Vaul, cmdk, Lucide, Sonner, Zod and the Vercel AI SDK.
+- Scroll animation: GSAP with ScrollTrigger, under the GSAP Standard no-charge licence.
 - Google Gemini or Groq through the Vercel AI SDK read typed messages when a key is configured.
 - Type: Atkinson Hyperlegible Next and Mono by the Braille Institute, and Instrument Serif, under the SIL Open Font License.
 
