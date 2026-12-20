@@ -3,41 +3,51 @@
 import { Check, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { GRADES, SUBJECTS, UTME_SUBJECT_IDS, type Requirement } from "@/contracts";
+import { useApp } from "@/components/providers";
+import { RoughMark } from "@/components/site/rough-mark";
+import { ScrambleText } from "@/components/site/scramble-text";
 import { Badge } from "@/components/ui/badge";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { Dataset } from "@/engine";
-import { REGISTRATION_CLOSES } from "@/features/result/copy";
+import { REGISTRATION_CLOSES, splitTemplate } from "@/features/result/copy";
 import { VerdictGlyph } from "@/features/result/verdict-glyph";
-import { anyOther, findProgramme, freeChoices, olevelText, subjectName, utmeParts } from "@/lib/catalog";
+import { formatTemplate, type Dictionary } from "@/i18n";
+import { findProgramme, freeChoices, olevelText, subjectName, utmeParts } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { courseKeywords, matchesCourse } from "./course-search";
-import type { Draft, Exam, StepError } from "./draft";
+import { errorText, type Draft, type Exam, type StepError } from "./draft";
 import { GradePicker } from "./grade-picker";
 
 type StepProps = { data: Dataset; draft: Draft; setDraft: (d: Draft) => void; errors: StepError[] };
 
-const fieldError = (errors: StepError[], field: string) => errors.find((e) => e.field === field)?.message;
+const fieldError = (errors: StepError[], field: string, t: Dictionary) => (errors.some((e) => e.field === field) ? errorText(field, t.check.errors) : undefined);
 const EMPTY_LINK = "inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4";
 
+// Rule text (utmeParts, olevelText) stays in English as published; only the labels around it follow the language.
 function Requires({ requirement }: { requirement: Requirement }) {
+  const copy = useApp().t.check.course;
+  const post = requirement.postUtme;
+  // Each language puts the score where its sentence needs it; the cycle is filled first, wherever it sits.
+  const [before, after] = post ? splitTemplate(post.firstChoiceOnly ? copy.atLeastFirstChoice : copy.atLeast, { cycle: post.cycle }, "score") : [];
   return (
     <dl className="grid gap-2 text-[0.9375rem]">
       <div>
-        <dt className="text-sm text-muted-foreground">UTME subjects</dt>
+        <dt className="text-sm text-muted-foreground">{copy.utme}</dt>
         <dd>{utmeParts(requirement.utme).join(" + ")}</dd>
       </div>
       <div>
-        <dt className="text-sm text-muted-foreground">O&apos;level</dt>
+        <dt className="text-sm text-muted-foreground">{copy.olevel}</dt>
         <dd>{olevelText(requirement.olevel)}</dd>
       </div>
-      {requirement.postUtme && (
+      {post && (
         <div>
-          <dt className="text-sm text-muted-foreground">UTME score to be screened</dt>
+          <dt className="text-sm text-muted-foreground">{copy.screening}</dt>
           <dd>
-            At least <span className="font-mono font-semibold">{requirement.postUtme.minUtme}</span> ({requirement.postUtme.cycle})
-            {requirement.postUtme.firstChoiceOnly && ", and it must be your first choice"}
+            {before}
+            <span className="font-mono font-semibold">{post.minUtme}</span>
+            {after}
           </dd>
         </div>
       )}
@@ -46,8 +56,10 @@ function Requires({ requirement }: { requirement: Requirement }) {
 }
 
 export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
+  const { t } = useApp();
+  const copy = t.check.course;
   const selected = draft.programmeId ? findProgramme(data, draft.programmeId) : undefined;
-  const error = fieldError(errors, "course");
+  const error = fieldError(errors, "course", t);
   return (
     <div className="space-y-4">
       {/* The search icon stretches to the field's height, so a tap anywhere in the field lands on the input or the icon, which focuses it. */}
@@ -58,16 +70,17 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
         className={cn("rounded-card border **:data-[slot=input-group-addon]:self-stretch", error ? "border-2 border-fail-glyph" : "border-input")}
       >
         {/* 16px keeps iOS Safari from zooming on focus (PRD §6.3). */}
-        <CommandInput placeholder="Search course or institution" aria-label="Search course or institution" className="min-h-11 text-base" />
-        <CommandList className="max-h-72">
+        <CommandInput placeholder={copy.search} aria-label={copy.search} className="min-h-11 text-base" />
+        <CommandList label={copy.suggestions} className="max-h-72">
           <CommandEmpty>
-            <p>We don&apos;t cover that course yet.</p>
+            <p>{copy.notCovered}</p>
             <p className="mt-1 flex flex-wrap justify-center gap-x-4">
               <Link href="/sources" className={EMPTY_LINK}>
-                See what we cover
+                {copy.seeCovered}
               </Link>
               <a href="https://ibass.jamb.gov.ng" target="_blank" rel="noreferrer" className={EMPTY_LINK}>
-                Check it on JAMB IBASS<span className="sr-only"> (opens in new tab)</span>
+                {copy.ibass}
+                <span className="sr-only"> {t.common.opensInNewTab}</span>
               </a>
             </p>
           </CommandEmpty>
@@ -82,8 +95,8 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
                   className="min-h-11"
                 >
                   <span className="flex-1">{p.name}</span>
-                  {!p.requirement && <Badge variant="secondary">Can&apos;t tell yet</Badge>}
-                  {draft.programmeId === p.id && <VerdictGlyph status="pass" label="Selected" className="size-4" />}
+                  {!p.requirement && <Badge variant="secondary">{copy.cantTellYet}</Badge>}
+                  {draft.programmeId === p.id && <VerdictGlyph status="pass" label={copy.selected} className="size-4" />}
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -92,14 +105,14 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
       </Command>
       {error && <p className="font-semibold text-fail">{error}</p>}
       {selected && (
-        <section aria-label="What this course asks for" className="rounded-card border border-border bg-card p-5">
+        <section aria-label={copy.asksFor} className="rounded-card border border-border bg-card p-5">
           <p className="font-medium">
             {selected.programme.name}, {selected.institution.shortName}
           </p>
-          <h2 className="mt-3 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">What this course asks for</h2>
-          <div className="mt-2">
-            {selected.programme.requirement ? <Requires requirement={selected.programme.requirement} /> : <p>We don&apos;t have verified requirements for this course yet.</p>}
-          </div>
+          <h2 className="mt-3 text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <ScrambleText text={copy.asksFor} />
+          </h2>
+          <div className="mt-2">{selected.programme.requirement ? <Requires requirement={selected.programme.requirement} /> : <p>{copy.noRequirements}</p>}</div>
         </section>
       )}
     </div>
@@ -107,6 +120,8 @@ export function StepCourse({ data, draft, setDraft, errors }: StepProps) {
 }
 
 export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
+  const { t } = useApp();
+  const copy = t.check.subjects;
   const req = draft.programmeId ? findProgramme(data, draft.programmeId)?.programme.requirement : undefined;
   const needed = new Set([...(req?.utme.required ?? []), ...(req?.utme.oneOf.flatMap((g) => g.from) ?? [])]);
   const options = SUBJECTS.filter((s) => UTME_SUBJECT_IDS.has(s.id) && s.id !== "english").sort(
@@ -117,18 +132,19 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
   // Radix keeps click order; a fourth pick is ignored, as before, so the chip simply stays off.
   const choose = (next: string[]) => next.length <= 3 && setDraft({ ...draft, combination: next });
   const missing = req?.utme.required.filter((s) => s !== "english" && !chosen.includes(s)) ?? [];
-  const error = fieldError(errors, "subjects");
+  const error = fieldError(errors, "subjects", t);
+  const [missingBefore, missingAfter] = splitTemplate(copy.missing, { date: REGISTRATION_CLOSES }, "subjects");
 
   return (
     <div className="space-y-5">
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        {chosen.length} of 3 chosen{full && ". Remove one to pick another."}
+        {formatTemplate(full ? copy.chosenFull : copy.chosen, { n: chosen.length })}
       </p>
       {/* One tab stop for all chips; arrow keys move between them (Radix roving focus). */}
       <ToggleGroup
         type="multiple"
         id="subjects"
-        aria-label="UTME subjects"
+        aria-label={copy.label}
         value={chosen}
         onValueChange={choose}
         variant="choice"
@@ -136,7 +152,7 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
         className="w-full flex-wrap justify-start"
       >
         <span className="inline-flex min-h-11 items-center gap-2 rounded-chip border border-input bg-muted px-4 font-medium">
-          English Language <span className="text-xs font-normal text-muted-foreground">Everyone writes English</span>
+          English Language <span className="text-xs font-normal text-muted-foreground">{copy.everyone}</span>
         </span>
         {options.map((s) => {
           const on = chosen.includes(s.id);
@@ -144,45 +160,56 @@ export function StepUtme({ data, draft, setDraft, errors }: StepProps) {
             <ToggleGroupItem key={s.id} value={s.id} aria-disabled={!on && full} className={cn("rounded-chip", !on && full && "opacity-50")}>
               {on && <Check aria-hidden className="size-4 animate-in zoom-in-50 duration-(--dur-fast)" />}
               {"utmeName" in s && s.utmeName ? s.utmeName : s.name}
-              {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>Needed</span>}
+              {needed.has(s.id) && <span className={cn("text-xs font-normal", on ? "text-primary-foreground" : "text-primary")}>{copy.needed}</span>}
             </ToggleGroupItem>
           );
         })}
       </ToggleGroup>
       {error && <p className="font-semibold text-fail">{error}</p>}
       {req && (
-        <section aria-live="polite" aria-label="This course needs" className="rounded-card border border-border bg-card p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">This course needs</h2>
+        <section aria-live="polite" aria-label={copy.courseNeeds} className="rounded-card border border-border bg-card p-5">
+          <h2 className="text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+            <ScrambleText text={copy.courseNeeds} />
+          </h2>
           <ul className="mt-2 space-y-2">
             {req.utme.required
               .filter((s) => s !== "english")
-              .map((s) => (
-                <li key={s} className="flex items-center gap-2">
-                  <VerdictGlyph status={chosen.includes(s) ? "pass" : full ? "fail" : "unknown"} className="size-4" />
-                  {subjectName(s)}
-                </li>
-              ))}
+              .map((s) => {
+                const status = chosen.includes(s) ? "pass" : full ? "fail" : "unknown";
+                return (
+                  <li key={s} className="flex items-center gap-2">
+                    <VerdictGlyph status={status} label={t.check.glyph[status]} className="size-4" />
+                    {subjectName(s)}
+                  </li>
+                );
+              })}
             {req.utme.oneOf.map((g, i) => {
               // A required subject never counts towards a group, as in the engine.
               const from = g.from.filter((s) => s !== "english" && !req.utme.required.includes(s));
               const have = from.filter((s) => chosen.includes(s)).length;
+              const status = have >= g.pick ? "pass" : full ? "fail" : "unknown";
               return (
                 <li key={i} className="flex items-center gap-2">
-                  <VerdictGlyph status={have >= g.pick ? "pass" : full ? "fail" : "unknown"} className="size-4" />
-                  {g.pick} of {from.map(subjectName).join(", ")}
+                  <VerdictGlyph status={status} label={t.check.glyph[status]} className="size-4" />
+                  {formatTemplate(copy.groupOf, { pick: g.pick, subjects: from.map(subjectName).join(", ") })}
                 </li>
               );
             })}
             {freeChoices(req.utme) > 0 && (
               <li className="flex items-center gap-2">
-                <VerdictGlyph status="info" label="Your choice" className="size-4" />
-                Plus {anyOther(freeChoices(req.utme))}
+                <VerdictGlyph status="info" label={copy.yourChoice} className="size-4" />
+                {copy.plusAny(freeChoices(req.utme))}
               </li>
             )}
           </ul>
           {full && missing.length > 0 && (
             <p className="mt-3 text-sm">
-              This course needs {missing.map(subjectName).join(" and ")}. You can still change your UTME subjects until {REGISTRATION_CLOSES}.
+              {missingBefore}
+              {/* The subjects the course needs and the pick leaves out. */}
+              <RoughMark kind="underline" tone="fail" multiline>
+                {missing.map(subjectName).join(" and ")}
+              </RoughMark>
+              {missingAfter}
             </p>
           )}
         </section>
@@ -195,6 +222,8 @@ const EXAMS: Exam[] = ["WAEC", "NECO", "NABTEB"];
 const CREDIT_LAST = GRADES.indexOf("C6");
 
 export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
+  const { t } = useApp();
+  const copy = t.check.olevel;
   const req = draft.programmeId ? findProgramme(data, draft.programmeId)?.programme.requirement : undefined;
   const needed = new Map(req?.olevel.required.map((r) => [r.subject, r.minGrade]) ?? []);
   const update = (i: number, grades: Draft["sittings"][number]["grades"], exam = draft.sittings[i].exam) =>
@@ -206,24 +235,31 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
       if (g && g !== "awaiting") best.set(subject, Math.min(best.get(subject) ?? 99, GRADES.indexOf(g)));
   const credits = [...best.values()].filter((i) => i <= CREDIT_LAST).length;
   const need = req && Math.min(...req.olevel.sittingOptions.map((o) => o.minCredits));
+  // Each language puts the count where its sentence needs it; {need} is filled first, wherever it sits.
+  const [creditsBefore, creditsAfter] = splitTemplate(
+    req?.olevel.sittingOptions.every((o) => o.maxSittings === 1) ? copy.creditsOneSitting : copy.credits,
+    { need: need ?? "" },
+    "credits",
+  );
 
   return (
     <div className="space-y-6">
-      {req && need !== undefined && (
+      {req && need != null && (
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          <span className="font-mono font-semibold text-foreground">{credits}</span> of {need} credits needed
-          {req.olevel.sittingOptions.every((o) => o.maxSittings === 1) && ", all in one sitting"}
+          {creditsBefore}
+          <span className="font-mono font-semibold text-foreground">{credits}</span>
+          {creditsAfter}
         </p>
       )}
       {draft.sittings.map((sitting, i) => {
         const present = Object.keys(sitting.grades);
         const addable = SUBJECTS.filter((s) => !present.includes(s.id));
         return (
-          <section key={i} aria-label={`Sitting ${i + 1}`} className="rounded-card border border-border bg-card p-5">
+          <section key={i} aria-label={formatTemplate(copy.sitting, { n: i + 1 })} className="rounded-card border border-border bg-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span id={`exam-${i}`} className="font-medium">
-                  {i === 0 ? "First sitting" : "Second sitting"}
+                  {i === 0 ? copy.first : copy.second}
                 </span>
                 {/* Three boards fit on one row, so one tap beats opening a list. */}
                 <ToggleGroup
@@ -244,22 +280,23 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
               </div>
               {i === 1 && (
                 <button type="button" onClick={() => setDraft({ ...draft, sittings: draft.sittings.slice(0, 1) })} className="min-h-11 px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
-                  Remove this sitting
+                  {copy.removeSitting}
                 </button>
               )}
             </div>
             <ul className="mt-3 divide-y divide-border">
               {present.map((subject) => {
                 const field = `grade-${i}-${subject}`;
-                const error = fieldError(errors, field);
+                const error = fieldError(errors, field, t);
                 const g = sitting.grades[subject];
                 const min = needed.get(subject);
+                const met = g && g !== "awaiting" && min ? (GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail") : undefined;
                 return (
                   <li key={subject} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
                     {/* No min-w-0: the name keeps its longest word, so on a narrow phone the controls wrap below it instead of covering it. */}
                     <span className="grow">
                       {subjectName(subject)}
-                      {min && <span className="block text-xs text-muted-foreground">Needs {min} or better</span>}
+                      {min && <span className="block text-xs text-muted-foreground">{formatTemplate(copy.needs, { grade: min })}</span>}
                       {error && (
                         <span id={`${field}-error`} className="block text-sm font-semibold text-fail">
                           {error}
@@ -268,15 +305,11 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
                     </span>
                     <span className="ml-auto flex items-center gap-3">
                       {/* Holds the pass mark's place, so picking a grade doesn't reflow the row. */}
-                      {min && (
-                        <span className="flex size-4">
-                          {g && g !== "awaiting" && <VerdictGlyph status={GRADES.indexOf(g) <= GRADES.indexOf(min) ? "pass" : "fail"} className="size-4" />}
-                        </span>
-                      )}
+                      {min && <span className="flex size-4">{met && <VerdictGlyph status={met} label={t.check.glyph[met]} className="size-4" />}</span>}
                       <GradePicker id={field} subject={subject} value={g} invalid={!!error} onChange={(grade) => update(i, { ...sitting.grades, [subject]: grade })} />
                       <button
                         type="button"
-                        aria-label={`Remove ${subjectName(subject)}`}
+                        aria-label={formatTemplate(copy.remove, { subject: subjectName(subject) })}
                         onClick={() => update(i, Object.fromEntries(Object.entries(sitting.grades).filter(([s]) => s !== subject)))}
                         className="inline-flex size-11 items-center justify-center rounded-control text-muted-foreground transition-colors duration-(--dur-fast) hover:bg-foreground/5 hover:text-foreground"
                       >
@@ -288,13 +321,13 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
               })}
             </ul>
             <label className="mt-3 flex flex-wrap items-center gap-2 text-sm font-medium">
-              <Plus aria-hidden className="size-4" /> Add subject
+              <Plus aria-hidden className="size-4" /> {copy.add}
               <select
                 value=""
                 onChange={(e) => e.target.value && update(i, { ...sitting.grades, [e.target.value]: undefined })}
                 className="min-h-11 max-w-full flex-1 rounded-control border border-input bg-card px-3 font-normal"
               >
-                <option value="">Choose a subject</option>
+                <option value="">{copy.choose}</option>
                 {addable.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
@@ -305,14 +338,14 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
           </section>
         );
       })}
-      {fieldError(errors, "olevel") && <p className="font-semibold text-fail">{fieldError(errors, "olevel")}</p>}
+      {fieldError(errors, "olevel", t) && <p className="font-semibold text-fail">{fieldError(errors, "olevel", t)}</p>}
       {draft.sittings.length === 1 && (
         <button
           type="button"
           onClick={() => setDraft({ ...draft, sittings: [...draft.sittings, { exam: "NECO", grades: {} }] })}
           className="inline-flex min-h-11 items-center gap-2 rounded-control border border-dashed border-input px-4 font-medium text-primary transition-colors duration-(--dur-fast) hover:border-primary hover:bg-accent"
         >
-          <Plus aria-hidden className="size-4" /> Add a second sitting
+          <Plus aria-hidden className="size-4" /> {copy.addSitting}
         </button>
       )}
     </div>
@@ -320,7 +353,9 @@ export function StepOlevel({ data, draft, setDraft, errors }: StepProps) {
 }
 
 export function StepScore({ draft, setDraft, errors }: StepProps) {
-  const error = fieldError(errors, "score");
+  const { t } = useApp();
+  const copy = t.check.score;
+  const error = fieldError(errors, "score", t);
   const option = (value: Draft["scoreStatus"], title: string, hint: string) => (
     <label
       htmlFor={`score-${value}`}
@@ -338,14 +373,14 @@ export function StepScore({ draft, setDraft, errors }: StepProps) {
   );
   return (
     <div className="space-y-3">
-      <RadioGroup aria-label="Have you written UTME yet?" value={draft.scoreStatus} onValueChange={(v) => setDraft({ ...draft, scoreStatus: v as Draft["scoreStatus"] })} className="gap-3">
-        {option("planned", "Not yet (UTME 2027)", "We'll show the minimum UTME score this course needs.")}
-        {option("written", "Yes, I have a score", "Out of 400.")}
+      <RadioGroup aria-label={t.check.questions.score} value={draft.scoreStatus} onValueChange={(v) => setDraft({ ...draft, scoreStatus: v as Draft["scoreStatus"] })} className="gap-3">
+        {option("planned", copy.notYet, copy.notYetHint)}
+        {option("written", copy.yes, copy.yesHint)}
       </RadioGroup>
       {draft.scoreStatus === "written" && (
         <div>
           <label htmlFor="score" className="font-medium">
-            Your UTME score
+            {copy.label}
           </label>
           <input
             id="score"

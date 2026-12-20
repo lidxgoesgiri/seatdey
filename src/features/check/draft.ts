@@ -1,5 +1,7 @@
 // In-progress answers for /check. Kept in memory only; it becomes a Profile when the candidate presses "Check my course".
 import type { Grade, Profile } from "@/contracts";
+import { formatTemplate } from "@/i18n";
+import { check as en } from "@/i18n/en/check";
 import { subjectName } from "@/lib/catalog";
 import type { ProfileDraft } from "@/server/parse/draft";
 
@@ -13,7 +15,8 @@ export type Draft = {
   scoreStatus: "planned" | "written";
   score: string;
 };
-export type StepError = { field: string; message: string };
+/** A field that needs an answer; errorText words it when shown, so a language switch rewords errors on screen. */
+export type StepError = { field: string };
 
 export const STEPS = 5; // 1 course · 2 UTME subjects · 3 O'level · 4 UTME score · 5 review
 
@@ -58,24 +61,30 @@ export function toProfile(d: Draft): Profile {
 export function validateStep(step: number, d: Draft): StepError[] {
   switch (step) {
     case 1:
-      return d.programmeId ? [] : [{ field: "course", message: "Choose the course you want to study." }];
+      return d.programmeId ? [] : [{ field: "course" }];
     case 2:
-      return d.combination.length === 3 ? [] : [{ field: "subjects", message: "Choose 3 subjects besides English." }];
+      return d.combination.length === 3 ? [] : [{ field: "subjects" }];
     case 3: {
       const rows = d.sittings.flatMap((s, i) => Object.entries(s.grades).map(([subject, grade]) => ({ i, subject, grade })));
-      if (!rows.length) return [{ field: "olevel", message: "Add at least one O'level subject." }];
-      return rows
-        .filter((r) => !r.grade)
-        .map((r) => ({ field: `grade-${r.i}-${r.subject}`, message: `Add a grade for ${subjectName(r.subject)}, or mark it as awaiting result.` }));
+      if (!rows.length) return [{ field: "olevel" }];
+      return rows.filter((r) => !r.grade).map((r) => ({ field: `grade-${r.i}-${r.subject}` }));
     }
     case 4: {
       if (d.scoreStatus === "planned") return [];
       const n = Number(d.score);
-      return d.score.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= 400 ? [] : [{ field: "score", message: "Enter a score from 0 to 400." }];
+      return d.score.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= 400 ? [] : [{ field: "score" }];
     }
     default:
       return [];
   }
+}
+
+type ErrorWords = typeof en.errors;
+
+/** A step error's words. A grade row's field ends with its subject id ("grade-0-physics"), which the words name. */
+export function errorText(field: string, words: ErrorWords = en.errors): string {
+  const row = /^grade-\d+-(.+)$/.exec(field);
+  return row ? formatTemplate(words.grade, { subject: subjectName(row[1]) }) : words[field as Exclude<keyof ErrorWords, "grade">];
 }
 
 /** First visit to the O'level step: list English, Mathematics and the course's required subjects so only grades need tapping. */
@@ -114,7 +123,21 @@ const COURSE_WITHOUT_SCHOOL = "We found the course but not the school";
 /** True when a read message names no course we cover; a course offered at several schools has its own warning. */
 export const foundNoCourse = (warnings: string[], d: Draft) => !d.programmeId && !warnings.some((w) => w.startsWith(COURSE_WITHOUT_SCHOOL));
 
-export type Provenance = "From your message" | "Changed by you" | "Added by you";
+// The other warnings the readers send (src/server/parse/rules.ts and index.ts).
+const TOO_MANY_SUBJECTS = "More than three UTME subjects";
+const APPEARED_TWICE = /^(.+) appeared twice\./;
+
+/** A reader's warning in the candidate's language. The readers write English, so known ones are matched by how they start. */
+export function warningText(warning: string, words: typeof en.warnings = en.warnings): string {
+  if (warning.startsWith(TWO_EXAMS)) return words.twoExams;
+  if (warning.startsWith(COURSE_WITHOUT_SCHOOL)) return words.courseWithoutSchool;
+  if (warning.startsWith(TOO_MANY_SUBJECTS)) return words.tooManySubjects;
+  const twice = APPEARED_TWICE.exec(warning);
+  return twice ? formatTemplate(words.appearedTwice, { subject: twice[1] }) : warning;
+}
+
+/** Where a review answer came from: read from the message, changed since, or added since. */
+export type Provenance = "read" | "changed" | "added";
 
 /** Each review row as the candidate reads it, "" when unanswered. The same picks in another order are no change. */
 export function reviewValues(d: Draft) {
@@ -131,4 +154,4 @@ export function reviewValues(d: Draft) {
 
 /** Where a review answer came from: its value when the message was read against its value now. */
 export const provenance = (read: string, now: string): Provenance | undefined =>
-  read === now ? (now ? "From your message" : undefined) : read ? "Changed by you" : "Added by you";
+  read === now ? (now ? "read" : undefined) : read ? "changed" : "added";

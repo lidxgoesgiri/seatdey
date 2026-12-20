@@ -1,4 +1,5 @@
 import type { Outcome, Reason, Requirement } from "@/contracts";
+import { DICTIONARIES, formatTemplate, type Dictionary } from "@/i18n";
 import { subjectName } from "@/lib/catalog";
 
 export const REGISTRATION_CLOSES = "17 Jan 2027";
@@ -7,6 +8,27 @@ const DAY = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
 
 /** An ISO date ("2026-12-16") the way the result and landing pages print dates: "16 Dec 2026". */
 export const formatDay = (iso: string) => DAY.format(new Date(iso));
+
+/** Fills a template, then splits it where `{slot}` sits, so the caller can style or mark that one value. */
+export function splitTemplate(template: string, vars: Record<string, string | number>, slot: string): [string, string] {
+  const [before, after = ""] = formatTemplate(template, vars).split(`{${slot}}`);
+  return [before, after];
+}
+
+const ENGINE = DICTIONARIES.en.result.engine;
+// The engine's note before an alternative's own line (src/engine/index.ts alternativesFor).
+const LOWER_CUTOFF = /^Lower cut-off last cycle at (.+?) \((\S+) vs (\S+)\)\. (.+)$/;
+
+/**
+ * An engine sentence that states no rule (the "no data" notes, an alternative's cut-off note and "meets" line) in the
+ * reader's language. Rule lines, and any sentence the engine rewords, stay exactly as the engine wrote them.
+ */
+export function engineText(text: string, t: Dictionary = DICTIONARIES.en): string {
+  const cut = text.match(LOWER_CUTOFF);
+  if (cut) return `${formatTemplate(t.result.engine.lowerCutoff, { school: cut[1], merit: cut[2], target: cut[3] })} ${engineText(cut[4], t)}`;
+  const key = (Object.keys(ENGINE) as (keyof typeof ENGINE)[]).find((k) => ENGINE[k] === text);
+  return key ? t.result.engine[key] : text;
+}
 
 type UtmeRule = Pick<Requirement["utme"], "required" | "oneOf">;
 
@@ -20,95 +42,104 @@ function spareSubjects(combination: readonly string[], rule: UtmeRule): string[]
   return free.filter((s) => rule.oneOf.every((g) => !g.from.includes(s) || free.filter((f) => f !== s && g.from.includes(f)).length >= g.pick));
 }
 
+type Steps = Dictionary["result"]["next"];
+
 // Each pattern reads the engine's own wording (src/engine/index.ts); a reworded reason falls back to its text. `below` points at the alternatives, only when one fits.
-const ACTIONS: Partial<Record<string, { read: RegExp; step: (m: RegExpMatchArray) => string; below?: string }>> = {
-  SCORE_BELOW_NATIONAL: {
-    read: /national minimum of (\d+)/,
-    step: ([, min]) => `Aim for ${min} or more in UTME 2027; no university can screen you below it`,
-  },
-  SCORE_BELOW_POSTUTME: {
-    read: /scored (\d+) or more/,
-    step: ([, min]) => `Aim for ${min} or more in UTME 2027`,
-    below: "screens at your score",
-  },
+// `slot` names the value the result page circles: the score, grade or subject to aim for.
+const ACTIONS: Partial<
+  Record<string, { read: RegExp; step: keyof Steps; slot: string; vars: (m: RegExpMatchArray) => Record<string, string>; below?: keyof Steps }>
+> = {
+  SCORE_BELOW_NATIONAL: { read: /national minimum of (\d+)/, step: "national", slot: "min", vars: ([, min]) => ({ min }) },
+  SCORE_BELOW_POSTUTME: { read: /scored (\d+) or more/, step: "postUtme", slot: "min", vars: ([, min]) => ({ min }), below: "belowScore" },
   OLEVEL_GRADE_LOW: {
     read: /^You need at least (\S+) in (.+); your best grade is/,
-    step: ([, grade, subject]) => `Get at least ${grade} in ${subject} at a resit (WAEC, NECO or GCE)`,
-    below: "your grades fit",
+    step: "grade",
+    slot: "grade",
+    vars: ([, grade, subject]) => ({ grade, subject }),
+    below: "belowGrades",
   },
-  OLEVEL_REQUIRED_MISSING: {
-    read: /^(.+) is missing from your O'level results/,
-    step: ([, subject]) => `Add ${subject} at a resit (WAEC, NECO or GCE)`,
-    below: "your grades fit",
-  },
+  OLEVEL_REQUIRED_MISSING: { read: /^(.+) is missing from your O'level results/, step: "missing", slot: "subject", vars: ([, subject]) => ({ subject }), below: "belowGrades" },
 };
 
 /**
  * "What you can do now" phrasing per Reason, PRD §5.7: UTME problems can still be fixed before registration closes.
  * `othersFit`: a course listed below fits or might fit, so a step may send the candidate there.
+ * Returns `[before, value, after]` around the value worth circling, or `[text]` when there is none.
  */
-export function nextStep(r: Reason, combination: readonly string[] = [], rule?: UtmeRule, othersFit = false): string {
-  const deadline = `before registration closes on ${REGISTRATION_CLOSES}`;
+export function nextStepParts(
+  r: Reason,
+  combination: readonly string[] = [],
+  rule?: UtmeRule,
+  othersFit = false,
+  t: Dictionary = DICTIONARIES.en,
+): [before: string, value?: string, after?: string] {
+  const steps = t.result.next;
+  const date = REGISTRATION_CLOSES;
   if (r.code === "UTME_REQUIRED_MISSING" && r.subjects?.length) {
     const needed = r.subjects.map(subjectName).join(" and ");
     // UTME is English plus three subjects, so once three are chosen the missing one has to replace another.
     const spare = combination.length >= 3 && rule ? spareSubjects(combination, rule) : [];
-    return spare.length
-      ? `Replace ${orList(spare.map(subjectName))} with ${needed} in your UTME subjects ${deadline}.`
-      : `Add ${needed} to your UTME subjects ${deadline}.`;
+    const [before, after] = spare.length
+      ? splitTemplate(steps.replace, { spare: orList(spare.map(subjectName)), date }, "needed")
+      : splitTemplate(steps.add, { date }, "needed");
+    return [before, needed, after];
   }
-  if (r.area === "utme" && r.status === "fail") return `${r.text.replace(/\.$/, "")} ${deadline}.`;
+  if (r.area === "utme" && r.status === "fail") return [formatTemplate(steps.utme, { rule: r.text.replace(/\.$/, ""), date })];
   const action = ACTIONS[r.code];
   const read = action && r.text.match(action.read);
-  if (!action || !read) return r.text;
-  return othersFit && action.below ? `${action.step(read)}, or pick one of the courses below that ${action.below}.` : `${action.step(read)}.`;
+  if (!action || !read) return [engineText(r.text, t)];
+  const { [action.slot]: value, ...vars } = action.vars(read);
+  // The slot survives the first fill, so the step can sit inside the sentence before the split.
+  const step = formatTemplate(steps[action.step], vars);
+  const [before, after] = othersFit && action.below
+    ? splitTemplate(steps.orBelow, { step, below: steps[action.below] }, action.slot)
+    : splitTemplate(steps.alone, { step }, action.slot);
+  return [before, value, after];
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** The step as one line; see `nextStepParts`. */
+export function nextStep(...args: Parameters<typeof nextStepParts>): string {
+  return nextStepParts(...args).join("");
+}
+
+const plural = (n: number, forms: { one: string; many: string }) => formatTemplate(n === 1 ? forms.one : forms.many, { n });
 
 /** No score yet (UTME not written): the engine only states the target, so nothing about the score was checked. */
 const scoreNotChecked = (reasons: Reason[]) => reasons.some((r) => r.code === "SCORE_TARGET");
 
 /** Outcome labels and supporting lines, PRD §5.7. */
-export function outcomeCopy(outcome: Outcome, reasons: Reason[]): { label: string; line: string } {
-  const notMet = reasons.filter((r) => r.status === "fail").length;
-  const toCheck = reasons.filter((r) => r.status === "risk").length;
+export function outcomeCopy(outcome: Outcome, reasons: Reason[], t: Dictionary = DICTIONARIES.en): { label: string; line: string } {
+  const label = t.common.verdict[outcome];
+  const lines = t.result.line;
   switch (outcome) {
     case "FITS":
-      return scoreNotChecked(reasons)
-        ? { label: "Fits", line: "Your subjects and grades meet the published minimums. Your UTME score isn't checked yet: see the score you need below." }
-        : { label: "Fits", line: "You meet the published minimums for this course." };
+      return { label, line: scoreNotChecked(reasons) ? lines.fitsNoScore : lines.fits };
     case "AT_RISK":
-      return { label: "At risk", line: `You meet most minimums, but ${plural(toCheck, "thing needs", "things need")} attention.` };
+      return { label, line: plural(reasons.filter((r) => r.status === "risk").length, lines.atRisk) };
     case "DOES_NOT_FIT":
-      return { label: "Does not fit", line: `${plural(notMet, "requirement")} not met. Here's what you can still change.` };
+      return { label, line: plural(reasons.filter((r) => r.status === "fail").length, lines.doesNotFit) };
     case "CANT_TELL":
-      return { label: "Can't tell", line: "We don't have verified requirements for this course yet." };
+      return { label, line: lines.cantTell };
   }
 }
 
 /** The bold line under a "Fits" verdict: never claims more than was checked. */
-export const fitsNote = (reasons: Reason[]) =>
-  scoreNotChecked(reasons) ? "Subjects and grades only — not an admission offer." : "Meets published minimums — not an admission offer.";
+export const fitsNote = (reasons: Reason[], t: Dictionary = DICTIONARIES.en) =>
+  scoreNotChecked(reasons) ? t.result.fitsNote.noScore : t.result.fitsNote.scored;
 
-export function reasonCounts(reasons: Reason[]): string {
+export function reasonCounts(reasons: Reason[], t: Dictionary = DICTIONARIES.en): string {
   const n = (s: Reason["status"][]) => reasons.filter((r) => s.includes(r.status)).length;
+  const counts = t.result.counts;
   return [
-    ...[
-      [n(["fail"]), "not met"],
-      [n(["risk", "unknown"]), "to check"],
-      [n(["pass"]), "met"],
-    ]
+    ...(
+      [
+        [n(["fail"]), counts.notMet],
+        [n(["risk", "unknown"]), counts.toCheck],
+        [n(["pass"]), counts.met],
+      ] as const
+    )
       .filter(([count]) => count)
-      .map(([count, label]) => `${count} ${label}`),
-    ...(scoreNotChecked(reasons) ? ["UTME score not checked yet"] : []),
+      .map(([count, template]) => formatTemplate(template, { n: count })),
+    ...(scoreNotChecked(reasons) ? [counts.noScore] : []),
   ].join(" · ");
 }
-
-export const AREA_TITLE: Record<Reason["area"], string> = {
-  utme: "UTME subjects",
-  olevel: "O'level",
-  score: "UTME score",
-  consideration: "Special consideration",
-  conflict: "Sources disagree",
-};

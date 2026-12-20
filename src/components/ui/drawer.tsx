@@ -38,7 +38,8 @@ function DrawerOverlay({
       data-slot="drawer-overlay"
       className={cn(
         // A plain tint instead of backdrop blur: blurring the whole page while the sheet slides drops frames on low-end Android.
-        "fixed inset-0 z-50 bg-foreground/40 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        // An ink tint would lighten a dark page, so dark mode dims with the page colour instead.
+        "fixed inset-0 z-50 bg-foreground/40 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-background/80",
         className
       )}
       {...props}

@@ -7,7 +7,7 @@ import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      // The app has no theme provider; "system" would turn toasts dark on dark-mode phones while the page stays light.
+      // Providers passes the app's theme; "system" would follow the OS, which the page doesn't.
       theme="light"
       className="toaster group"
       icons={{

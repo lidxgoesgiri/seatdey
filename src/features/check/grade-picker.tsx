@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { GRADES } from "@/contracts";
+import { useApp } from "@/components/providers";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { formatTemplate } from "@/i18n";
 import { subjectName } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import type { GradeOrAwaiting } from "./draft";
@@ -46,6 +48,7 @@ export function GradePicker({
   invalid?: boolean;
   onChange: (grade: GradeOrAwaiting) => void;
 }) {
+  const copy = useApp().t.check.grade;
   const [open, setOpen] = useState(false);
   // Stays mounted after the first open so the sheet can play its closing slide.
   const [GradeSheet, setGradeSheet] = useState<Sheet>();
@@ -72,14 +75,14 @@ export function GradePicker({
             },
           })}
       aria-describedby={invalid ? `${id}-error` : undefined}
-      aria-label={`Grade for ${name}: ${value === "awaiting" ? "awaiting result" : (value ?? "not added")}`}
+      aria-label={formatTemplate(copy.trigger, { subject: name, grade: value === "awaiting" ? copy.awaitingValue : (value ?? copy.notAdded) })}
       className={cn(
         "inline-flex min-h-11 min-w-28 items-center justify-center rounded-control border bg-card px-3 font-medium transition-[background-color,border-color,transform] duration-(--dur-fast) ease-out hover:bg-accent active:scale-[0.97]",
         value && value !== "awaiting" ? "border-input font-mono" : "border-dashed border-input text-primary",
         invalid && "border-2 border-fail-glyph",
       )}
     >
-      {value === "awaiting" ? "Awaiting" : (value ?? "Add grade")}
+      {value === "awaiting" ? copy.awaitingShort : (value ?? copy.add)}
     </button>
   );
 
@@ -87,7 +90,7 @@ export function GradePicker({
   const grades = (
     <ToggleGroup
       type="single"
-      aria-label={`Grade for ${name}`}
+      aria-label={formatTemplate(copy.group, { subject: name })}
       value={value ?? ""}
       onValueChange={(g) => {
         if (g) onChange(g as GradeOrAwaiting);
@@ -102,9 +105,9 @@ export function GradePicker({
           {g}
         </ToggleGroupItem>
       ))}
-      <p className="col-span-3 text-xs text-muted-foreground">A1 to C6 count as credits.</p>
+      <p className="col-span-3 text-xs text-muted-foreground">{copy.credits}</p>
       <ToggleGroupItem value="awaiting" className="col-span-3">
-        Awaiting result
+        {copy.awaiting}
       </ToggleGroupItem>
     </ToggleGroup>
   );

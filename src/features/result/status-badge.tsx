@@ -1,17 +1,14 @@
+"use client";
+
+import { useApp } from "@/components/providers";
 import { Badge } from "@/components/ui/badge";
 // Types only: the /sources course finder renders this in the browser, and the catalog's values would bring Zod with them.
 import type { RequirementStatus } from "@/lib/catalog";
-import type { GlyphStatus } from "./verdict-glyph";
+import { STATUS_TONE } from "./status-tone";
 
-// Glyphs follow the engine: a one-source rule adds a risk line, conflicts and missing data add unknown ones.
-export const STATUS_TONE: Record<RequirementStatus, { badge: "default" | "risk" | "unknown"; glyph: GlyphStatus }> = {
-  Verified: { badge: "default", glyph: "pass" },
-  "One source": { badge: "risk", glyph: "risk" },
-  "Sources disagree": { badge: "unknown", glyph: "unknown" },
-  "Can't tell": { badge: "unknown", glyph: "unknown" },
-};
-
-/** A requirement status as a toned tag; the result page and /sources use the same mapping. */
+/** A requirement status as a toned tag in the reader's language; the result page and /sources use the same mapping. */
 export function StatusBadge({ status }: { status: RequirementStatus }) {
-  return <Badge variant={STATUS_TONE[status].badge}>{status}</Badge>;
+  const { t } = useApp();
+  const tone = STATUS_TONE[status];
+  return <Badge variant={tone.badge}>{t.common.status[tone.key]}</Badge>;
 }

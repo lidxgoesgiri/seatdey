@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useApp } from "@/components/providers";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Toggle } from "@/components/ui/toggle";
 import { StatusBadge } from "@/features/result/status-badge";
+import { STATUS_TONE } from "@/features/result/status-tone";
+import { formatTemplate } from "@/i18n";
 import type { RequirementStatus } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { findCourses, type CourseEntry } from "./courses";
+import { SectionHeading } from "./sources-text";
 
 const FILTERS: readonly (RequirementStatus | "All")[] = ["All", "Verified", "One source", "Sources disagree", "Can't tell"];
 const subscribe = () => () => {};
@@ -17,6 +21,8 @@ const openCourse = (id: string) => document.getElementById(id)?.querySelector(":
 
 /** Search and status chips over every course on /sources; each match jumps to that course's block below. */
 export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
+  const { t } = useApp();
+  const copy = t.sources.finder;
   // False in the server HTML and while hydrating: invisible until it works, yet holding its space so nothing below jumps.
   const ready = useSyncExternalStore(subscribe, () => true, () => false);
   const [query, setQuery] = useState("");
@@ -32,13 +38,11 @@ export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
   return (
     <section
       aria-labelledby="find-course-title"
-      className={cn("mt-8 rounded-card border bg-card p-5 noscript:hidden sm:p-6", !ready && "invisible")}
+      className={cn("rounded-card border bg-card p-5 noscript:hidden sm:p-6", !ready && "invisible")}
     >
-      <h2 id="find-course-title" className="text-title">
-        Find a course
-      </h2>
+      <SectionHeading id="find-course-title" text={copy.title} className="text-title" />
       <Label htmlFor="find-course-search" className="mt-4">
-        Search courses
+        {copy.label}
       </Label>
       <Input
         ref={search}
@@ -46,9 +50,9 @@ export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Nursing, Law, UNILAG…"
+        placeholder={copy.placeholder}
         autoComplete="off"
-        className="mt-1.5 sm:max-w-md"
+        className="mt-1.5"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
@@ -60,12 +64,13 @@ export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
             pressed={status === f}
             onPressedChange={() => setStatus(status === f ? "All" : f)}
           >
-            {f}
+            {/* Same status words as the badges. */}
+            {f === "All" ? copy.all : t.common.status[STATUS_TONE[f].key]}
           </Toggle>
         ))}
       </div>
       <p role="status" className="mt-4 text-sm text-muted-foreground">
-        {found?.length ?? courses.length} of {courses.length} courses
+        {formatTemplate(copy.count, { shown: found?.length ?? courses.length, total: courses.length })}
       </p>
       {found &&
         (found.length ? (
@@ -87,7 +92,7 @@ export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
           </ul>
         ) : (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p>No course matches. Try another name or clear the search.</p>
+            <p>{copy.empty}</p>
             <Button
               variant="secondary"
               onClick={() => {
@@ -96,7 +101,7 @@ export function CourseFinder({ courses }: { courses: CourseEntry[] }) {
                 search.current?.focus();
               }}
             >
-              Clear
+              {copy.clear}
             </Button>
           </div>
         ))}

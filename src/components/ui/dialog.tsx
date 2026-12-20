@@ -39,8 +39,8 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        // A plain ink tint, no backdrop blur: blurring the page drops frames on low-end Android.
-        "fixed inset-0 isolate z-50 bg-foreground/40 duration-(--dur-base) ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        // A plain ink tint, no backdrop blur: blurring the page drops frames on low-end Android. Dark mode dims with the page colour.
+        "fixed inset-0 isolate z-50 bg-foreground/40 duration-(--dur-base) ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-background/80",
         className
       )}
       {...props}

@@ -24,7 +24,7 @@ export function SeatGlyph({ variant = "filled", label, className, style }: { var
       <rect x="5" y="3" width="14" height="11" rx="4" fill={fill} stroke={color} strokeWidth="1.75" />
       <rect x="3" y="15.5" width="18" height="5" rx="2" fill={fill} stroke={color} strokeWidth="1.75" />
       {variant === "yours" && (
-        <path d="M8.75 8.5l2.25 2.25 4.25-4.25" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M8.75 8.5l2.25 2.25 4.25-4.25" fill="none" stroke="var(--card)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       )}
     </svg>
   );

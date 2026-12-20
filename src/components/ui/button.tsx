@@ -24,7 +24,8 @@ const buttonVariants = cva(
         // A tint of the ink, so the hover shows on the page and on cards alike.
         ghost:
           "text-foreground hover:bg-foreground/5 aria-expanded:bg-foreground/5",
-        destructive: "bg-destructive text-white hover:bg-destructive/90",
+        // White in light; dark ink on dark mode's light red (white there reads 2.4:1).
+        destructive: "bg-destructive text-primary-foreground hover:bg-destructive/90",
         link: "text-primary underline underline-offset-4 hover:decoration-2",
       },
       size: {

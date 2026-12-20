@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* Dark tokens exist (PRD §6.3) but stay opt-in via .dark until verified on screen (PRD §6.9 Should). */
+/* Dark tokens (PRD §6.3) apply under html.dark, set by Providers and by the theme script in layout.tsx before first paint. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -54,10 +54,10 @@
   --radius-card: 12px;
   --radius-chip: 9999px;
 
-  /* Popovers, sheets and toasts only; cards stay flat. Tinted with ink, not black. */
+  /* Popovers, sheets and toasts only; cards stay flat. Tinted with ink in light, black in dark (light ink would glow). */
   --shadow-popover:
-    0 1px 2px color-mix(in oklab, var(--foreground) 8%, transparent),
-    0 6px 16px -8px color-mix(in oklab, var(--foreground) 14%, transparent);
+    0 1px 2px var(--popover-shadow-near),
+    0 6px 16px -8px var(--popover-shadow-far);
 
   /* Motion, PRD §6.6 */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,7 +65,6 @@
   --ease-enter: cubic-bezier(0.2, 0, 0, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
-  --animate-hand-draw: hand-draw var(--dur-calm) var(--ease-out) both;
 }
 
 /* Type scale as utilities (--text-* theme values cannot set font-family); no weight synthesis, so no faux-bold serif. */
@@ -224,6 +223,9 @@
   --seat-filled: #1f3f96;
   --seat-empty: #8f887b;
 
+  --popover-shadow-near: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --popover-shadow-far: color-mix(in oklab, var(--foreground) 14%, transparent);
+
   --dur-instant: 90ms;
   --dur-fast: 160ms;
   --dur-base: 240ms;
@@ -267,6 +269,11 @@
   --unknown-glyph: #a6afbf;
   --seat-filled: #8ea7f2;
   --seat-empty: #687287;
+
+  --popover-shadow-near: rgb(0 0 0 / 0.4);
+  --popover-shadow-far: rgb(0 0 0 / 0.55);
+  /* Text selection: --primary at 35% over --background (see .dark ::selection). */
+  --selection: #3b4767;
 }
 
 @layer base {
@@ -276,6 +283,11 @@
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
+    /* Scrollbars and form controls follow the app theme, not the OS one. */
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   html,
   body {
@@ -285,7 +297,7 @@
     @apply bg-background text-foreground;
     line-height: 1.6;
   }
-  /* Exam-paper grid under layout.tsx's z-10 wrapper; at its darkest pixel --muted-foreground still reads 5.36:1. */
+  /* Exam-paper grid under layout.tsx's z-10 wrapper; on its strongest pixel --muted-foreground still reads 5.36:1 (dark: 6.77:1). */
   body::before {
     content: "";
     position: fixed;
@@ -300,9 +312,22 @@
     background-position: top center;
     mask-image: linear-gradient(to bottom, black, rgb(0 0 0 / 0.6) 50%, rgb(0 0 0 / 0.25));
   }
+  /* Light lines on a dark page look about twice as heavy (ΔL* 8.3 vs 4.8), so dark uses fainter tints for the same weight. */
+  .dark body::before {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--border) 34%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--border) 34%, transparent) 1px, transparent 1px),
+      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--input) 10%, transparent) 1px, transparent 0);
+  }
   ::selection {
     background-color: var(--accent);
     color: var(--accent-foreground);
+  }
+  /* Dark --accent sits too close to the page (1.3:1) to show a selection. This is --primary at 35% over --background:
+     2:1 against the page, text 7.8:1. Solid, because a color-mix fallback would put light text on full --primary. */
+  .dark ::selection {
+    background-color: var(--selection);
+    color: var(--foreground);
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
@@ -331,48 +356,9 @@
     stroke-dashoffset: 20;
   }
 }
-@keyframes seat-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-@keyframes seat-pulse {
-  50% {
-    transform: scale(1.15);
-  }
-}
-/* Hand-drawn marks: paths use pathLength="1" and stroke-dasharray: 1. */
-@keyframes hand-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 .glyph-draw {
   stroke-dasharray: 20;
   animation: glyph-draw var(--dur-base) var(--ease-enter) both;
-}
-
-/* Seat map, PRD §6.6 #12: seats appear in order once the map is in view, then the green seat pulses once (≤ 900 ms).
-   Seats are only hidden after <Reveal> arms the map, so the map stays visible without JavaScript, and never under
-   reduced motion, where the map would otherwise sit blank until scrolled into view. */
-@media (prefers-reduced-motion: no-preference) {
-  .seat-map[data-reveal="armed"] .seat {
-    opacity: 0;
-  }
-}
-.seat-map[data-reveal="in"] .seat {
-  animation: seat-in var(--dur-base) var(--ease-enter) both;
-  animation-delay: calc(var(--i) * 5ms);
-}
-.seat-map[data-reveal="in"] .seat-yours {
-  animation:
-    seat-in var(--dur-base) var(--ease-enter) both,
-    seat-pulse 200ms var(--ease-move);
-  animation-delay: calc(var(--i) * 5ms), 700ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -386,10 +372,7 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  /* Hand marks render fully drawn and the shimmer stands still; .reading-progress is already display: none here. */
-  .animate-hand-draw {
-    stroke-dashoffset: 0 !important;
-  }
+  /* The shimmer stands still; .reading-progress is already display: none here. */
   .shimmer::after {
     animation: none !important;
   }

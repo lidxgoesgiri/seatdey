@@ -1,5 +1,6 @@
 "use client";
 
+import { useApp } from "@/components/providers";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
@@ -9,32 +10,34 @@ export function TopBarMenu({
   open,
   onOpenChange,
   trigger,
-  note,
+  footer,
   children,
 }: {
   id: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   trigger: React.RefObject<HTMLButtonElement | null>;
-  note: string;
+  footer: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const { t } = useApp();
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         id={id}
         aria-describedby={undefined}
+        closeLabel={t.common.close}
         onCloseAutoFocus={(e) => {
           e.preventDefault();
           trigger.current?.focus();
         }}
       >
         <SheetHeader>
-          <SheetTitle>Menu</SheetTitle>
+          <SheetTitle>{t.common.header.menu}</SheetTitle>
         </SheetHeader>
         <ul className="-mx-3">{children}</ul>
         <Separator />
-        <p className="text-sm text-muted-foreground">{note}</p>
+        {footer}
       </SheetContent>
     </Sheet>
   );

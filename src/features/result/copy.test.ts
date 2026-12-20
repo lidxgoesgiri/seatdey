@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { Reason } from "@/contracts";
 import { checkProfile } from "@/engine";
 import { dataset, profile } from "@/engine/fixtures";
-import { fitsNote, formatDay, nextStep, outcomeCopy, reasonCounts } from "./copy";
+import { DICTIONARIES } from "@/i18n";
+import { engineText, fitsNote, formatDay, nextStep, nextStepParts, outcomeCopy, reasonCounts, splitTemplate } from "./copy";
 
 const reason = (status: Reason["status"], code: string): Reason => ({ area: "score", status, code, text: code });
+const pcm = DICTIONARIES.pcm;
 
 describe("result summary", () => {
   const noScore = [reason("pass", "UTME_OK"), reason("pass", "OLEVEL_OK"), reason("info", "SCORE_TARGET")];
@@ -22,8 +24,33 @@ describe("result summary", () => {
     expect(fitsNote(scored)).toBe("Meets published minimums — not an admission offer.");
   });
 
+  it("counts problems in the verdict line, one or many", () => {
+    expect(outcomeCopy("AT_RISK", [reason("risk", "A")])).toEqual({ label: "At risk", line: "You meet most minimums, but 1 thing needs attention." });
+    expect(outcomeCopy("DOES_NOT_FIT", [reason("fail", "A"), reason("fail", "B")])).toEqual({
+      label: "Does not fit",
+      line: "2 requirements not met. Here's what you can still change.",
+    });
+    expect(reasonCounts([reason("fail", "A"), reason("risk", "B"), reason("unknown", "C"), reason("pass", "D")])).toBe("1 not met · 2 to check · 1 met");
+  });
+
+  it("says the same in Pidgin, with the shared verdict words", () => {
+    expect(outcomeCopy("FITS", scored, pcm)).toEqual({ label: "E fit", line: "You reach the minimum wey dem publish for this course." });
+    expect(outcomeCopy("AT_RISK", [reason("risk", "A"), reason("risk", "B")], pcm)).toEqual({
+      label: "Risk dey",
+      line: "You reach most of the minimum, but 2 things need your attention.",
+    });
+    expect(outcomeCopy("CANT_TELL", [], pcm).label).toBe("We no sure");
+    expect(reasonCounts(noScore, pcm)).toBe("2 reach · We never check your UTME score");
+    expect(fitsNote(noScore, pcm)).toBe("Na only subjects and grades we check — e no be admission offer.");
+  });
+
   it("prints dates the way reason rows do", () => {
     expect(formatDay("2026-12-16")).toBe("16 Dec 2026");
+  });
+
+  it("splits a filled template around the one value a page styles", () => {
+    expect(splitTemplate("Yours: {score}, below {whose}", { whose: "UI's minimum" }, "score")).toEqual(["Yours: ", ", below UI's minimum"]);
+    expect(splitTemplate("Always confirm on {ibass}.", {}, "ibass")).toEqual(["Always confirm on ", "."]);
   });
 });
 
@@ -72,6 +99,35 @@ describe("next step for a score or O'level grade", () => {
   it("keeps the reason's own line when the engine's wording no longer matches", () => {
     const reworded: Reason = { area: "score", status: "fail", code: "SCORE_BELOW_POSTUTME", text: "TESTU needs a higher UTME score." };
     expect(nextStep(reworded, [], undefined, true)).toBe(reworded.text);
+    // The engine's sentences stay in English in every locale.
+    expect(nextStep(reworded, [], undefined, true, pcm)).toBe(reworded.text);
+    expect(nextStepParts(reworded, [], undefined, true)).toEqual([reworded.text]);
+  });
+
+  it("splits out the value the result page circles: the score or grade to aim for", () => {
+    const at = (code: keyof typeof below, othersFit: boolean) => {
+      const p = below[code];
+      const r = checkProfile(profile(p), dataset, { asOf: "2026-12-20" }).verdict.reasons.find((x) => x.code === code)!;
+      return nextStepParts(r, p.combo, undefined, othersFit);
+    };
+    expect(at("SCORE_BELOW_POSTUTME", false)).toEqual(["Aim for ", "200", " or more in UTME 2027."]);
+    expect(at("OLEVEL_GRADE_LOW", true)).toEqual([
+      "Get at least ",
+      "C6",
+      " in Mathematics at a resit (WAEC, NECO or GCE), or pick one of the courses below that your grades fit.",
+    ]);
+    expect(at("OLEVEL_REQUIRED_MISSING", false)).toEqual(["Add ", "Physics", " at a resit (WAEC, NECO or GCE)."]);
+  });
+
+  it("words each step in Pidgin around the engine's numbers, grades and subjects", () => {
+    const inPidgin = (code: keyof typeof below, othersFit: boolean) => {
+      const p = below[code];
+      const r = checkProfile(profile(p), dataset, { asOf: "2026-12-20" }).verdict.reasons.find((x) => x.code === code)!;
+      return nextStep(r, p.combo, undefined, othersFit, pcm);
+    };
+    expect(inPidgin("SCORE_BELOW_POSTUTME", true)).toBe("Try get 200 or more for UTME 2027, or pick one of the courses for down wey dey screen people with your score.");
+    expect(inPidgin("OLEVEL_GRADE_LOW", false)).toBe("Get at least C6 for Mathematics when you resit (WAEC, NECO or GCE).");
+    expect(inPidgin("OLEVEL_REQUIRED_MISSING", true)).toBe("Add Physics when you resit (WAEC, NECO or GCE), or pick one of the courses for down wey your grades fit.");
   });
 });
 
@@ -100,5 +156,64 @@ describe("next step for a missing UTME subject", () => {
 
   it("says add when fewer than three UTME subjects are chosen", () => {
     expect(nextStep(missing("physics"), ["biology", "chemistry"], nursing)).toBe("Add Physics to your UTME subjects before registration closes on 17 Jan 2027.");
+  });
+
+  it("circles the subject to add, even when a spare subject's name contains it", () => {
+    const sciences = { required: ["mathematics", "physics", "chemistry"], oneOf: [] };
+    expect(nextStepParts(missing("mathematics"), ["further-mathematics", "physics", "chemistry"], sciences)).toEqual([
+      "Replace Further Mathematics with ",
+      "Mathematics",
+      ` ${deadline}`,
+    ]);
+  });
+
+  it("keeps the deadline and the engine's own rule sentence in Pidgin", () => {
+    expect(nextStep(missing("physics"), ["biology", "chemistry", "economics"], nursing, false, pcm)).toBe(
+      "Comot Economics and put Physics for your UTME subjects before registration close on 17 Jan 2027.",
+    );
+    expect(nextStep(missing("physics"), ["biology", "chemistry"], nursing, false, pcm)).toBe("Add Physics to your UTME subjects before registration close on 17 Jan 2027.");
+    const pickOne: Reason = { area: "utme", status: "fail", code: "UTME_ONEOF_UNMET", text: "Choose 1 of Chemistry, Biology as your UTME subjects." };
+    expect(nextStep(pickOne)).toBe("Choose 1 of Chemistry, Biology as your UTME subjects before registration closes on 17 Jan 2027.");
+    expect(nextStep(pickOne, [], undefined, false, pcm)).toBe("Choose 1 of Chemistry, Biology as your UTME subjects. Do am before registration close on 17 Jan 2027.");
+  });
+});
+
+describe("the engine's sentences that state no rule", () => {
+  // From the engine itself, so a reworded sentence fails here instead of silently staying in English.
+  const run = (target: string, score?: number) =>
+    checkProfile(profile({ combo: ["biology", "chemistry", "physics"], target, score }), dataset, { asOf: "2026-12-20" });
+  const reasonText = (target: string, code: string) => run(target, 250).verdict.reasons.find((r) => r.code === code)!.text;
+  const why = (score: number | undefined, programmeId: string) => run("testu-nursing", score).alternatives.find((a) => a.programmeId === programmeId)!.why;
+
+  it("keeps every English sentence exactly as the engine wrote it", () => {
+    const texts = [
+      ...["testu-nodata", "nope", "testu-unverified", "testu-nursing"].flatMap((target) => run(target, 250).verdict.reasons.map((r) => r.text)),
+      ...[undefined, 250].flatMap((score) => run("testu-nursing", score).alternatives.map((a) => a.why)),
+    ];
+    for (const text of texts) expect(engineText(text)).toBe(text);
+  });
+
+  it("words them in Pidgin, the alternative's cut-off note included", () => {
+    expect(engineText(reasonText("testu-nodata", "NO_DATA"), pcm)).toBe(pcm.result.engine.noData);
+    expect(engineText(reasonText("nope", "UNKNOWN_PROGRAMME"), pcm)).toBe(pcm.result.engine.unknownProgramme);
+    expect(engineText(reasonText("testu-unverified", "VERIFY_SOURCE"), pcm)).toBe(pcm.result.engine.verifySource);
+    expect(engineText(why(undefined, "otheru-nursing"), pcm)).toBe("Subjects and grades reach the minimum wey dem publish.");
+    expect(engineText(why(250, "testu-physiology"), pcm)).toBe(
+      "Last cycle, im cut-off for TESTU low pass the one for your course (61 vs 70.5). E reach the minimum wey dem publish.",
+    );
+  });
+
+  it("leaves a rule line in English, also after the cut-off note", () => {
+    const rule = reasonText("testu-nursing", "SCORE_OK");
+    expect(engineText(rule, pcm)).toBe(rule);
+    expect(engineText(`Lower cut-off last cycle at TESTU (61 vs 70.5). ${rule}`, pcm)).toBe(
+      `Last cycle, im cut-off for TESTU low pass the one for your course (61 vs 70.5). ${rule}`,
+    );
+  });
+
+  it("puts the no-data note in Pidgin as the next step", () => {
+    const noData = run("testu-nodata").verdict.reasons[0];
+    expect(nextStep(noData)).toBe(noData.text);
+    expect(nextStep(noData, [], undefined, false, pcm)).toBe(pcm.result.engine.noData);
   });
 });

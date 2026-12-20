@@ -5,7 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ProfileSchema } from "@/contracts";
+import { useApp } from "@/components/providers";
 import { ErrorState } from "@/components/site/error-state";
+import { RoughMark } from "@/components/site/rough-mark";
+import { ScrambleText } from "@/components/site/scramble-text";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +16,7 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import type { Dataset } from "@/engine";
+import { formatTemplate, type Dictionary } from "@/i18n";
 import { findProgramme, subjectName } from "@/lib/catalog";
 import { decodeShare, encodeShare } from "@/lib/share";
 import { cn } from "@/lib/utils";
@@ -21,6 +25,7 @@ import {
   draftFromParse,
   emptyDraft,
   entryStepAfterParse,
+  errorText,
   firstOpenStep,
   foundNoCourse,
   fromProfile,
@@ -30,6 +35,7 @@ import {
   STEPS,
   toProfile,
   validateStep,
+  warningText,
   withDefaultRows,
   type Draft,
   type StepError,
@@ -41,17 +47,22 @@ import { DRAFT_KEY, EXAMPLE_MESSAGE as EXAMPLE, readSession, TEXT_HANDOFF_KEY, w
 
 type View = { mode: "start" | "text" | "steps"; step: number };
 type ParseInfo = { provider: string; unresolved: string[]; warnings: string[] };
-type ReadError = { message: string; tone?: "risk"; retry?: boolean; retryAfter?: number };
+// Words are looked up when shown, so a language switch rewords an error already on screen. `server`: the server's own
+// message for a code without words here.
+type ReadError = { key: keyof Dictionary["check"]["read"]["errors"]; seconds?: string; server?: string; tone?: "risk"; retry?: boolean; retryAfter?: number };
 
-const QUESTIONS = ["", "What do you want to study?", "Which UTME subjects will you write?", "What are your O'level grades?", "Have you written UTME yet?", "Check your answers"];
+// The question for each step, 1 to 5.
+const QUESTIONS = ["course", "subjects", "olevel", "score", "review"] as const;
 const MAX_TEXT = 1000;
 // Who read the message, by /api/parse provider name. The result itself always comes from the engine (ADR 0001).
+// SeatDey's own reader ("rules") is named in the dictionary.
 const READERS = new Map([
-  ["rules", "SeatDey’s rules reader"],
   ["gemini", "Google Gemini"],
   ["google", "Google Gemini"],
   ["groq", "Groq"],
 ]);
+
+const quoted = (items: string[]) => items.map((u) => `“${u}”`).join(", ");
 
 function savedDraft(): Draft | undefined {
   try {
@@ -89,6 +100,8 @@ export function CheckFlow({ data }: { data: Dataset }) {
 
 function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
   const router = useRouter();
+  const { t } = useApp();
+  const copy = t.check.flow;
   const [initial] = useState(() => {
     const url = new URL(initialHref);
     return { view: viewFromUrl(url), fragment: decodeShare(url.hash) };
@@ -110,7 +123,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
   // The draft as the message was read, so the review can tell read answers from the candidate's own.
   const [parsedDraft, setParsedDraft] = useState<Draft | null>(null);
   const [message, setMessage] = useState("");
-  const [notice, setNotice] = useState("");
+  const [timedOut, setTimedOut] = useState(false);
   const [dir, setDir] = useState<"forward" | "back">("forward");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -170,7 +183,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
   function onSubmit() {
     const parsed = ProfileSchema.safeParse(toProfile(draft));
     if (!parsed.success) {
-      setErrors([{ field: "review", message: "Something is missing. Check each answer." }]);
+      setErrors([{ field: "review" }]);
       return;
     }
     router.push(`/r#${encodeShare({ v: 1, dataVersion: data.dataVersion, profile: parsed.data })}`);
@@ -187,7 +200,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
 
   function onTimeout(text: string) {
     setMessage(text);
-    setNotice("This is taking too long, so we've opened the form. Your message is below for reference.");
+    setTimedOut(true);
     navigate({ mode: "steps", step: 1 });
   }
 
@@ -203,22 +216,35 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="flex items-center justify-between gap-3">
         <Button variant="ghost" onClick={() => window.history.back()} className="-ml-3 px-3">
-          <ArrowLeft aria-hidden /> Back
+          <ArrowLeft aria-hidden /> {copy.back}
         </Button>
-        <span className="font-mono text-xs tabular-nums text-muted-foreground">
-          Step {step} of {STEPS}
-        </span>
+        <span className="font-mono text-xs tabular-nums text-muted-foreground">{formatTemplate(copy.stepOf, { step, total: STEPS })}</span>
       </div>
       <Progress value={(step / STEPS) * 100} aria-hidden className="mt-2" />
 
       <h1 ref={headingRef} tabIndex={-1} className="mt-6 text-title outline-none sm:text-[1.75rem]">
-        {step === STEPS && parseInfo ? "Check what we understood" : QUESTIONS[step]}
+        {/* Keyed by step, so each new question types itself in. */}
+        <ScrambleText
+          key={step}
+          parts={
+            step === STEPS && parseInfo
+              ? [{ text: copy.reviewTitle.before }, { text: copy.reviewTitle.marked, mark: { kind: "underline", tone: "primary", delayMs: 200 } }]
+              : [{ text: t.check.questions[QUESTIONS[step - 1]] }]
+          }
+        />
       </h1>
 
-      {notice && step < STEPS && <p className="mt-3 rounded-inset border border-risk-glyph/45 bg-risk-bg p-3 text-sm text-risk">{notice}</p>}
+      {timedOut && step < STEPS && <p className="mt-3 rounded-inset border border-risk-glyph/45 bg-risk-bg p-3 text-sm text-risk">{copy.timedOut}</p>}
       {step === 3 && twoExams && (
         <Alert variant="risk" role="note" className="mt-3">
-          <AlertDescription>Your message mentions more than one exam. Put each exam’s grades in its own sitting before you continue.</AlertDescription>
+          <AlertDescription>
+            {copy.twoExams.before}
+            {/* Inline (multiline) so the full stop after it can't wrap to a line of its own; nowrap keeps one circle. */}
+            <RoughMark kind="circle" tone="risk" delayMs={300} multiline className="whitespace-nowrap">
+              {copy.twoExams.marked}
+            </RoughMark>
+            {copy.twoExams.after}
+          </AlertDescription>
         </Alert>
       )}
       {parseInfo && parsedDraft && step === entry && step < STEPS && (
@@ -232,20 +258,20 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
       {message && (
         // Open wherever answers must be checked against what was typed: the review, and the split into sittings.
         <details open={!!parseInfo && (step === STEPS || (step === 3 && twoExams))} className="mt-3 rounded-card border bg-card px-4 py-1 text-sm">
-          <summary className="min-h-11 cursor-pointer content-center font-medium">Your message</summary>
+          <summary className="min-h-11 cursor-pointer content-center font-medium">{copy.yourMessage}</summary>
           <blockquote className="mb-3 mt-1 whitespace-pre-wrap rounded-inset bg-background p-3">{message}</blockquote>
         </details>
       )}
 
       {errors.length > 0 && (
         <Alert ref={summaryRef} tabIndex={-1} variant="fail" className="mt-4 outline-none">
-          <AlertTitle>There is a problem</AlertTitle>
+          <AlertTitle>{copy.problem}</AlertTitle>
           <AlertDescription>
             <ul className="mt-1 list-disc pl-5">
               {errors.map((e) => (
                 <li key={e.field}>
                   <a href={`#${e.field}`} className="font-medium underline underline-offset-4">
-                    {e.message}
+                    {errorText(e.field, t.check.errors)}
                   </a>
                 </li>
               ))}
@@ -271,7 +297,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
           <Review
             draft={draft}
             parsed={parsedDraft}
-            course={found ? `${found.programme.name}, ${found.institution.shortName}` : "Not chosen"}
+            course={found ? `${found.programme.name}, ${found.institution.shortName}` : t.check.review.notChosen}
             parseInfo={parseInfo}
             onChange={(s) => navigate({ mode: "steps", step: s })}
           />
@@ -280,7 +306,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
 
       <div className="sticky bottom-0 z-20 -mx-4 mt-8 border-t border-border bg-background px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
         <Button size="cta" onClick={step === STEPS ? onSubmit : onContinue} className="w-full sm:w-auto">
-          {step === STEPS ? "Check my course" : "Continue"}
+          {step === STEPS ? copy.submit : copy.continue}
         </Button>
       </div>
     </div>
@@ -288,38 +314,47 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
 }
 
 function Start({ headingRef, onSteps, onText }: { headingRef: React.RefObject<HTMLHeadingElement | null>; onSteps: () => void; onText: () => void }) {
+  const copy = useApp().t.check.start;
   const card =
     "flex min-h-[72px] w-full items-start gap-4 rounded-card border border-input bg-card p-5 text-left transition-[background-color,border-color,transform] duration-(--dur-fast) ease-out hover:border-primary hover:bg-accent active:scale-[0.99]";
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <h1 ref={headingRef} tabIndex={-1} className="text-title outline-none sm:text-[1.75rem]">
-        How do you want to start?
+        <ScrambleText text={copy.title} />
       </h1>
       <div className="mt-6 space-y-3">
         <button type="button" onClick={onText} className={cn(card, "border-2 border-primary")}>
           <MessageSquareText aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
           <span>
             <span className="flex flex-wrap items-center gap-2 font-medium">
-              Type it in English or Pidgin <Badge variant="primary">Fastest</Badge>
+              {copy.text} <Badge variant="primary">{copy.fastest}</Badge>
             </span>
-            <span className="mt-1 block text-muted-foreground">One message with your grades and course. We fill the form, you check it. Needs internet.</span>
+            <span className="mt-1 block text-muted-foreground">{copy.textHint}</span>
           </span>
         </button>
         <button type="button" onClick={onSteps} className={card}>
           <ListChecks aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
           <span>
-            <span className="block font-medium">Answer step by step</span>
-            <span className="mt-1 block text-muted-foreground">5 short steps, about 2 minutes. Keeps working if your data drops.</span>
+            <span className="block font-medium">{copy.steps}</span>
+            <span className="mt-1 block text-muted-foreground">{copy.stepsHint}</span>
           </span>
         </button>
       </div>
-      <h2 className="mt-8 text-subheading">You&apos;ll need</h2>
+      <h2 className="mt-8 text-subheading">
+        <ScrambleText text={copy.needTitle} />
+      </h2>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-        <li>Your 3 UTME subjects (besides English)</li>
-        <li>Your WAEC, NECO or NABTEB grades, or &ldquo;awaiting result&rdquo;</li>
-        <li>Your UTME score, if you&apos;ve written it</li>
+        <li>{copy.needSubjects}</li>
+        <li>{copy.needGrades}</li>
+        <li>{copy.needScore}</li>
       </ul>
-      <p className="mt-6 text-sm">We never ask for your name, phone number or JAMB registration number.</p>
+      <p className="mt-6 text-sm">
+        {copy.privacy.before}
+        <RoughMark kind="underline" tone="primary" delayMs={200}>
+          {copy.privacy.marked}
+        </RoughMark>
+        {copy.privacy.after}
+      </p>
     </div>
   );
 }
@@ -335,15 +370,18 @@ function TextMode({
   onTimeout: (text: string) => void;
   onSteps: () => void;
 }) {
+  const { t } = useApp();
+  const copy = t.check.text;
   const [handoff] = useState(() => readSession(TEXT_HANDOFF_KEY));
   const [text, setText] = useState(handoff ?? "");
   const [state, setState] = useState<"idle" | "reading" | "slow">("idle");
   const [error, setError] = useState<ReadError | null>(null);
+  const labels: Record<string, string | undefined> = copy.exampleLabels;
 
   async function read(message = text) {
     setError(null);
-    if (!message.trim()) return setError({ message: "Type or paste your results first." });
-    if (!navigator.onLine) return setError({ message: "Reading a message needs internet. Step by step works offline.", retry: true });
+    if (!message.trim()) return setError({ key: "empty" });
+    if (!navigator.onLine) return setError({ key: "offline", retry: true });
     setState("reading");
     const controller = new AbortController();
     const slow = setTimeout(() => setState("slow"), 6000);
@@ -360,18 +398,24 @@ function TextMode({
       if (res.status === 429) {
         const after = res.headers.get("retry-after");
         setError({
-          message: `Too many messages from this network. Try again in ${after ?? "a few"} seconds, or answer step by step.`,
+          ...(after ? { key: "rateLimited", seconds: after } : { key: "rateLimitedSoon" }),
           tone: "risk",
           retry: true,
           retryAfter: Number(after) || 0,
         });
       } else if (res.status === 422) {
         // Reading the same text again finds nothing again, so this one offers no retry.
-        setError({ message: "We couldn't find any subjects or grades. Try 'B3 maths, C4 english', or answer step by step." });
-      } else setError({ message: body?.error?.message ?? "Something went wrong reading your message. Answer step by step instead.", retry: body?.error?.retryable !== false });
+        setError({ key: "unreadable" });
+      } else {
+        const code = body?.error?.code;
+        setError({
+          ...(code === "TOO_LARGE" || code === "INTERNAL" ? { key: code } : { key: "failed", server: body?.error?.message }),
+          retry: body?.error?.retryable !== false,
+        });
+      }
     } catch {
       if (controller.signal.aborted) return onTimeout(message);
-      setError({ message: "We couldn't reach SeatDey. Check your connection, or answer step by step.", retry: true });
+      setError({ key: "network", retry: true });
     } finally {
       clearTimeout(slow);
       clearTimeout(abort);
@@ -395,14 +439,14 @@ function TextMode({
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <h1 ref={headingRef} tabIndex={-1} className="text-title outline-none sm:text-[1.75rem]">
-        Paste or type your results
+        <ScrambleText text={copy.title} />
       </h1>
-      <p className="mt-3 rounded-inset border border-risk-glyph/45 bg-risk-bg p-3 text-sm text-risk">Don&apos;t include your name, phone number or JAMB registration number.</p>
+      <p className="mt-3 rounded-inset border border-risk-glyph/45 bg-risk-bg p-3 text-sm text-risk">{copy.privacy}</p>
       <label htmlFor="message" className="mt-6 block font-medium">
-        Your results, in English or Pidgin
+        {copy.label}
       </label>
       <p id="message-hint" className="text-sm text-muted-foreground">
-        Example: <span lang="pcm">{EXAMPLE}</span>
+        {copy.example} <span lang="pcm">{EXAMPLE}</span>
       </p>
       <textarea
         id="message"
@@ -419,14 +463,14 @@ function TextMode({
       />
       <div className="mt-1 flex items-center justify-between text-sm text-muted-foreground">
         <button type="button" onClick={() => setText(EXAMPLE)} className="min-h-11 font-medium text-primary underline-offset-4 hover:underline">
-          Use this example
+          {copy.useExample}
         </button>
         <span id="message-count" className="font-mono tabular-nums">
           {text.length}/{MAX_TEXT}
         </span>
       </div>
       <p id="more-examples" className="mt-2 text-sm text-muted-foreground">
-        More examples:
+        {copy.moreExamples}
       </p>
       <div role="group" aria-labelledby="more-examples" className="mt-2 flex flex-wrap gap-2">
         {EXAMPLE_MESSAGES.map((m) => (
@@ -436,7 +480,7 @@ function TextMode({
             onClick={() => setText(m.text)}
             className="inline-flex min-h-11 items-center rounded-chip border border-input bg-card px-3.5 text-sm font-medium transition-[background-color,border-color,transform] duration-(--dur-fast) ease-out hover:border-primary hover:bg-accent active:scale-[0.97]"
           >
-            {m.label}
+            {labels[m.id] ?? m.label}
           </button>
         ))}
       </div>
@@ -444,37 +488,37 @@ function TextMode({
         <div className="mt-4">
           <ErrorState
             tone={error.tone}
-            title="We couldn't read that"
-            message={error.message}
+            title={t.check.read.errorTitle}
+            message={error.server ?? formatTemplate(t.check.read.errors[error.key], { seconds: error.seconds ?? "" })}
             onRetry={error.retry ? () => void read() : undefined}
             retryAfterSeconds={error.retryAfter}
             fallback={
               <Button variant="link" onClick={onSteps} className="px-1">
-                Answer step by step
+                {t.check.start.steps}
               </Button>
             }
           />
         </div>
       )}
       <p role="status" className="mt-3 min-h-6 text-sm">
-        {state === "reading" && "Reading your message…"}
+        {state === "reading" && t.check.read.reading}
         {state === "slow" && (
           <>
-            Still reading…{" "}
+            {t.check.read.still}{" "}
             <button type="button" onClick={onSteps} className="font-medium text-primary underline underline-offset-4">
-              You can answer step by step instead.
+              {t.check.read.slowSteps}
             </button>
           </>
         )}
       </p>
       <Button size="cta" onClick={() => read()} disabled={state !== "idle"} aria-busy={state !== "idle"} className="mt-2 w-full disabled:opacity-80 sm:w-auto">
         {state !== "idle" && <Spinner aria-hidden className="size-5" />}
-        {state === "idle" ? "Read my message" : "Reading…"}
+        {state === "idle" ? t.check.read.submit : t.check.read.busy}
       </Button>
       <p className="mt-6 text-sm text-muted-foreground">
-        Prefer to choose from lists?{" "}
+        {copy.preferLists}{" "}
         <button type="button" onClick={onSteps} className="font-medium text-primary underline underline-offset-4">
-          Answer step by step
+          {t.check.start.steps}
         </button>
       </p>
     </div>
@@ -494,19 +538,21 @@ function Review({
   parseInfo: ParseInfo | null;
   onChange: (step: number) => void;
 }) {
+  const { t } = useApp();
+  const copy = t.check.review;
   const now = reviewValues(draft);
   const read = parseInfo && parsed ? reviewValues(parsed) : undefined;
   const rows: [string, React.ReactNode, number, keyof typeof now][] = [
-    ["Course", course, 1, "course"],
-    ["UTME subjects", ["English Language", ...draft.combination.map(subjectName)].join(", "), 2, "subjects"],
+    [copy.course, course, 1, "course"],
+    [copy.subjects, ["English Language", ...draft.combination.map(subjectName)].join(", "), 2, "subjects"],
     [
-      "O'level",
+      copy.olevel,
       draft.sittings.map((s, i) => (
         <span key={i} className="block">
           {s.exam}:{" "}
           {Object.entries(s.grades).map(([subject, g]) => (
             <span key={subject} className="mr-2 inline-block whitespace-nowrap">
-              {subjectName(subject)} <span className="font-mono font-semibold">{g === "awaiting" ? "awaiting" : g}</span>
+              {subjectName(subject)} <span className="font-mono font-semibold">{g === "awaiting" ? copy.awaiting : g}</span>
             </span>
           ))}
         </span>
@@ -514,17 +560,17 @@ function Review({
       3,
       "olevel",
     ],
-    ["UTME score", draft.scoreStatus === "written" ? <span className="font-mono font-semibold">{draft.score}</span> : "Not provided", 4, "score"],
+    [copy.score, draft.scoreStatus === "written" ? <span className="font-mono font-semibold">{draft.score}</span> : copy.notProvided, 4, "score"],
   ];
   return (
     <div className="space-y-4">
       {parseInfo?.warnings.length ? (
         <Alert variant="risk" role="note">
-          <AlertTitle>Check this</AlertTitle>
+          <AlertTitle>{copy.checkThis}</AlertTitle>
           <AlertDescription>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               {parseInfo.warnings.map((w, i) => (
-                <li key={i}>{w}</li>
+                <li key={i}>{warningText(w, t.check.warnings)}</li>
               ))}
             </ul>
           </AlertDescription>
@@ -532,57 +578,69 @@ function Review({
       ) : null}
       {parseInfo?.unresolved.length ? (
         <Alert variant="risk" role="note">
-          <AlertTitle>We couldn&apos;t read everything</AlertTitle>
-          <AlertDescription>
-            We couldn&apos;t read: {parseInfo.unresolved.map((u) => `“${u}”`).join(", ")}. Use Change to fix any answer.
-          </AlertDescription>
+          <AlertTitle>{copy.unreadTitle}</AlertTitle>
+          <AlertDescription>{formatTemplate(copy.unread, { items: quoted(parseInfo.unresolved) })}</AlertDescription>
         </Alert>
       ) : null}
       {parseInfo && (
         <div className="text-sm text-muted-foreground">
-          <p>Read from your message by {READERS.get(parseInfo.provider) ?? parseInfo.provider}.</p>
-          <p>Check each answer. Your result comes from published rules, not from AI.</p>
+          <p>{formatTemplate(copy.readBy, { reader: parseInfo.provider === "rules" ? copy.rulesReader : (READERS.get(parseInfo.provider) ?? parseInfo.provider) })}</p>
+          <p>{copy.notAi}</p>
         </div>
       )}
       <dl className="divide-y divide-border rounded-card border bg-card px-5">
         {rows.map(([label, value, s, key]) => {
           const tag = read && provenance(read[key], now[key]);
           return (
-            <div key={label} className="flex items-start justify-between gap-3 py-3">
+            <div key={key} className="flex items-start justify-between gap-3 py-3">
               <div className="min-w-0">
                 <dt className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
                   {label}
-                  {tag && <Badge variant="muted">{tag}</Badge>}
+                  {/* A highlighter over what was read: the answers to check against the message first. */}
+                  {tag === "read" ? (
+                    <Badge variant="muted" className="text-foreground">
+                      <RoughMark kind="highlight" tone="primary" delayMs={150 * s}>
+                        {copy.tags.read}
+                      </RoughMark>
+                    </Badge>
+                  ) : (
+                    tag && <Badge variant="muted">{copy.tags[tag]}</Badge>
+                  )}
                 </dt>
                 <dd className="mt-1 break-words">{value}</dd>
               </div>
               <button type="button" onClick={() => onChange(s)} className="inline-flex min-h-11 shrink-0 items-center px-1 text-sm font-medium text-primary underline-offset-4 hover:underline">
-                Change<span className="sr-only"> {label.toLowerCase()}</span>
+                {copy.change}
+                <span className="sr-only"> {label.toLowerCase()}</span>
               </button>
             </div>
           );
         })}
       </dl>
-      <p className="text-sm text-muted-foreground">Your answers stay on this device. Nothing is saved.</p>
+      <p className="text-sm text-muted-foreground">{copy.local}</p>
     </div>
   );
 }
 
 /** What a read message left open, on the step the flow opened at. The review lists the warnings and unread parts again. */
 function ReadNotice({ warnings, unresolved, noCourse }: { warnings: string[]; unresolved: string[]; noCourse: boolean }) {
+  const { t } = useApp();
+  const copy = t.check.review;
   if (!warnings.length && !unresolved.length && !noCourse) return null;
   return (
     <Alert variant="risk" role="note" className="mt-3">
-      <AlertTitle>Check this</AlertTitle>
+      <AlertTitle>{copy.checkThis}</AlertTitle>
       <AlertDescription>
         <ul className="mt-1 list-disc space-y-1 pl-5">
           {warnings.map((w, i) => (
-            <li key={i}>{w}</li>
+            <li key={i}>{warningText(w, t.check.warnings)}</li>
           ))}
-          {unresolved.length > 0 && <li>We couldn&apos;t read: {unresolved.map((u) => `“${u}”`).join(", ")}.</li>}
+          {unresolved.length > 0 && <li>{formatTemplate(copy.unreadShort, { items: quoted(unresolved) })}</li>}
           {noCourse && (
             <li>
-              We couldn’t find a course we cover in your message. Pick it below, or <Link href="/sources">see what we cover</Link>.
+              {copy.noCourse.before}
+              <Link href="/sources">{copy.noCourse.link}</Link>
+              {copy.noCourse.after}
             </li>
           )}
         </ul>

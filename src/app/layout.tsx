@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Instrument_Serif } from "next/font/google";
+import { Providers } from "@/components/providers";
 import { OfflineBanner } from "@/components/site/offline-banner";
 import { SiteFooter } from "@/components/site/site-footer";
 import { TopBar } from "@/components/site/top-bar";
-import { Toaster } from "@/components/ui/sonner";
+import { SkipLink } from "@/components/site/top-bar-client";
+import { loadDataset } from "@/data/load";
+import { requirementStatus, sourcesRead } from "@/lib/catalog";
 import "./globals.css";
 
 // One superfamily built to keep look-alike characters apart (grades like B3, C6, E8). PRD §6.3.
@@ -41,27 +44,47 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f8f6f1", viewportFit: "cover" };
+// The light --background: the app is light whatever the OS says until the visitor picks dark, and Providers then sets
+// the dark one, so the browser bar always matches the page.
+export const viewport: Viewport = {
+  themeColor: "#f8f6f1",
+  viewportFit: "cover",
+};
+
+// Paints a stored dark theme before first paint (same key as Providers, which keeps html.dark in sync after hydration).
+// The stylesheet loads before this inline script runs, so the browser bar takes the dark --background from it.
+const THEME_SCRIPT = `try{if(localStorage.getItem("seatdey.theme")==="dark"){var d=document.documentElement,m=document.querySelector('meta[name="theme-color"]');d.classList.add("dark");if(m)m.content=getComputedStyle(d).getPropertyValue("--background").trim()||m.content}}catch(e){}`;
+
+/** The footer's coverage numbers, counted here on the server; SiteFooter is a client component so it can follow the language. */
+function footerFacts() {
+  const data = loadDataset();
+  const statuses = data.institutions.flatMap((i) => i.programmes).map((p) => requirementStatus(p.requirement));
+  return {
+    readOn: sourcesRead(data),
+    verified: statuses.filter((s) => s === "Verified").length,
+    total: statuses.filter((s) => s !== "Can't tell").length,
+  };
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} ${atkinsonMono.variable} ${instrumentSerif.variable} antialiased`}>
+    // The theme script and Providers change html's class and lang after the server render.
+    <html lang="en" suppressHydrationWarning className={`${atkinson.variable} ${atkinsonMono.variable} ${instrumentSerif.variable} antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         {/* Above the body::before grid in globals.css. */}
         <div className="relative z-10 flex min-h-dvh flex-col">
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-control focus:bg-foreground focus:px-4 focus:text-sm focus:text-background"
-          >
-            Skip to content
-          </a>
-          <TopBar />
-          <OfflineBanner />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <Toaster position="bottom-right" />
+          <Providers>
+            <SkipLink />
+            <TopBar />
+            <OfflineBanner />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter {...footerFacts()} />
+          </Providers>
         </div>
       </body>
     </html>

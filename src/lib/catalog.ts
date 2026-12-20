@@ -45,14 +45,6 @@ export function requirementStatus(r: Requirement | null): RequirementStatus {
   return verifiedSource(r.utme.source) && verifiedSource(r.olevel.source) ? "Verified" : "One source";
 }
 
-/** Plain-language meaning of each status, with what the candidate should do about it. */
-export const STATUS_MEANING: Record<RequirementStatus, string> = {
-  Verified: "Two official sources say the same thing.",
-  "One source": "Only one official source confirmed it. Check JAMB IBASS before you register.",
-  "Sources disagree": "Official sources say different things, so we can't say for sure. Check JAMB IBASS and the university's website.",
-  "Can't tell": "We couldn't confirm this course's requirements yet, so we don't judge it. Check JAMB IBASS.",
-};
-
 export function findProgramme(data: Dataset, id: string) {
   for (const institution of data.institutions) {
     const programme = institution.programmes.find((p) => p.id === id);

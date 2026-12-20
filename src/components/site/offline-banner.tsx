@@ -2,6 +2,7 @@
 
 import { WifiOff } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { useApp } from "@/components/providers";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 
 const subscribe = (onChange: () => void) => {
@@ -16,6 +17,7 @@ const subscribe = (onChange: () => void) => {
 /** The engine and data are already on the page, so a dropped connection doesn't stop a check (PRD §5.6). */
 export function OfflineBanner() {
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
+  const { t } = useApp();
   return (
     <div role="status" aria-live="polite">
       {!online && (
@@ -23,7 +25,7 @@ export function OfflineBanner() {
           {/* No role="alert": the polite status region above announces it without interrupting. */}
           <Alert variant="unknown" role={undefined}>
             <WifiOff aria-hidden />
-            <AlertTitle>You&apos;re offline. Checks still work on this page.</AlertTitle>
+            <AlertTitle>{t.common.offline}</AlertTitle>
           </Alert>
         </div>
       )}

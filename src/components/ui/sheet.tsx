@@ -27,13 +27,15 @@ function SheetClose({
 function SheetContent({
   className,
   children,
+  closeLabel = "Close",
   ...props
-}: React.ComponentProps<typeof SheetPrimitive.Content>) {
+}: React.ComponentProps<typeof SheetPrimitive.Content> & { closeLabel?: string }) {
   return (
     <SheetPrimitive.Portal>
       <SheetPrimitive.Overlay
         data-slot="sheet-overlay"
-        className="fixed inset-0 z-50 bg-foreground/40 duration-(--dur-base) ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
+        // An ink tint would lighten a dark page, so dark mode dims with the page colour instead.
+        className="fixed inset-0 z-50 bg-foreground/40 duration-(--dur-base) ease-out data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-background/80"
       />
       <SheetPrimitive.Content
         data-slot="sheet-content"
@@ -52,7 +54,7 @@ function SheetContent({
             className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 text-muted-foreground hover:text-foreground"
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{closeLabel}</span>
           </Button>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
