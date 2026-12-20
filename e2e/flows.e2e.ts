@@ -122,3 +122,26 @@ test("alternatives are split into one tab per result, Show all lists a whole tab
   await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   await expect(alternatives).toHaveCount(Math.min(await count(tabs.first()), 6));
 });
+
+test("a message naming two exams is held on the O'level step until the grades are split or said to be one sitting", async ({ page }) => {
+  await page.goto("/check?mode=text");
+  await page
+    .getByLabel("Your results, in English or Pidgin")
+    .fill("WAEC: English B2, Mathematics A1, Physics B3. NECO: Chemistry B2, Biology A1. UTME subjects: Physics, Chemistry, Biology. I scored 290 in UTME. I want to study Medicine at OAU.");
+  await page.getByRole("button", { name: "Read my message" }).click();
+
+  await expect(page.getByRole("heading", { name: "What are your O'level grades?" })).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("link", { name: /Move the second exam’s grades to a second sitting/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What are your O'level grades?" })).toBeVisible();
+
+  // Held after a reload too: the draft keeps the hold.
+  await page.reload();
+  await expect(page.getByRole("button", { name: "They’re all from one sitting" })).toBeVisible();
+
+  await page.getByRole("button", { name: "They’re all from one sitting" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Have you written UTME yet?" })).toBeVisible();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Check your answers" })).toBeVisible();
+});

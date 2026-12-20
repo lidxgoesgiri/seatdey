@@ -100,6 +100,47 @@ describe("check draft", () => {
     expect(entryStepAfterParse(read.warnings, emptyDraft())).toBe(1);
   });
 
+  it("holds a two-exam message on the O'level step until its grades are split or said to be one sitting", async () => {
+    const text =
+      "WAEC: English B2, Mathematics A1, Physics B3. NECO: Chemistry B2, Biology A1. UTME subjects: Physics, Chemistry, Biology. I scored 290 in UTME. I want to study Medicine at OAU.";
+    const read = await parseProfile(text, { adapters: [], institutions: loadDataset().institutions });
+    const merged = draftFromParse(read.profile, read.warnings);
+    expect(merged.examsToSplit).toBe(true);
+    // Held: no review, no result, whatever step the URL asks for.
+    expect(validateStep(3, merged).map((e) => e.field)).toContain("sittings");
+    expect(firstOpenStep(merged)).toBe(3);
+    // Survives a reload: the draft is stored as JSON.
+    expect(firstOpenStep(JSON.parse(JSON.stringify(merged)) as Draft)).toBe(3);
+
+    // An empty second sitting splits nothing.
+    const empty: Draft = { ...merged, sittings: [...merged.sittings, { exam: "NECO", grades: {} }] };
+    expect(validateStep(3, empty).map((e) => e.field)).toContain("sittings");
+
+    // Split: chemistry and biology move to a NECO sitting, and the one-sitting rule now decides.
+    const { chemistry, biology, ...waec } = merged.sittings[0].grades;
+    const split: Draft = { ...merged, sittings: [{ exam: "WAEC", grades: waec }, { exam: "NECO", grades: { chemistry, biology } }] };
+    expect(validateStep(3, split)).toEqual([]);
+    expect(firstOpenStep(split)).toBe(STEPS);
+    expect(toProfile(split).olevel.sittings).toHaveLength(2);
+
+    // Or the candidate says they are one sitting (an exam named twice, or a slip).
+    expect(validateStep(3, { ...merged, examsToSplit: false })).toEqual([]);
+    expect(errorText("sittings")).toMatch(/second sitting/);
+    expect(errorText("sittings", pcm.errors)).toMatch(/second sitting/);
+
+    // Two WAEC years are two sittings too; a message with one exam is not held.
+    const years = await parseProfile("WAEC 2024: English C4, Maths B3. WAEC 2025: Biology B2, Chemistry C5, Physics C6. JAMB: physics, chemistry, biology. Medicine for OAU.", {
+      adapters: [],
+      institutions: loadDataset().institutions,
+    });
+    expect(draftFromParse(years.profile, years.warnings).examsToSplit).toBe(true);
+    const one = await parseProfile("WAEC: English C4, Maths B3, Biology B2, Chemistry C5, Physics C6. JAMB: physics, chemistry, biology. Medicine for OAU.", {
+      adapters: [],
+      institutions: loadDataset().institutions,
+    });
+    expect(draftFromParse(one.profile, one.warnings).examsToSplit).toBe(false);
+  });
+
   it("tells a message that names no course we cover from one that names a course but not its school", async () => {
     const noCourse = async (text: string) => {
       const read = await parseProfile(text, { adapters: [], institutions: loadDataset().institutions });

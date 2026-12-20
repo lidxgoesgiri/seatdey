@@ -14,6 +14,8 @@ export type Draft = {
   sittings: DraftSitting[];
   scoreStatus: "planned" | "written";
   score: string;
+  /** A read message named two exams but its grades sit in one sitting: held until split, or said to be one sitting. */
+  examsToSplit?: boolean;
 };
 /** A field that needs an answer; errorText words it when shown, so a language switch rewords errors on screen. */
 export type StepError = { field: string };
@@ -67,7 +69,10 @@ export function validateStep(step: number, d: Draft): StepError[] {
     case 3: {
       const rows = d.sittings.flatMap((s, i) => Object.entries(s.grades).map(([subject, grade]) => ({ i, subject, grade })));
       if (!rows.length) return [{ field: "olevel" }];
-      return rows.filter((r) => !r.grade).map((r) => ({ field: `grade-${r.i}-${r.subject}` }));
+      const missing = rows.filter((r) => !r.grade).map((r) => ({ field: `grade-${r.i}-${r.subject}` }));
+      // Merged into one sitting, two exams' grades can pass a one-sitting rule they fail; an empty second sitting splits nothing.
+      const filled = d.sittings.filter((s) => Object.values(s.grades).some(Boolean)).length;
+      return d.examsToSplit && filled < 2 ? [...missing, { field: "sittings" }] : missing;
     }
     case 4: {
       if (d.scoreStatus === "planned") return [];
@@ -97,8 +102,8 @@ export function withDefaultRows(d: Draft, requiredSubjects: string[]): Draft {
 /** The first step that still has problems, or STEPS (review) when everything is answered. */
 export const firstOpenStep = (d: Draft) => [1, 2, 3, 4].find((s) => validateStep(s, d).length) ?? STEPS;
 
-/** What the form holds once a typed message is read. Every grade lands in one sitting. */
-export function draftFromParse(p: ProfileDraft): Draft {
+/** What the form holds once a typed message is read. Every grade lands in one sitting, so two exams must be split. */
+export function draftFromParse(p: ProfileDraft, warnings: string[] = []): Draft {
   const grades: Record<string, GradeOrAwaiting | undefined> = Object.fromEntries(p.olevel.grades.map((g) => [g.subject, g.grade]));
   for (const s of p.olevel.awaiting) grades[s] = "awaiting";
   return {
@@ -107,6 +112,7 @@ export function draftFromParse(p: ProfileDraft): Draft {
     sittings: [{ exam: p.olevel.exam ?? "WAEC", grades }],
     scoreStatus: p.utme.score !== undefined ? "written" : p.utme.status,
     score: p.utme.score?.toString() ?? "",
+    examsToSplit: namesTwoExams(warnings),
   };
 }
 

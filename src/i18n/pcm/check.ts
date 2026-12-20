@@ -19,6 +19,7 @@ export const check: typeof enCheck = {
       before: "Your message talk about ",
       marked: "more than one exam",
       after: ". Put the grades of each exam for im own sitting before you continue.",
+      oneSitting: "All of dem na from one sitting",
     },
     yourMessage: "Your message",
     problem: "Problem dey",
@@ -163,6 +164,7 @@ export const check: typeof enCheck = {
     olevel: "Add at least one O'level subject.",
     grade: "Add grade for {subject}, or mark am as “Result never come out”.",
     score: "Put score from 0 reach 400.",
+    sittings: "Your message talk about more than one exam. Move the grades of the second exam go second sitting, or tell us say all of dem na from one sitting.",
     review: "Something dey miss. Check each answer.",
   },
   warnings: {

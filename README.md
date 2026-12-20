@@ -40,6 +40,7 @@ SeatDey checks what that leaves out: O'level credits and sittings, results still
 
 - Checks one course against three things: the UTME combination (English plus three subjects); O'level credits, grades and sittings, including results still awaited; and the UTME score against the national minimum and the university's Post-UTME minimum.
 - Counts only the O'level credits a university accepts. At UI, a credit outside its [Senate list of matriculating subjects](https://admissions.ui.edu.ng/LIST%20OF%20MATRICULATING%20SUBJECTS.pdf), such as Marketing, doesn't count unless the course itself names it, and the result says so.
+- Keeps two exams apart. When a typed message names WAEC and NECO, or two WAEC years, the form holds the result until each exam's grades are in their own sitting, or the candidate confirms they are one sitting.
 - Answers **Fits**, **At risk**, **Does not fit** or **Can't tell**, one reason per line. Each rule it applies links to the page or PDF it came from, with the date it was read.
 - Says what the candidate can still change, and lists other courses the same results fit, starting with the same course at other universities.
 - Reads a typed message in English or Pidgin, such as *"I get C4 english, B3 maths, C5 physics, B2 chem, B3 bio for WAEC. JAMB subjects na physics, chem and bio. I score 187 for jamb. Abeg I fit read Pharmacy for UI?"*, and shows what it read for the candidate to confirm before any result.

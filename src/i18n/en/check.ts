@@ -21,6 +21,7 @@ export const check = {
       before: "Your message mentions ",
       marked: "more than one exam",
       after: ". Put each exam’s grades in its own sitting before you continue.",
+      oneSitting: "They’re all from one sitting",
     },
     yourMessage: "Your message",
     problem: "There is a problem",
@@ -165,6 +166,7 @@ export const check = {
     olevel: "Add at least one O'level subject.",
     grade: "Add a grade for {subject}, or mark it as awaiting result.",
     score: "Enter a score from 0 to 400.",
+    sittings: "Your message mentions more than one exam. Move the second exam’s grades to a second sitting, or say they’re all from one sitting.",
     review: "Something is missing. Check each answer.",
   },
   // The readers send these in English (src/server/parse); draft.ts warningText matches them, anything else shows as sent.

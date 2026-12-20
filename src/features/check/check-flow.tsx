@@ -190,7 +190,7 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
   }
 
   function onParsed(result: { profile: ProfileDraft } & ParseInfo, text: string) {
-    const d = draftFromParse(result.profile);
+    const d = draftFromParse(result.profile, result.warnings);
     setDraft(d);
     setParsedDraft(d);
     setMessage(text);
@@ -235,15 +235,31 @@ function Flow({ data, initialHref }: { data: Dataset; initialHref: string }) {
       </h1>
 
       {timedOut && step < STEPS && <p className="mt-3 rounded-inset border border-risk-glyph/45 bg-risk-bg p-3 text-sm text-risk">{copy.timedOut}</p>}
-      {step === 3 && twoExams && (
-        <Alert variant="risk" role="note" className="mt-3">
+      {/* The draft keeps the hold after a reload, when what the reader said is gone. */}
+      {step === 3 && (twoExams || draft.examsToSplit) && (
+        <Alert id="sittings" variant="risk" role="note" className="mt-3">
           <AlertDescription>
-            {copy.twoExams.before}
-            {/* Inline (multiline) so the full stop after it can't wrap to a line of its own; nowrap keeps one circle. */}
-            <RoughMark kind="circle" tone="risk" delayMs={300} multiline className="whitespace-nowrap">
-              {copy.twoExams.marked}
-            </RoughMark>
-            {copy.twoExams.after}
+            <p>
+              {copy.twoExams.before}
+              {/* Inline (multiline) so the full stop after it can't wrap to a line of its own; nowrap keeps one circle. */}
+              <RoughMark kind="circle" tone="risk" delayMs={300} multiline className="whitespace-nowrap">
+                {copy.twoExams.marked}
+              </RoughMark>
+              {copy.twoExams.after}
+            </p>
+            {draft.examsToSplit && (
+              <Button
+                type="button"
+                variant="outline"
+                size="touch"
+                onClick={() => {
+                  setDraft({ ...draft, examsToSplit: false });
+                  setErrors((errs) => errs.filter((e) => e.field !== "sittings"));
+                }}
+              >
+                {copy.twoExams.oneSitting}
+              </Button>
+            )}
           </AlertDescription>
         </Alert>
       )}
